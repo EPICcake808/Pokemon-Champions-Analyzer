@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-02T00:32:06.827005Z",
+  "generatedAt": "2026-12-02T09:22:58.039300Z",
   "regulations": [
     {
       "regulationId": "champions_regulation_m_a",
@@ -1197,7 +1197,7 @@
     },
     {
       "regulationId": "champions_regulation_m_c",
-      "updatedAt": "2026-12-02T00:32:06.827005Z",
+      "updatedAt": "2026-12-02T09:22:58.039300Z",
       "sourceLabel": "Pokemon Champions Analyzer automated Regulation M-C meta board",
       "notes": [
         "Automated multi-source ingest: 3442 teams across 66 tournaments (grassroots last 30d + officials last 60d).",
@@ -2356,7 +2356,7 @@
         }
       ],
       "provenance": {
-        "generatedAt": "2026-12-02T00:32:06.827005Z",
+        "generatedAt": "2026-12-02T09:22:58.039300Z",
         "latestTournamentDate": "2026-12-01",
         "windowDays": 30,
         "officialsWindowDays": 60,
