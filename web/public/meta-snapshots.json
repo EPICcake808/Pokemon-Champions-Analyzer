@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-02T00:28:07.212707Z",
+  "generatedAt": "2026-12-02T00:32:06.827005Z",
   "regulations": [
     {
       "regulationId": "champions_regulation_m_a",
@@ -1197,7 +1197,7 @@
     },
     {
       "regulationId": "champions_regulation_m_c",
-      "updatedAt": "2026-12-02T00:28:07.212707Z",
+      "updatedAt": "2026-12-02T00:32:06.827005Z",
       "sourceLabel": "Pokemon Champions Analyzer automated Regulation M-C meta board",
       "notes": [
         "Automated multi-source ingest: 3442 teams across 66 tournaments (grassroots last 30d + officials last 60d).",
@@ -2356,7 +2356,8 @@
         }
       ],
       "provenance": {
-        "generatedAt": "2026-12-02T00:28:07.212707Z",
+        "generatedAt": "2026-12-02T00:32:06.827005Z",
+        "latestTournamentDate": "2026-12-01",
         "windowDays": 30,
         "officialsWindowDays": 60,
         "sampleSize": 3442,
@@ -2370,45 +2371,45 @@
         "officialEvents": [
           {
             "name": "Regional Stuttgart",
+            "date": "2026-11-28",
             "tier": "regional",
             "players": 982,
-            "url": "https://limitlessvgc.com/tournaments/451",
-            "date": "2026-11-28"
+            "url": "https://limitlessvgc.com/tournaments/451"
           },
           {
             "name": "LAIC 2026–27, São Paulo",
+            "date": "2026-11-20",
             "tier": "international",
             "players": 652,
-            "url": "https://limitlessvgc.com/tournaments/450",
-            "date": "2026-11-20"
+            "url": "https://limitlessvgc.com/tournaments/450"
           },
           {
             "name": "Regional Gdańsk",
+            "date": "2026-10-31",
             "tier": "regional",
             "players": 758,
-            "url": "https://limitlessvgc.com/tournaments/448",
-            "date": "2026-10-31"
+            "url": "https://limitlessvgc.com/tournaments/448"
           },
           {
             "name": "Regional Puebla",
+            "date": "2026-10-24",
             "tier": "regional",
             "players": 333,
-            "url": "https://limitlessvgc.com/tournaments/447",
-            "date": "2026-10-24"
+            "url": "https://limitlessvgc.com/tournaments/447"
           },
           {
             "name": "Regional Nice",
+            "date": "2026-10-17",
             "tier": "regional",
             "players": 862,
-            "url": "https://limitlessvgc.com/tournaments/446",
-            "date": "2026-10-17"
+            "url": "https://limitlessvgc.com/tournaments/446"
           },
           {
             "name": "Regional Louisville, KY",
+            "date": "2026-10-10",
             "tier": "regional",
             "players": 1013,
-            "url": "https://limitlessvgc.com/tournaments/445",
-            "date": "2026-10-10"
+            "url": "https://limitlessvgc.com/tournaments/445"
           }
         ],
         "sources": [
@@ -2423,8 +2424,7 @@
         "authoritativeSource": {
           "name": "Limitless VGC (official results)",
           "url": "https://limitlessvgc.com/tournaments"
-        },
-        "latestTournamentDate": "2026-12-01"
+        }
       }
     }
   ]
