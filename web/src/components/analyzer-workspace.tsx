@@ -104,12 +104,14 @@ const BUILDER_TEAM_SIZE = 6;
 const BUILDER_MOVE_COUNT = 4;
 const CHAMPIONS_LEVEL = 50;
 const CHAMPIONS_TOTAL_SPS = 66;
+const CHAMPIONS_MAX_STAT_SPS = 32;
 const CHAMPIONS_FIXED_IV = 31;
 
 type AnalyzerWorkspaceProps = {
   initialAnalysis: PokemonTeamAnalysis;
   initialAnalysisError?: string | null;
   initialTeamText: string;
+  initialRegulationId: string;
   exampleTeams: ExampleTeam[];
   initialSessionUser: AuthSessionUser | null;
   initialSavedTeams: SavedTeamRecord[];
@@ -209,6 +211,9 @@ const NATURE_OPTIONS = Object.keys(NATURE_EFFECTS).map((nature) => ({
 }));
 
 function buildRosterValidationMessage(memberCount: number) {
+  if (memberCount > BUILDER_TEAM_SIZE) {
+    return `This import contains ${memberCount} Pokemon. Remove the extra sets to analyze a team of six.`;
+  }
   if (memberCount < BUILDER_TEAM_SIZE) {
     return `The live dashboard needs a full six-Pokemon roster. Right now it can only parse ${memberCount} member${memberCount === 1 ? "" : "s"}.`;
   }
@@ -234,6 +239,7 @@ const META_STALE_AFTER_DAYS = 14;
 function formatMetaAsOfDate(value: string) {
   try {
     return new Intl.DateTimeFormat("en", {
+      timeZone: "UTC",
       year: "numeric",
       month: "short",
       day: "numeric",
@@ -307,6 +313,7 @@ export function AnalyzerWorkspace({
   initialAnalysis,
   initialAnalysisError,
   initialTeamText,
+  initialRegulationId,
   exampleTeams,
   initialSessionUser,
   initialSavedTeams,
@@ -318,6 +325,10 @@ export function AnalyzerWorkspace({
   const router = useRouter();
   const [teamText, setTeamText] = useState(initialTeamText);
   const [analysisState, setAnalysis] = useState(initialAnalysis);
+  const [analyzedTeamText, setAnalyzedTeamText] = useState(initialTeamText);
+  const [analysisRequest, setAnalysisRequest] = useState<{
+    teamText: string; regulationId: string; delay: number;
+  } | null>(null);
   const [sessionUserOverride, setSessionUserOverride] = useState<AuthSessionUser | null | undefined>(undefined);
   const [savedTeamsOverride, setSavedTeamsOverride] = useState<SavedTeamRecord[] | undefined>(undefined);
   const [selectedSavedTeamId, setSelectedSavedTeamId] = useState("");
@@ -338,7 +349,7 @@ export function AnalyzerWorkspace({
   const [selectedBuilderSpeciesOptions, setSelectedBuilderSpeciesOptions] = useState<BuilderSpeciesOptions | null>(null);
   const [builderSpeciesResponseKey, setBuilderSpeciesResponseKey] = useState("");
   const [builderSpeciesError, setBuilderSpeciesError] = useState<string | null>(null);
-  const [selectedRegulationId, setSelectedRegulationId] = useState(initialAnalysis.regulation_id);
+  const [selectedRegulationId, setSelectedRegulationId] = useState(initialRegulationId);
   const [isLoading, setIsLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(initialAnalysisError ?? null);
   const [legalityIssues, setLegalityIssues] = useState<string[]>([]);
@@ -356,8 +367,11 @@ export function AnalyzerWorkspace({
   const builderMembers = normalizeBuilderMembers(parsedTeam);
   const selectedBuilderMember = builderMembers[selectedBuilderSlot] ?? builderMembers[0];
   const filledBuilderCount = builderMembers.filter((member) => member.species.trim()).length;
-  const rosterValidationMessage = buildRosterValidationMessage(filledBuilderCount);
-  const dashboardBlockingMessage = rosterValidationMessage;
+  const rosterValidationMessage = buildRosterValidationMessage(parsedTeam.length);
+  const matchesSnapshot = analyzedTeamText === teamText && analysisState.regulation_id === selectedRegulationId;
+  const dashboardBlockingMessage = rosterValidationMessage || (legalityIssues.length || !matchesSnapshot
+    ? errorMessage || (isLoading ? "Analyzing this roster…" : "Refresh to analyze this roster under the selected regulation.")
+    : null);
   const dashboardBlockingDetails = rosterValidationMessage
     ? [`${filledBuilderCount}/${BUILDER_TEAM_SIZE} roster slots are currently filled.`]
     : legalityIssues;
@@ -365,7 +379,7 @@ export function AnalyzerWorkspace({
     ? rosterValidationMessage
     : isLoading
       ? "Live analysis is updating the dashboard..."
-      : "Live analysis is on. Builder edits refresh the dashboard after you rerun the analyzer.";
+      : "The dashboard refreshes after each edit to a complete roster.";
   const selectedBuilderSpeciesRequestKey = selectedBuilderMember?.species?.trim()
     ? `${selectedRegulationId}::${normalizeAssetId(selectedBuilderMember.species)}`
     : "";
@@ -449,51 +463,51 @@ export function AnalyzerWorkspace({
     };
   }, [activeSiteDocumentId]);
 
-  async function runAnalysis(nextTeamText: string, regulationId = selectedRegulationId) {
-    if (!nextTeamText.trim()) {
-      setErrorMessage("Paste a Pokemon Showdown import before running the analyzer.");
-      setLegalityIssues([]);
-      return;
-    }
-
-    setIsLoading(true);
+  function runAnalysis(nextTeamText: string, regulationId = selectedRegulationId, delay = 0) {
+    const complete = parseShowdownTeam(nextTeamText).length === BUILDER_TEAM_SIZE;
+    setAnalysisRequest(complete ? { teamText: nextTeamText, regulationId, delay } : null);
+    setIsLoading(complete);
     setErrorMessage(null);
     setLegalityIssues([]);
-
-    try {
-      const response = await fetch("/api/analyze", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          teamText: nextTeamText,
-          regulationId,
-        }),
-      });
-
-      const payload = (await response.json()) as AnalyzeRoutePayload;
-      if (!payload.ok) {
-        setErrorMessage(payload.message);
-        setLegalityIssues(payload.legality?.issues.map((issue) => issue.message) ?? []);
-        return;
-      }
-
-      setAnalysis(payload.analysis);
-    } catch {
-      setErrorMessage(
-        "The web app could not reach the local analyzer process. Make sure `python3` is available and run the app from this repository.",
-      );
-      setLegalityIssues([]);
-    } finally {
-      setIsLoading(false);
-    }
   }
 
+  useEffect(() => {
+    if (!analysisRequest) return;
+    const controller = new AbortController();
+    const { teamText, regulationId, delay } = analysisRequest;
+    const timer = window.setTimeout(async () => {
+      try {
+        const response = await fetch("/api/analyze", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ teamText, regulationId }),
+          signal: controller.signal,
+        });
+        const payload = (await response.json()) as AnalyzeRoutePayload;
+        if (controller.signal.aborted) return;
+        if (!payload.ok) {
+          setErrorMessage(payload.message);
+          setLegalityIssues(payload.legality?.issues.map((issue) => issue.message) ?? []);
+          return;
+        }
+        setAnalysis(payload.analysis);
+        setAnalyzedTeamText(teamText);
+      } catch {
+        if (!controller.signal.aborted) setErrorMessage("Could not reach the analyzer. Refresh to try again.");
+      } finally {
+        if (!controller.signal.aborted) setIsLoading(false);
+      }
+    }, delay);
+    return () => {
+      window.clearTimeout(timer);
+      controller.abort();
+    };
+  }, [analysisRequest]);
+
   function handleManualTeamTextChange(nextTeamText: string) {
-    setSelectedSavedTeamId("");
     setSavedTeamName((currentName) => currentName || buildSuggestedTeamName(nextTeamText));
     setTeamText(nextTeamText);
+    runAnalysis(nextTeamText, selectedRegulationId, 650);
   }
 
   function handleRegulationChange(nextRegulationId: string) {
@@ -521,8 +535,7 @@ export function AnalyzerWorkspace({
     setSelectedSavedTeamId("");
     setSavedTeamName("");
     setTeamText("");
-    setErrorMessage(null);
-    setLegalityIssues([]);
+    runAnalysis("");
   }
 
   function updateBuilderMember(slotIndex: number, updater: (member: ParsedTeamMember) => ParsedTeamMember) {
@@ -588,7 +601,7 @@ export function AnalyzerWorkspace({
         delete nextEvs[stat];
       } else {
         const otherStatTotal = totalEffortValues(nextEvs) - (nextEvs[stat] ?? 0);
-        const nextValue = clampNumber(Number(value), 0, CHAMPIONS_TOTAL_SPS);
+        const nextValue = clampNumber(Number(value), 0, CHAMPIONS_MAX_STAT_SPS);
         nextEvs[stat] = clampNumber(nextValue, 0, Math.max(0, CHAMPIONS_TOTAL_SPS - otherStatTotal));
       }
 
@@ -629,8 +642,7 @@ export function AnalyzerWorkspace({
     setSavedTeamName(savedTeam.name);
     setSelectedRegulationId(savedTeam.regulationId);
     setTeamText(savedTeam.teamText);
-    setErrorMessage(null);
-    setLegalityIssues([]);
+    runAnalysis(savedTeam.teamText, savedTeam.regulationId);
     setAccountNotice(`Loaded ${savedTeam.name}.`);
   }
 
@@ -964,7 +976,7 @@ export function AnalyzerWorkspace({
   const currentBuildNote = selectedSavedTeam
     ? `Loaded from your saved teams. Last updated ${formatSavedTeamTimestamp(selectedSavedTeam.updatedAt)}.`
     : parsedTeam.length
-      ? "This roster is currently loaded in the builder. Re-run the analyzer after major changes."
+      ? "This roster is currently loaded in the builder."
       : "Start with a blank roster or paste a Showdown export.";
   const previewPlans = analysis.team_preview.bring_plans;
   const activePreviewPlan = previewPlans.find((plan) => plan.label === selectedPreviewPlanLabel) ?? previewPlans[0] ?? null;
@@ -1482,9 +1494,8 @@ export function AnalyzerWorkspace({
             details={dashboardBlockingDetails}
             isLoading={isLoading}
           />
-        ) : null}
-
-        <div className={dashboardBlockingMessage ? "hidden" : "contents"}>
+        ) : (
+        <div className="contents" key={selectedRegulationId + analyzedTeamText}>
         <section id="overview" className="grid gap-10 border-t border-[var(--line)] py-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
           <div>
             <p className="[font-family:var(--font-display)] text-[0.66rem] uppercase tracking-[0.34em] text-white/35">
@@ -1860,6 +1871,7 @@ export function AnalyzerWorkspace({
           </div>
         </section>
         </div>
+        )}
 
       </main>
     </div>
@@ -1878,7 +1890,7 @@ function DashboardErrorState({
   return (
     <section id="overview" className="border-t border-[var(--line)] py-10">
       <div className="max-w-4xl border-y border-[var(--line)] py-8">
-        <SectionHeading eyebrow="Dashboard paused" title="Complete the roster to continue live analysis" />
+        <SectionHeading eyebrow="Dashboard" title="Waiting for roster analysis" />
         <p className="mt-5 text-base leading-7 text-[var(--negative)]">{message}</p>
         {details.length ? (
           <ul className="mt-4 space-y-2 text-sm leading-6 text-white/58">
@@ -1887,10 +1899,6 @@ function DashboardErrorState({
             ))}
           </ul>
         ) : null}
-        <p className="mt-5 text-sm leading-6 text-white/46">
-          Fill all six builder slots or paste a full Showdown import above. Once the roster is complete, the overview,
-          preview, meta board, and supporting charts will start updating again.
-        </p>
         {isLoading ? <p className="mt-4 text-sm leading-6 text-white/38">A live analysis request is still finishing.</p> : null}
       </div>
     </section>
@@ -2501,7 +2509,7 @@ function TeamBuilderEditor({
                 <input
                   type="number"
                   min={0}
-                  max={CHAMPIONS_TOTAL_SPS}
+                  max={Math.max(0, Math.min(CHAMPIONS_MAX_STAT_SPS, budgetDelta + (member.evs[evKey] ?? 0)))}
                   step={1}
                   value={member.evs[evKey] ?? ""}
                   onChange={(event) => onEvChange(slotIndex, evKey, event.target.value)}
@@ -3020,11 +3028,13 @@ function PreviewReasonList({
 }
 
 function MetaProvenanceStamp({ provenance }: { provenance: MetaProvenanceData }) {
-  const ageDays = metaAgeInDays(provenance.as_of);
+  const latestEvent = provenance.latest_tournament_date;
+  const ageDays = metaAgeInDays(latestEvent || provenance.as_of);
   const isStale = ageDays !== null && ageDays > META_STALE_AFTER_DAYS;
   const asOfLabel = formatMetaAsOfDate(provenance.as_of);
+  const showFreshness = ageDays !== null && (Boolean(latestEvent) || !provenance.usage_based || isStale);
   const sourceTypeLabel = provenance.usage_based
-    ? "Live usage data"
+    ? "Tournament usage data"
     : provenance.is_live
       ? "Live snapshot"
       : "Deterministic board";
@@ -3039,9 +3049,14 @@ function MetaProvenanceStamp({ provenance }: { provenance: MetaProvenanceData })
         <span className="[font-family:var(--font-display)] text-[0.58rem] uppercase tracking-[0.28em] text-white/40">
           {sourceTypeLabel}
         </span>
-        <span className="text-white/72">As of {asOfLabel}</span>
+        {latestEvent ? (
+          <span className="text-white/72">Latest tournament {formatMetaAsOfDate(latestEvent)}</span>
+        ) : null}
+        {provenance.as_of ? (
+          <span className="text-white/72">{provenance.usage_based ? "Board refreshed" : "As of"} {asOfLabel}</span>
+        ) : null}
         {sampleLabel ? <span className="text-white/52">· {sampleLabel}</span> : null}
-        {isStale ? (
+        {showFreshness && (isStale ? (
           <span className="border border-[var(--negative)]/60 px-2 py-0.5 [font-family:var(--font-display)] text-[0.55rem] uppercase tracking-[0.22em] text-[var(--negative)]">
             Stale · {ageDays}d old
           </span>
@@ -3049,7 +3064,7 @@ function MetaProvenanceStamp({ provenance }: { provenance: MetaProvenanceData })
           <span className="border border-[var(--positive)]/45 px-2 py-0.5 [font-family:var(--font-display)] text-[0.55rem] uppercase tracking-[0.22em] text-[var(--positive)]">
             Current
           </span>
-        )}
+        ))}
       </div>
       <p className="mt-2 text-white/52">{provenance.methodology}</p>
       {provenance.sources.length ? (
@@ -3940,7 +3955,7 @@ function buildRegulationSpeciesLookup(regulation: RegulationCatalogEntry) {
       appendSpeciesAlias(lookup, "Palafin-Hero-Form", officialName);
     }
 
-    const megaMatch = officialName.match(/^Mega\s+(.+?)(?:\s+([XY]))?$/i);
+    const megaMatch = officialName.match(/^Mega\s+(.+?)(?:\s+([XYZ]))?$/i);
     if (megaMatch) {
       const baseName = megaMatch[1].trim();
       const suffix = megaMatch[2]?.toUpperCase();
@@ -3953,10 +3968,18 @@ function buildRegulationSpeciesLookup(regulation: RegulationCatalogEntry) {
     if (genderMatch) {
       const baseName = genderMatch[1].trim();
       const shortGender = genderMatch[2].toLowerCase() === "male" ? "M" : "F";
+      if (shortGender === "M") appendSpeciesAlias(lookup, baseName, officialName);
       appendSpeciesAlias(lookup, `${baseName} (${shortGender})`, officialName);
       appendSpeciesAlias(lookup, `${baseName}-${shortGender.toLowerCase()}`, officialName);
       appendSpeciesAlias(lookup, `${baseName}-${genderMatch[2].toLowerCase()}`, officialName);
       continue;
+    }
+
+    const colorOrToxtricity = officialName.match(/^(Squawkabilly|Toxtricity) \((.+) (?:Plumage|Form)\)$/i);
+    if (colorOrToxtricity) {
+      const [, baseName, form] = colorOrToxtricity;
+      appendSpeciesAlias(lookup, `${baseName}-${form}`, officialName);
+      if (form === "Green" || form === "Amped") appendSpeciesAlias(lookup, baseName, officialName);
     }
 
     const regionalMatch = officialName.match(/^(.*)\s+\((Alolan|Galarian|Hisuian) Form\)$/i);
@@ -4026,7 +4049,7 @@ function resolveMegaSpeciesFromItem(
 }
 
 function megaBaseSpeciesName(megaSpecies: string) {
-  const match = megaSpecies.trim().match(/^Mega\s+(.+?)(?:\s+[XY])?$/i);
+  const match = megaSpecies.trim().match(/^Mega\s+(.+?)(?:\s+[XYZ])?$/i);
   return match ? match[1].trim() : null;
 }
 

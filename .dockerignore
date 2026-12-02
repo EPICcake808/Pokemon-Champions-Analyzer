@@ -14,3 +14,8 @@ web/.next
 web/node_modules
 web/npm-debug.log*
 node_modules
+**/.env*
+!**/.env.example
+**/.vercel
+build/
+**/* [0-9].*

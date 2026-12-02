@@ -285,8 +285,7 @@ class CachedMoveRefreshTests(unittest.TestCase):
 
 
 class ChampionsStatOverrideTests(unittest.TestCase):
-    def test_rebalanced_species_use_champions_stats_not_mainline(self) -> None:
-        # PokeAPI serves mainline stats; the analyzer must serve Champions values.
+    def test_mega_stats_apply_only_to_the_matching_form(self) -> None:
         mainline_alakazam = {
             "name": "Alakazam",
             "api_name": "alakazam",
@@ -299,12 +298,9 @@ class ChampionsStatOverrideTests(unittest.TestCase):
             "base_speed": 120,
         }
         species = _deserialize_species_data(mainline_alakazam)
-        # Champions: 175 Special Attack, 150 Speed (Serebii Champions dex).
-        self.assertEqual(species.base_special_attack, 175)
-        self.assertEqual(species.base_speed, 150)
-        # Untouched stats keep their PokeAPI values.
-        self.assertEqual(species.base_hp, 55)
-        self.assertEqual(species.base_defense, 45)
+        self.assertEqual((species.base_special_attack, species.base_speed), (135, 120))
+        mega = _deserialize_species_data({**mainline_alakazam, "name": "Mega Alakazam", "api_name": "alakazam-mega"})
+        self.assertEqual((mega.base_special_attack, mega.base_speed), (175, 150))
 
     def test_non_rebalanced_species_keep_pokeapi_stats(self) -> None:
         mainline_garchomp = {
@@ -329,6 +325,8 @@ class ChampionsMegaAbilityOverrideTests(unittest.TestCase):
 
         self.assertEqual(champions_mega_ability_overrides("staraptor-mega"), ("contrary",))
         self.assertEqual(champions_mega_ability_overrides("pyroar-mega"), ("fire-mane",))
+        self.assertEqual(champions_mega_ability_overrides("garchomp-mega-z"), ("levitate",))
+        self.assertEqual(champions_mega_ability_overrides("lucario-mega-z"), ("aura-guard",))
         self.assertEqual(champions_mega_ability_overrides("garchomp"), ())
         self.assertEqual(champions_mega_ability_overrides(None), ())
 

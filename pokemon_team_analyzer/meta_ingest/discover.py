@@ -42,7 +42,7 @@ _SUPPORT_MOVE_HINTS = {
     "fake out", "follow me", "rage powder", "helping hand", "protect", "wide guard",
     "ally switch", "light screen", "reflect", "aurora veil", "tailwind", "trick room",
     "icy wind", "electroweb", "thunder wave", "will-o-wisp", "spore", "sleep powder",
-    "taunt", "encore", "moonblast",
+    "taunt", "encore",
 }
 
 _SPECIES_OVERLAP_FOR_CLUSTER = 4
@@ -51,7 +51,7 @@ _MAX_TEAMS = 400
 
 # Mega species arrive as catalog tokens like ``charizard-mega-y`` / ``garchomp-mega``
 # / ``floette-mega`` (resolved from the held stone in ``sources/limitless.py``).
-_MEGA_TOKEN_RE = re.compile(r"-mega(?:-[xy])?$")
+_MEGA_TOKEN_RE = re.compile(r"-mega(?:-[xyz])?$")
 
 
 def _is_mega_token(token: str) -> bool:
@@ -214,7 +214,7 @@ def _dedupe_teams(rosters: list[Roster]) -> list[_UniqueTeam]:
                 team.best_official_placing = roster.placing
                 team.official_tier = roster.tournament.tier
         is_official = roster.tournament.source == "limitlessvgc"
-        if roster.tournament.name not in {name for name, _, _ in team.events}:
+        if roster.tournament.url not in {url for _, url, _ in team.events}:
             team.events.append((roster.tournament.name, roster.tournament.url, is_official))
     # Heaviest (official top-cut) teams first — those most worth analyzing.
     return sorted(teams.values(), key=lambda team: -team.weight)
@@ -318,9 +318,9 @@ def _cluster_events(cluster: list[_Candidate]) -> list[tuple[str, str, bool]]:
     grassroots: list[tuple[str, str, bool]] = []
     for candidate in cluster:
         for name, url, is_official in candidate.events:
-            if name in seen:
+            if url in seen:
                 continue
-            seen.add(name)
+            seen.add(url)
             (official if is_official else grassroots).append((name, url, is_official))
     return official + grassroots
 
@@ -333,10 +333,10 @@ def _build_snapshot(cluster: list[_Candidate], max_weight: float) -> dict[str, o
     team_count = sum(candidate.team_count for candidate in cluster)
     cluster_weight = sum(candidate.weight for candidate in cluster)
     best_placing = min((c.best_placing for c in cluster if c.best_placing is not None), default=None)
-    best_official_placing = min(
-        (c.best_official_placing for c in cluster if c.best_official_placing is not None), default=None
-    )
-    official_tier = next((c.official_tier for c in cluster if c.official_tier), None)
+    ranked_officials = [c for c in cluster if c.best_official_placing is not None]
+    best_official = min(ranked_officials, key=lambda c: c.best_official_placing, default=None)
+    best_official_placing = best_official.best_official_placing if best_official else None
+    official_tier = best_official.official_tier if best_official else None
 
     species_score: dict[str, float] = defaultdict(float)
     mode_score: dict[str, float] = defaultdict(float)
@@ -395,8 +395,15 @@ def _build_snapshot(cluster: list[_Candidate], max_weight: float) -> dict[str, o
 
     events = _cluster_events(cluster)
     tournaments = [name for name, _, _ in events]
-    source_label = "official + grassroots results" if is_official else "Limitless grassroots results"
-    source = f"{source_label} ({team_count} teams): {', '.join(tournaments[:2])}".strip()
+    official_count = sum(1 for _, _, official in events if official)
+    if official_count == len(events):
+        source_label = "Official results"
+    elif official_count:
+        source_label = "Official + grassroots results"
+    else:
+        source_label = "Limitless grassroots results"
+    unit = "team" if team_count == 1 else "teams"
+    source = f"{source_label} ({team_count} {unit}): {', '.join(tournaments[:2])}".strip()
 
     return {
         "slug": f"live-{_slugify(label) or 'shell'}",

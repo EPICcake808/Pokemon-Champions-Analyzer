@@ -43,7 +43,7 @@ export default async function Home() {
       regulationCatalog = await getRegulationCatalog();
     } catch {
       initialLoadIssues.push(
-        "Live results are temporarily unavailable, so the bundled analysis snapshot is shown instead.",
+        "Showing the bundled regulation catalog while the live catalog is unavailable.",
       );
     }
   }
@@ -55,11 +55,14 @@ export default async function Home() {
 
   let initialAnalysis = fallbackSampleAnalysis as unknown as PokemonTeamAnalysis;
   if (!USE_BUNDLED_DEV_SNAPSHOT) {
-    const initialResult = await runPokemonAnalyzer(initialExample.teamText, initialExample.regulationId);
+    const initialResult = await runPokemonAnalyzer(initialExample.teamText, initialRegulationId);
     if (initialResult.ok) {
       initialAnalysis = initialResult.analysis;
     } else {
-      initialLoadIssues.push(`${initialResult.message} Showing the bundled analysis snapshot instead.`);
+      initialLoadIssues.push(initialResult.message);
+      if (initialAnalysis.regulation_id === initialRegulationId) {
+        initialLoadIssues.push("Showing the bundled sample analysis.");
+      }
     }
   }
 
@@ -91,6 +94,7 @@ export default async function Home() {
       initialAnalysis={initialAnalysis}
       initialAnalysisError={initialAnalysisError}
       initialTeamText={initialExample.teamText}
+      initialRegulationId={initialRegulationId}
       exampleTeams={exampleTeams}
       initialSessionUser={initialSessionUser}
       initialSavedTeams={initialSavedTeams}

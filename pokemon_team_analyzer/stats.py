@@ -22,6 +22,18 @@ CHAMPIONS_TOTAL_SPS = 66
 CHAMPIONS_MAX_STAT_SPS = 32
 
 
+def stat_point_errors(evs: dict[str, int]) -> list[str]:
+    errors = []
+    for stat, amount in evs.items():
+        if stat not in {"HP", "Atk", "Def", "SpA", "SpD", "Spe"}:
+            errors.append(f"Unknown Stat Point label '{stat}'.")
+        elif not 0 <= amount <= CHAMPIONS_MAX_STAT_SPS:
+            errors.append(f"{stat} must have 0 to {CHAMPIONS_MAX_STAT_SPS} Stat Points (received {amount}).")
+    if sum(evs.values()) > CHAMPIONS_TOTAL_SPS:
+        errors.append(f"A Pokemon can have at most {CHAMPIONS_TOTAL_SPS} total Stat Points.")
+    return errors
+
+
 def compute_stat(
     base_stat: int,
     sp: int = 0,

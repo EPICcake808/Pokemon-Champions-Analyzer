@@ -37,7 +37,8 @@ from .typechart import defensive_multiplier
 ABILITY_TYPE_IMMUNITIES = {
     "dry skin": ("water",),
     "earth eater": ("ground",),
-    "elevate": ("ground",),  # Mega Eelektross (Champions): Levitate-like Ground immunity
+    "eelevate": ("ground",),  # Mega Eelektross.
+    "elevate": ("ground",),  # Older imports.
     "flash fire": ("fire",),
     "levitate": ("ground",),
     "lightning rod": ("electric",),
@@ -156,10 +157,10 @@ _LIFE_ORB_MOD = 5324  # 1.3
 _ONE_AND_THREE_TENTHS = 5324  # 1.3 (terrain boost / Tough Claws)
 _TYPE_BOOST_MOD = 4915  # 1.2 (type-enhancing items)
 _SPREAD_MOD = 3072  # 0.75
-_SCREEN_SINGLE = 2048  # 0.5
 _SCREEN_DOUBLE = 2732  # ~0.667
+_WEATHER_BALL_TYPES = {"sun": "fire", "rain": "water", "sand": "rock", "snow": "ice"}
 
-# Offensive abilities that boost a single move type's base power by 1.5x.
+# Abilities that boost the offensive stat by 1.5x for a matching move.
 _TYPE_BOOST_ABILITIES = {
     "fire mane": "fire",  # Mega Pyroar (Champions): Fire-type moves +50%
 }
@@ -284,13 +285,14 @@ def _ko_hits(per_hit: int, hp: int) -> int | None:
     return math.ceil(hp / per_hit)
 
 
-def _ko_summary(result_min: int, result_max: int, hp: int) -> str:
+def _ko_summary(rolls: tuple[int, ...], hp: int) -> str:
+    result_min, result_max = rolls[0], rolls[-1]
     if result_max <= 0:
         return "No damage (immune)"
     if result_min >= hp:
         return "Guaranteed OHKO"
     if result_max >= hp:
-        pct = round(_ohko_chance(result_min, result_max, hp) * 100)
+        pct = round(sum(roll >= hp for roll in rolls) * 100 / len(rolls))
         return f"Possible OHKO ({pct}% of rolls)"
     if 2 * result_min >= hp:
         return "Guaranteed 2HKO"
@@ -300,22 +302,12 @@ def _ko_summary(result_min: int, result_max: int, hp: int) -> str:
     return f"Guaranteed {hits}HKO" if hits else "No damage"
 
 
-def _ohko_chance(result_min: int, result_max: int, hp: int) -> float:
-    spread = result_max - result_min
-    if spread <= 0:
-        return 1.0 if result_min >= hp else 0.0
-    # 16 evenly spaced rolls; fraction at/above the HP threshold.
-    above = sum(1 for i in range(16) if result_min + round(spread * i / 15) >= hp)
-    return above / 16
-
-
 # Moves whose printed base power stands in for a value that depends on battle state the single-roll
 # engine cannot see (fainted allies, weight, boosts, weather, held item, ...). We surface the
 # assumption next to the roll so a variable-power row is never presented as if it were exact (#11).
 # ``{power}`` is filled with the base power the engine actually used.
 _VARIABLE_POWER_MOVES: dict[str, str] = {
     "last-respects": "Last Respects scales with fainted allies (50 BP +50 each); calculated at {power} BP.",
-    "weather-ball": "Weather Ball doubles and changes type in weather; calculated at {power} BP with no weather adjustment unless one is set.",
     "electro-shot": "Electro Shot normally charges a turn (rain skips it); calculated as if it fires this turn at {power} BP.",
     "low-kick": "Low Kick scales with the target's weight; calculated at {power} BP.",
     "grass-knot": "Grass Knot scales with the target's weight; calculated at {power} BP.",
@@ -324,8 +316,6 @@ _VARIABLE_POWER_MOVES: dict[str, str] = {
     "stored-power": "Stored Power gains 20 BP per stat boost; calculated at {power} BP (no boosts).",
     "power-trip": "Power Trip gains 20 BP per stat boost; calculated at {power} BP (no boosts).",
     "rage-fist": "Rage Fist gains 50 BP per hit taken; calculated at {power} BP (no hits taken).",
-    "acrobatics": "Acrobatics doubles to 110 BP with no held item; calculated at {power} BP as listed.",
-    "facade": "Facade doubles when the user is statused; calculated at {power} BP (no status).",
     "hex": "Hex doubles against a statused target; calculated at {power} BP (target not statused).",
 }
 
@@ -359,6 +349,14 @@ def compute_damage(
     # A defender with Shell Armor / Battle Armor cannot be critically hit.
     is_crit = field.crit and defender_ability not in _CRIT_IMMUNE_ABILITIES
     assumptions: list[str] = []
+    if move.api_name == "weather-ball":
+        if weather in _WEATHER_BALL_TYPES:
+            move_type = _WEATHER_BALL_TYPES[weather]
+            power *= 2
+        assumptions.append(f"Weather Ball uses {power} BP and the {move_type.title()} type.")
+    if move.api_name == "acrobatics" and not attacker_item:
+        power *= 2
+        assumptions.append(f"Acrobatics uses {power} BP because the attacker holds no item.")
 
     # Defender ability immunity short-circuits everything.
     if move_type in ABILITY_TYPE_IMMUNITIES.get(defender_ability, ()):
@@ -382,20 +380,24 @@ def compute_damage(
             guaranteed_ko_hits=None,
             summary=f"No damage ({defender.ability} absorbs {move_type.title()})",
             unmodeled=tuple(unmodeled),
+            assumptions=tuple(assumptions),
         )
 
     type_eff = defensive_multiplier(defender.types, move_type)
+    if defender_item == "air balloon" and move_type == "ground" and move.api_name != "thousand-arrows":
+        type_eff = 0.0
+        assumptions.append("An intact Air Balloon keeps the defender off the ground.")
 
     # --- Base-power modifiers (Technician, type-boost items, type/terrain/contact abilities) ---
     power_mods: list[int] = []
+    if move.api_name == "facade" and field.attacker_burned:
+        power_mods.append(_DOUBLE)
+        assumptions.append("Burn doubles Facade's base power.")
     if attacker_ability == "technician" and power <= 60:
         power_mods.append(_ONE_AND_HALF)
     if TYPE_BOOST_ITEMS.get(attacker_item) == move_type:
         power_mods.append(_TYPE_BOOST_MOD)
-    if _TYPE_BOOST_ABILITIES.get(attacker_ability) == move_type:
-        power_mods.append(_ONE_AND_HALF)
-        assumptions.append(f"{attacker_ability.title()}: {move_type.title()} move power ×1.5.")
-    if _TERRAIN_BOOST_ABILITIES.get(attacker_ability) == move_type and "flying" not in attacker.types:
+    if _TERRAIN_BOOST_ABILITIES.get(attacker_ability) == move_type and "flying" not in attacker.types and attacker_item != "air balloon":
         # Modeled as the grounded user's own terrain boost; the field-wide terrain is not tracked.
         power_mods.append(_ONE_AND_THREE_TENTHS)
         assumptions.append(
@@ -422,12 +424,18 @@ def compute_damage(
     atk_stat = attacker.attack if is_physical else attacker.special_attack
     atk_stat = _stage_multiplier(atk_stat, atk_stage)
     offensive_mods: list[int] = []
+    if _TYPE_BOOST_ABILITIES.get(attacker_ability) == move_type:
+        offensive_mods.append(_ONE_AND_HALF)
+        assumptions.append(f"{attacker_ability.title()} boosts the offensive stat ×1.5 for {move_type.title()} moves.")
     if is_physical and attacker_item == _CHOICE_BAND:
         offensive_mods.append(_ONE_AND_HALF)
     if not is_physical and attacker_item == _CHOICE_SPECS:
         offensive_mods.append(_ONE_AND_HALF)
     if is_physical and attacker_ability in _DOUBLE_ATTACK_ABILITIES:
         offensive_mods.append(_DOUBLE)
+    if is_physical and attacker_ability == "guts" and field.attacker_burned:
+        offensive_mods.append(_ONE_AND_HALF)
+        assumptions.append("Burn activates Guts, boosting Attack ×1.5.")
     atk_stat = _apply_chain(atk_stat, tuple(offensive_mods))
 
     # --- Defensive stat (stage, then item mods) ---
@@ -480,26 +488,18 @@ def compute_damage(
             stab_value = 1.5
 
     # --- Burn ---
-    is_burned = field.attacker_burned and is_physical
-    if is_burned and attacker_ability == "guts":
-        # Guts ignores the burn drop (and boosts Attack ×1.5, applied here as a fall-through).
-        is_burned = False
-        atk_recompute_note = True
-    else:
-        atk_recompute_note = False
-    if atk_recompute_note:
-        unmodeled.append("Guts attack boost applied approximately")
+    is_burned = field.attacker_burned and is_physical and attacker_ability != "guts" and move.api_name != "facade"
 
     # --- Final-damage "other" modifiers ---
     final_mods: list[int] = []
     if attacker_item == _LIFE_ORB:
         final_mods.append(_LIFE_ORB_MOD)
-    screen_mod = _SCREEN_DOUBLE if field.spread else _SCREEN_SINGLE
+    # VGC is doubles even when a move hits only one target.
     if not is_crit:
         if is_physical and field.reflect:
-            final_mods.append(screen_mod)
+            final_mods.append(_SCREEN_DOUBLE)
         if not is_physical and field.light_screen:
-            final_mods.append(screen_mod)
+            final_mods.append(_SCREEN_DOUBLE)
     if move_type in _DEFENDER_TYPE_HALVING_ABILITIES.get(defender_ability, ()):
         final_mods.append(_HALF)
     final_mod = _chain(tuple(final_mods))
@@ -541,9 +541,9 @@ def compute_damage(
     if weather in ("sun", "rain") and move_type in ("fire", "water"):
         assumptions.append(f"{weather.title()}: {move_type.title()} damage adjusted (×1.5 boosted / ×0.5 weakened).")
     if not is_crit and is_physical and field.reflect:
-        assumptions.append("Reflect: physical damage ×0.5 (×0.667 in doubles).")
+        assumptions.append("Reflect reduces physical damage to about two thirds in doubles.")
     if not is_crit and not is_physical and field.light_screen:
-        assumptions.append("Light Screen: special damage ×0.5 (×0.667 in doubles).")
+        assumptions.append("Light Screen reduces special damage to about two thirds in doubles.")
 
     # Surface ability/item factors we did not model so the UI can flag them.
     if attacker_ability and attacker_ability not in _modeled_attacker_abilities():
@@ -573,7 +573,7 @@ def compute_damage(
         guaranteed_2hko=2 * min_damage >= hp,
         possible_2hko=2 * max_damage >= hp,
         guaranteed_ko_hits=_ko_hits(min_damage, hp),
-        summary=_ko_summary(min_damage, max_damage, hp),
+        summary=_ko_summary(rolls_t, hp),
         unmodeled=tuple(dict.fromkeys(unmodeled)),
         assumptions=tuple(dict.fromkeys(assumptions)),
     )
@@ -613,6 +613,7 @@ def _modeled_items() -> frozenset[str]:
             _ASSAULT_VEST,
             _EVIOLITE,
             _LIFE_ORB,
+            "air balloon",
             *_KNOWN_NEUTRAL_ITEMS,
             *TYPE_BOOST_ITEMS,
         }

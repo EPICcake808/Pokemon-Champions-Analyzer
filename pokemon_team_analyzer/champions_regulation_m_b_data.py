@@ -1,14 +1,7 @@
-"""Regulation M-B ruleset data, modeled as Regulation M-A plus the M-B delta.
+"""M-B adds 22 species, 16 Mega Evolutions and 15 general held items to M-A.
 
-Regulation M-B (active 2026-06-17 through 2026-09-02, including the 2026 World
-Championships) is *additive* over M-A: it keeps the entire M-A pool and adds 22 Pokemon,
-16 Mega Evolutions, and 15 held items, with a small number of base-stat nerfs.
-
-The fully-published parts (new species, new general items, and the mainline-based mega
-stones, which Champions names with the established convention) are encoded directly. The
-not-cleanly-published parts -- the Champions-original mega stones/abilities and the stat
-nerf numbers -- are ingested from Serebii's Champions dex and corroborating sources; any
-value that cannot be verified is left out and flagged rather than guessed.
+Ranked Battles used M-B from June 17 through September 9, 2026. See the updated
+official rules at https://news.pokemon-home.com/en/page/776.html.
 """
 from __future__ import annotations
 
@@ -83,7 +76,7 @@ NEW_MEGAS: tuple[tuple[str, str, tuple[str, ...]], ...] = (
     ("Mega Staraptor", "Staraptite", ("Staraptor",)),     # Contrary
     ("Mega Scolipede", "Scolipite", ("Scolipede",)),      # Shell Armor
     ("Mega Scrafty", "Scraftinite", ("Scrafty",)),        # Intimidate
-    ("Mega Eelektross", "Eelektrossite", ("Eelektross",)),# Elevate (new ability)
+    ("Mega Eelektross", "Eelektrossite", ("Eelektross",)),# Eelevate (new ability)
     ("Mega Pyroar", "Pyroarite", ("Pyroar",)),            # Fire Mane (new ability)
     ("Mega Malamar", "Malamarite", ("Malamar",)),         # Contrary
     ("Mega Barbaracle", "Barbaracite", ("Barbaracle",)),  # Tough Claws

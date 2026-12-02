@@ -8,6 +8,24 @@ const SPECIAL_SHOWDOWN_IDS: Record<string, string> = {
   "basculegion (male)": "basculegion",
   "basculegion (f)": "basculegion-f",
   "basculegion (female)": "basculegion-f",
+  "indeedee (male)": "indeedee",
+  "indeedee (female)": "indeedee-f",
+  "indeedee (f)": "indeedee-f",
+  "indeedee-f": "indeedee-f",
+  "persian (alolan form)": "persian-alola",
+  "persian-alola": "persian-alola",
+  "toxtricity (amped form)": "toxtricity",
+  "toxtricity-amped": "toxtricity",
+  "toxtricity (low key form)": "toxtricity-lowkey",
+  "toxtricity-low-key": "toxtricity-lowkey",
+  "squawkabilly (green plumage)": "squawkabilly",
+  "squawkabilly-green": "squawkabilly",
+  "squawkabilly (blue plumage)": "squawkabilly-blue",
+  "squawkabilly-blue": "squawkabilly-blue",
+  "squawkabilly (yellow plumage)": "squawkabilly-yellow",
+  "squawkabilly-yellow": "squawkabilly-yellow",
+  "squawkabilly (white plumage)": "squawkabilly-white",
+  "squawkabilly-white": "squawkabilly-white",
   "eternal flower floette": "floette-eternal",
   "floette-eternal": "floette-eternal",
   "floette (eternal flower)": "floette-eternal",
@@ -41,7 +59,7 @@ const SHOWDOWN_EV_LABEL_TO_STAT: Record<string, EffortValueStat> = {
   Spe: "speed",
 };
 
-const FORM_DESCRIPTOR_PATTERN = /^(?:M|F|Male|Female|Rotom|[A-Za-z-]+ Form|[A-Za-z-]+ Variety|[A-Za-z-]+ Rotom|Paldean Form \((?:Combat|Blaze|Aqua) Breed\)|(?:Combat|Blaze|Aqua) Breed)$/;
+const FORM_DESCRIPTOR_PATTERN = /^(?:M|F|Male|Female|Rotom|[A-Za-z -]+ (?:Form|Variety|Rotom|Plumage)|Paldean Form \((?:Combat|Blaze|Aqua) Breed\)|(?:Combat|Blaze|Aqua) Breed)$/;
 
 export function parseShowdownTeam(teamText: string): ParsedTeamMember[] {
   if (!teamText.trim()) {
@@ -127,11 +145,11 @@ export function buildPokemonSpriteUrlCandidates(speciesName: string): string[] {
 
 function megaBaseSpeciesName(speciesName: string): string | null {
   const normalized = speciesName.trim().toLowerCase();
-  const spacedMegaMatch = normalized.match(/^mega\s+(.+?)(?:\s+[xy])?$/);
+  const spacedMegaMatch = normalized.match(/^mega\s+(.+?)(?:\s+[xyz])?$/);
   if (spacedMegaMatch) {
     return spacedMegaMatch[1];
   }
-  const dashedMegaMatch = normalized.match(/^(.+?)-mega(?:-[xy])?$/);
+  const dashedMegaMatch = normalized.match(/^(.+?)-mega(?:-[xyz])?$/);
   if (dashedMegaMatch) {
     return dashedMegaMatch[1];
   }
@@ -153,15 +171,13 @@ function parseHeader(header: string): [string, string | null] {
 
 function parseSpecies(speciesText: string): { displayName: string; species: string } {
   const stripped = speciesText.trim();
-  if (stripped.endsWith(" (M)") || stripped.endsWith(" (F)")) {
-    return { displayName: stripped, species: stripped };
-  }
-
-  const nicknameSplit = splitNicknameAndSpecies(stripped);
+  const genderSuffix = stripped.match(/ \([MF]\)$/)?.[0] ?? "";
+  const header = genderSuffix ? stripped.slice(0, -genderSuffix.length) : stripped;
+  const nicknameSplit = splitNicknameAndSpecies(header);
   if (nicknameSplit && !looksLikeFormDescriptor(nicknameSplit.species)) {
     return {
       displayName: nicknameSplit.nickname,
-      species: nicknameSplit.species,
+      species: nicknameSplit.species + genderSuffix,
     };
   }
 
@@ -232,7 +248,9 @@ function serializeShowdownMember(member: ParsedTeamMember): string {
   }
 
   const displayName = member.displayName.trim();
-  const header = displayName && displayName !== species ? `${displayName} (${species})` : species;
+  const genderSuffix = species.match(/ \([MF]\)$/)?.[0] ?? "";
+  const baseSpecies = genderSuffix ? species.slice(0, -genderSuffix.length) : species;
+  const header = displayName && displayName !== species ? `${displayName} (${baseSpecies})${genderSuffix}` : species;
   const lines = [member.item?.trim() ? `${header} @ ${member.item.trim()}` : header];
   const ability = member.ability?.trim();
   const evLine = serializeEvs(member.evs);
@@ -276,12 +294,12 @@ function toPokemonShowdownId(speciesName: string): string {
     return SPECIAL_SHOWDOWN_IDS[normalized];
   }
 
-  const spacedMegaMatch = normalized.match(/^mega\s+(.+?)(?:\s+([xy]))?$/);
+  const spacedMegaMatch = normalized.match(/^mega\s+(.+?)(?:\s+([xyz]))?$/);
   if (spacedMegaMatch) {
     return formatMegaShowdownId(spacedMegaMatch[1], spacedMegaMatch[2]);
   }
 
-  const dashedMegaMatch = normalized.match(/^(.+?)-mega(?:-([xy]))?$/);
+  const dashedMegaMatch = normalized.match(/^(.+?)-mega(?:-([xyz]))?$/);
   if (dashedMegaMatch) {
     return formatMegaShowdownId(dashedMegaMatch[1], dashedMegaMatch[2]);
   }

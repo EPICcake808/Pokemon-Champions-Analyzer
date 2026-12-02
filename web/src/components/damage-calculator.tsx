@@ -220,13 +220,13 @@ export function DamageCalculator({ analysis, members, regulationId }: Props) {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <MatchupTable
           heading="Incoming threats"
-          caption="How the meta's defining nukes hit your team (assumed build shown under each)."
+          caption="Damage from the curated Regulation M-A attackers. Each row shows the assumed build."
           rows={grid?.incoming ?? []}
           benchmarkSide="attacker"
         />
         <MatchupTable
           heading="Your offense vs common walls"
-          caption="Whether your attackers break the format's bulky pivots (assumed build shown under each)."
+          caption="Damage to the curated Regulation M-A defenders. Each row shows the assumed build."
           rows={grid?.outgoing ?? []}
           benchmarkSide="defender"
         />
@@ -363,7 +363,7 @@ export function DamageCalculator({ analysis, members, regulationId }: Props) {
                 <span className="ml-3 text-sm text-white/70">{roll.summary}</span>
               </p>
               <p className="text-xs text-[var(--fg-muted)]">
-                {roll.min_damage}–{roll.max_damage} of {roll.defender_hp} HP · type ×{roll.type_multiplier} · STAB{" "}
+                {roll.min_damage}–{roll.max_damage} of {roll.defender_hp} HP · {formatLabel(roll.move_type)} ×{roll.type_multiplier} · STAB{" "}
                 {roll.stab}
               </p>
               {roll.assumptions?.length ? (
@@ -381,7 +381,9 @@ export function DamageCalculator({ analysis, members, regulationId }: Props) {
             </div>
           ) : (
             <p className="mt-4 border-t border-[var(--line)] pt-4 text-xs text-[var(--fg-muted)]">
-              {result.move.name} is a status move — it deals no direct damage.
+              {result.move.category === "status"
+                ? `${result.move.name} is a status move and deals no direct damage.`
+                : `A damage roll is unavailable for ${result.move.name} with these inputs.`}
             </p>
           )
         ) : null}

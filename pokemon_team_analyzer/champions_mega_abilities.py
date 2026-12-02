@@ -8,7 +8,7 @@ form. It is applied *only* when PokeAPI returns no abilities, so any ability Pok
 (e.g. ``raichu-mega-x`` -> ``electric-surge``) always wins.
 
 Values are verified against Serebii's Champions dex and corroborating coverage. ``fire-mane``
-(Mega Pyroar) and ``elevate`` (Mega Eelektross) are abilities new to the series.
+(Mega Pyroar) and ``eelevate`` (Mega Eelektross) are abilities new to the series.
 """
 from __future__ import annotations
 
@@ -18,7 +18,7 @@ CHAMPIONS_MEGA_ABILITY_OVERRIDES: dict[str, tuple[str, ...]] = {
     "staraptor-mega": ("contrary",),
     "scolipede-mega": ("shell-armor",),
     "scrafty-mega": ("intimidate",),
-    "eelektross-mega": ("elevate",),
+    "eelektross-mega": ("eelevate",),
     "pyroar-mega": ("fire-mane",),
     "malamar-mega": ("contrary",),
     "barbaracle-mega": ("tough-claws",),
@@ -26,6 +26,13 @@ CHAMPIONS_MEGA_ABILITY_OVERRIDES: dict[str, tuple[str, ...]] = {
     "falinks-mega": ("defiant",),
     "raichu-mega-x": ("electric-surge",),
     "raichu-mega-y": ("no-guard",),
+    # Regulation M-C, including the three distinct Z forms.
+    "absol-mega-z": ("sharpness",),
+    "salamence-mega": ("aerilate",),
+    "garchomp-mega-z": ("levitate",),
+    "lucario-mega-z": ("aura-guard",),
+    "golisopod-mega": ("tough-claws",),
+    "baxcalibur-mega": ("thermal-exchange",),
 }
 
 

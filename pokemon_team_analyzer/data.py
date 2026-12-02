@@ -44,7 +44,10 @@ SPECIES_ALIAS_OVERRIDES = {
     "mega-eternal-flower-floette": "floette-mega",
     "mimikyu": "mimikyu-disguised",
     "morpeko": "morpeko-full-belly",
-        "palafin": "palafin-zero",
+    "palafin": "palafin-zero",
+    "persian-alolan-form": "persian-alola",
+    "toxtricity-amped-form": "toxtricity-amped",
+    "toxtricity-low-key-form": "toxtricity-low-key",
     "sirfetchd": "sirfetchd",
     "mr-mime": "mr-mime",
     "mr-rime": "mr-rime",
@@ -240,10 +243,10 @@ def _mega_species_candidate(species_name: str) -> str | None:
     lowered = stripped.lower()
     if lowered.startswith("mega "):
         base_name = stripped[5:].strip()
-        if base_name.lower().endswith(" x") or base_name.lower().endswith(" y"):
+        if base_name.lower().endswith((" x", " y", " z")):
             return f"{normalize_showdown_name(base_name[:-2], convert_gender_suffix=True)}-mega-{base_name[-1].lower()}"
         return f"{normalize_showdown_name(base_name, convert_gender_suffix=True)}-mega"
-    if re.search(r"-mega(?:-[xy])?$", lowered):
+    if re.search(r"-mega(?:-[xyz])?$", lowered):
         return normalize_showdown_name(species_name, convert_gender_suffix=True)
     return None
 
@@ -253,7 +256,7 @@ def _base_species_from_mega_species_name(species_name: str) -> str | None:
     lowered = stripped.lower()
     if lowered.startswith("mega "):
         base_name = stripped[5:].strip()
-        if base_name.lower().endswith(" x") or base_name.lower().endswith(" y"):
+        if base_name.lower().endswith((" x", " y", " z")):
             return base_name[:-2].strip()
         return base_name
     if "-mega-" in lowered:
@@ -347,6 +350,7 @@ def _deserialize_species_data(payload: dict[str, Any]) -> SpeciesData:
         base_special_attack=base_stats["special_attack"],
         base_special_defense=base_stats["special_defense"],
         base_speed=base_stats["speed"],
+        abilities=_cached_species_abilities(payload) or champions_mega_ability_overrides(api_name),
     )
 
 
@@ -462,7 +466,10 @@ def _cached_species_has_full_stats(payload: dict[str, Any]) -> bool:
 def _cached_species_abilities(payload: dict[str, Any] | None) -> tuple[str, ...] | None:
     if not payload or "abilities" not in payload:
         return None
-    return tuple(str(ability_name) for ability_name in payload.get("abilities", ()))
+    abilities = tuple(str(ability_name) for ability_name in payload.get("abilities", ()))
+    if payload.get("api_name") == "eelektross-mega" and abilities == ("elevate",):
+        return ("eelevate",)  # Older caches used the pre-release spelling.
+    return abilities
 
 
 def _cached_move_has_full_metadata(payload: dict[str, Any]) -> bool:

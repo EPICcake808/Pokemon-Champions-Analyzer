@@ -212,6 +212,7 @@ class SpeciesData:
     base_special_attack: int
     base_special_defense: int
     base_speed: int
+    abilities: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)

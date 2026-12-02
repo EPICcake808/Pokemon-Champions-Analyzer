@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections import Counter
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from itertools import combinations
 from statistics import median, pstdev
 from typing import Iterable, cast
@@ -124,7 +124,8 @@ MEGA_STONE_CONTEXT_ABILITIES = {
 DEFENSIVE_ABILITY_IMMUNITIES = {
     "dry skin": ("water",),
     "earth eater": ("ground",),
-    "elevate": ("ground",),
+    "eelevate": ("ground",),
+    "elevate": ("ground",),  # Older imports.
     "flash fire": ("fire",),
     "levitate": ("ground",),
     "lightning rod": ("electric",),
@@ -2119,6 +2120,8 @@ def _resolve_members(
         species_data = apply_regulation_stat_overrides(
             provider.get_species(species_name), regulation_id
         )
+        if "-mega" in species_data.api_name and len(species_data.abilities) == 1:
+            pokemon_set = replace(pokemon_set, ability=species_data.abilities[0].replace("-", " ").title())
         move_data = tuple(provider.get_move(move_name) for move_name in pokemon_set.moves)
         members.append(TeamMember(pokemon_set=pokemon_set, species_data=species_data, move_data=move_data))
     return members
@@ -4365,7 +4368,7 @@ def infer_meta_analysis(
 
     notes = [
         (
-            f"Weighted against current Regulation M-A tournament-result teams, using mode, broad-style, and shell-context signals, this team grades as "
+            f"Weighted against the tournament teams on the displayed board, using mode, broad-style, and shell-context signals, this team grades as "
             f"{meta_label.replace('_', ' ')} at {overall_score}, with {positive_weight_share}% of the tracked board "
             f"scoring favorable and {negative_weight_share}% scoring pressured."
         )
@@ -7987,12 +7990,9 @@ def _dedupe_preserving_order(values: Iterable[str]) -> list[str]:
 
 
 def _render_species_token(species_token: str) -> str:
-    if species_token.endswith("-mega-x"):
-        base_name = species_token[: -len("-mega-x")]
-        return f"Mega {base_name.replace('-', ' ').title()} X"
-    if species_token.endswith("-mega-y"):
-        base_name = species_token[: -len("-mega-y")]
-        return f"Mega {base_name.replace('-', ' ').title()} Y"
+    if species_token.endswith(("-mega-x", "-mega-y", "-mega-z")):
+        base_name = species_token[:-len("-mega-x")]
+        return f"Mega {base_name.replace('-', ' ').title()} {species_token[-1].upper()}"
     if species_token.endswith("-mega"):
         base_name = species_token[: -len("-mega")]
         return f"Mega {base_name.replace('-', ' ').title()}"

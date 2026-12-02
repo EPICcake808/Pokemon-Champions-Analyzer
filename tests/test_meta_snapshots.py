@@ -3,6 +3,8 @@ from __future__ import annotations
 import json
 import os
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 from pokemon_team_analyzer.champions_m_a_tournament_meta import (
@@ -19,7 +21,7 @@ from pokemon_team_analyzer.meta_snapshots import (
     is_proxy_board,
     resolve_board_regulation_id,
 )
-from pokemon_team_analyzer.regulations import DEFAULT_REGULATION_ID, M_B_REGULATION_ID
+from pokemon_team_analyzer.regulations import DEFAULT_REGULATION_ID, M_B_REGULATION_ID, M_C_REGULATION_ID
 
 
 class _DummyHttpResponse:
@@ -108,6 +110,7 @@ class RuntimeMetaSnapshotTests(unittest.TestCase):
         document = regulations[0]
         self.assertEqual(document["regulationId"], DEFAULT_REGULATION_ID)
         self.assertEqual(document["sourceLabel"], BUILT_IN_META_SNAPSHOT_SOURCE_LABEL)
+        self.assertEqual(document["updatedAt"][:10], TOURNAMENT_META_AS_OF)
         self.assertEqual(document["tournamentTeamSnapshots"][0]["slug"], TOURNAMENT_TEAM_SNAPSHOTS[0]["slug"])
         self.assertIsInstance(document["tournamentTeamSnapshots"][0]["modes"], list)
 
@@ -163,6 +166,7 @@ class MetaProvenanceTests(unittest.TestCase):
                 provenance = get_tournament_meta_provenance(DEFAULT_REGULATION_ID)
 
         self.assertEqual(provenance["as_of"], "2026-06-10T12:00:00Z")
+        self.assertIsNone(provenance["latest_tournament_date"])
         self.assertTrue(provenance["is_live"])
         # A feed without commonMetaPokemon is live but not usage-based.
         self.assertFalse(provenance["usage_based"])
@@ -210,6 +214,7 @@ def _usage_feed_payload() -> dict[str, object]:
         ],
         "provenance": {
             "sampleSize": 177,
+            "latestTournamentDate": "2026-06-10",
             "authoritativeSource": {
                 "name": "Limitless",
                 "url": "https://play.limitlesstcg.com/tournaments/completed?game=VGC",
@@ -259,6 +264,8 @@ class RuntimeUsageMetaTests(unittest.TestCase):
         provenance = self._with_feed(run)
         self.assertTrue(provenance["usage_based"])
         self.assertEqual(provenance["sample_size"], 177)
+        self.assertEqual(provenance["latest_tournament_date"], "2026-06-10")
+        self.assertEqual(provenance["as_of"], "2026-06-12T09:00:00Z")
         self.assertTrue(provenance["is_live"])
         self.assertIn("usage", provenance["methodology"].lower())
         labels = [source["label"] for source in provenance["sources"]]
@@ -368,6 +375,49 @@ class MetaBoardCutoffTests(unittest.TestCase):
             return _DummyHttpResponse(payload)
 
         return _side_effect
+
+    @patch("pokemon_team_analyzer.meta_snapshots._REPO_BOARD_PATH", Path("/nonexistent/meta-snapshots.json"))
+    def test_m_c_uses_the_most_recent_predecessor_with_a_board(self) -> None:
+        from urllib.parse import parse_qs, urlsplit
+
+        def get_board(request, **_kwargs):
+            regulation = parse_qs(urlsplit(request.full_url).query)["regulationId"][0]
+            size = 5 if regulation == M_C_REGULATION_ID else 50
+            return _DummyHttpResponse(_board_payload(regulation, size, "sample-shell"))
+
+        with patch.dict(os.environ, {"POKEMON_ANALYZER_META_SNAPSHOT_URL": "https://example.com/meta"}):
+            with patch("pokemon_team_analyzer.meta_snapshots.urlopen", side_effect=get_board):
+                self.assertEqual(resolve_board_regulation_id(M_C_REGULATION_ID), M_B_REGULATION_ID)
+                info = get_tournament_meta_provenance(M_C_REGULATION_ID)
+                self.assertEqual(info["proxy_source_regulation_id"], M_B_REGULATION_ID)
+
+    def test_m_c_selects_freshest_available_board_even_if_remote_fails(self) -> None:
+        local = _board_payload(M_C_REGULATION_ID, 100, "bundled-shell")
+        local["updatedAt"] = "2026-11-30T14:00:00Z"
+        local["provenance"]["latestTournamentDate"] = "2026-11-29"
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "meta-snapshots.json"
+            path.write_text(json.dumps({"regulations": [local]}))
+            with patch("pokemon_team_analyzer.meta_snapshots._REPO_BOARD_PATH", path), patch.dict(
+                os.environ, {"POKEMON_ANALYZER_META_SNAPSHOT_URL": "https://example.com/meta"}
+            ):
+                cases = [
+                    (None, None, "bundled-shell"),
+                    ("2026-11-29", None, "bundled-shell"),
+                    ("2026-12-01", None, "live-shell"),
+                    ("2026-12-01", "2026-11-27", "bundled-shell"),
+                    ("2026-12-01", "2026-11-29", "live-shell"),
+                    ("2026-11-30", "2026-11-30", "live-shell"),
+                ]
+                for date, latest_event, expected in cases:
+                    with self.subTest(remote=date, latest_event=latest_event):
+                        clear_runtime_meta_snapshot_cache()
+                        remote = _board_payload(M_C_REGULATION_ID, 120, "live-shell")
+                        remote["updatedAt"] = f"{date}T14:00:00Z"
+                        remote["provenance"]["latestTournamentDate"] = latest_event
+                        with patch("pokemon_team_analyzer.meta_snapshots.urlopen", return_value=_DummyHttpResponse(remote),
+                                   side_effect=OSError("offline") if date is None else None):
+                            self.assertEqual(get_tournament_team_snapshots(M_C_REGULATION_ID)[0]["slug"], expected)
 
     def test_m_b_uses_own_board_once_above_cutoff(self) -> None:
         # M-B's own board has plenty of teams (>= 30) -> serve M-B, drop the proxy.

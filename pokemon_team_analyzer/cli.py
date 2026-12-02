@@ -132,6 +132,9 @@ def main(argv: list[str] | None = None) -> int:
 
         print(render_legality_error(error.legality))
         return 2
+    except ValueError as error:
+        print(json.dumps({"error": str(error)}, indent=2) if args.json else str(error))
+        return 2
 
     if args.json:
         print(json.dumps(analysis.to_dict(), indent=2))
@@ -189,7 +192,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--slot-doctor-json",
         metavar="PAYLOAD",
-        help="Diagnose gaps and suggest M-A-legal fixes from a JSON payload (teamText) and exit.",
+        help="Diagnose gaps and suggest legal fixes for the selected regulation from a JSON payload (teamText) and exit.",
     )
     return parser
 
@@ -209,7 +212,7 @@ def _builder_species_options_as_dict(species_name: str, regulation_id: str) -> d
         "species": canonical_species,
         "types": list(species_data.types),
         "abilities": list(provider.get_species_abilities(canonical_species)),
-        "moves": list(get_allowed_moves_for_species(move_source_species)),
+        "moves": list(get_allowed_moves_for_species(move_source_species, regulation.id)),
         "base_stats": {
             "hp": species_data.base_hp,
             "attack": species_data.base_attack,

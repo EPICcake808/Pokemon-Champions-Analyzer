@@ -6,6 +6,10 @@ The format is based on Keep a Changelog, with release sections grouped by what c
 
 ## [Unreleased]
 
+- Added Regulation Set M-C to the catalog and web builder, including the new Z Mega Evolutions. Bundled M-C learnsets so move legality works offline for every eligible form. Corrected M-B’s extended end date.
+- Scoped tournament ingestion and usage labels to the selected regulation. Refreshing a board preserves archived formats and their provenance.
+- Fixed team import, Stat Point and move validation, and damage calculations for Mega forms, weather and defensive screens.
+
 ## [0.5.0] - 2026-06-18
 
 Multi-regulation support. Pokemon Champions Regulation M-B (live 17 June - 2 September 2026,

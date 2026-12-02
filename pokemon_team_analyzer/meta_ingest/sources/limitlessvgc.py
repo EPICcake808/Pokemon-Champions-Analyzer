@@ -11,7 +11,7 @@ need as data-attributes::
     <tr data-date="2026-06-06" data-name="Special Event Turin" data-format="m-a"
         data-players="940" ...><td>…/tournaments/435…</td></tr>
 
-so events are filtered to Regulation M-A by ``data-format`` and tiered by name. Each
+so events are filtered to the selected regulation by ``data-format`` and tiered by name. Each
 tournament detail page (``/tournaments/{id}``) is a standings table of
 ``<tr data-rank="N">`` rows, each listing a player's team as base-species
 ``/pokemon/{token}`` links (no items/moves — so these rosters are usage-only, not used
@@ -21,15 +21,15 @@ for shell discovery). ``data-rank`` gives the placement used for top-cut weighti
 from __future__ import annotations
 
 import re
-from datetime import UTC, datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
 from bs4 import BeautifulSoup
 
+from .. import DEFAULT_FORMAT_CODE
 from ..http import HttpError, get_text
-from .limitless import Roster, Tournament, _parse_iso, render_showdown_text, species_token
+from .limitless import Roster, Tournament, _is_target_format, _parse_iso, render_showdown_text, species_token
 
 BASE = "https://limitlessvgc.com"
-TARGET_FORMAT = "m-a"
 
 # Official-tier classification from the (trustworthy) official event name.
 _INTERNATIONAL_CODES = re.compile(r"\b(naic|euic|ocic|laic)\b")
@@ -50,14 +50,15 @@ def classify_tier(name: str) -> str:
     return "other_official"
 
 
-def parse_listing(html: str, *, since_days: int, now: datetime | None = None) -> list[Tournament]:
-    current_time = (now or datetime.now(UTC)).astimezone(UTC)
+def parse_listing(html: str, *, since_days: int, format_code: str | None = DEFAULT_FORMAT_CODE, now: datetime | None = None) -> list[Tournament]:
+    current_time = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)
     cutoff = current_time - timedelta(days=since_days)
     soup = BeautifulSoup(html, "html.parser")
     tournaments: list[Tournament] = []
 
     for row in soup.select("tr[data-format]"):
-        if (row.get("data-format") or "").strip().lower() != TARGET_FORMAT:
+        row_format = str(row.get("data-format") or "").strip().lower()
+        if not _is_target_format(row_format, format_code):
             continue
         link = row.select_one('a[href^="/tournaments/"]')
         if not link:
@@ -67,7 +68,7 @@ def parse_listing(html: str, *, since_days: int, now: datetime | None = None) ->
             continue
         raw_date = (row.get("data-date") or "").strip()
         parsed_date = _parse_iso(raw_date) if raw_date else None
-        if parsed_date is not None and parsed_date < cutoff:
+        if parsed_date is None or not cutoff <= parsed_date <= current_time:
             continue
         name = (row.get("data-name") or link.get_text(strip=True) or "").strip()
         try:
@@ -79,7 +80,7 @@ def parse_listing(html: str, *, since_days: int, now: datetime | None = None) ->
                 id=tournament_id,
                 name=name,
                 date=raw_date,
-                format=TARGET_FORMAT,
+                format=row_format,
                 players=players,
                 tier=classify_tier(name),
                 source="limitlessvgc",
@@ -90,12 +91,13 @@ def parse_listing(html: str, *, since_days: int, now: datetime | None = None) ->
 
 
 def list_official_tournaments(
-    *, since_days: int = 60, now: datetime | None = None, sleep=None
+    *, since_days: int = 60, format_code: str | None = DEFAULT_FORMAT_CODE, now: datetime | None = None, sleep=None
 ) -> list[Tournament]:
     kwargs = {} if sleep is None else {"sleep": sleep}
     # The format filter narrows server-side; we still filter client-side for safety.
-    html = get_text(f"{BASE}/tournaments?format={TARGET_FORMAT}", **kwargs)
-    return parse_listing(html, since_days=since_days, now=now)
+    query = f"?format={format_code.lower()}" if format_code else ""
+    html = get_text(f"{BASE}/tournaments{query}", **kwargs)
+    return parse_listing(html, since_days=since_days, format_code=format_code, now=now)
 
 
 def parse_standings(tournament: Tournament, html: str) -> list[Roster]:
@@ -212,6 +214,7 @@ def fetch_official_rosters(tournament: Tournament, *, sleep=None) -> list[Roster
 def collect_official_rosters(
     *,
     since_days: int = 60,
+    format_code: str = DEFAULT_FORMAT_CODE,
     top_cut_for_discovery: int = 32,
     now: datetime | None = None,
     sleep=None,
@@ -230,7 +233,7 @@ def collect_official_rosters(
 
     warnings: list[str] = []
     try:
-        tournaments = list_official_tournaments(since_days=since_days, now=now, sleep=sleep)
+        tournaments = list_official_tournaments(since_days=since_days, format_code=format_code, now=now, sleep=sleep)
     except HttpError as error:
         return [], [], [f"limitlessvgc listing unavailable: {error.reason}"]
 
@@ -252,11 +255,13 @@ def collect_official_rosters(
         )
         for roster in ranked[:top_cut_for_discovery]:
             if not roster.team_id:
+                rosters.append(roster)
                 continue
             try:
                 decklist = fetch_team_detail(roster.team_id, sleep=sleep)
             except HttpError as error:
                 warnings.append(f"team detail failed ({tournament.name} #{roster.placing}): {error.reason}")
+                rosters.append(roster)
                 continue
             if decklist:
                 rosters.append(_enrich_with_decklist(roster, decklist))

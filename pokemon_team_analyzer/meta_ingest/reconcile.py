@@ -18,7 +18,6 @@ from .usage import UsageReport, base_species_token
 # A top-of-meta token is "missing" from a secondary source if it doesn't appear in
 # the source's leaderboard at all — worth surfacing as a possible sampling gap.
 _TOP_N = 12
-_LEADERBOARD_DEPTH = 20
 
 
 @dataclass
@@ -51,8 +50,9 @@ class ReconcileReport:
                 if unavailable
                 else ""
             ),
-            f"Top-10 usage agreement with cross-checks: {self.top10_overlap:.0%}.",
         ]
+        if available:
+            notes.append(f"Top-10 usage agreement with cross-checks: {self.top10_overlap:.0%}.")
         flagged = [c for c in self.comparisons if c.flags]
         if flagged:
             notes.append(
@@ -68,7 +68,10 @@ class ReconcileReport:
             status = "ok" if source["available"] else "UNAVAILABLE"
             lines.append(f"  [{status}] {source['name']}: {source['note']} ({source['url']})")
         lines.append("")
-        lines.append(f"  Top-10 usage agreement with cross-checks: {self.top10_overlap:.0%}")
+        if any(source["available"] for source in self.sources):
+            lines.append(f"  Top-10 usage agreement with cross-checks: {self.top10_overlap:.0%}")
+        else:
+            lines.append("  No secondary usage data available for comparison.")
         lines.append("")
         header = f"  {'species':24s} {'limitless':>10s}"
         secondary_names = [s["name"] for s in self.sources if s["available"]]
@@ -102,8 +105,9 @@ def _base_normalized_token_pct(source: SourceUsage) -> dict[str, float]:
 def reconcile(usage: UsageReport, secondary_sources: list[SourceUsage]) -> ReconcileReport:
     # Reconcile against RAW usage (not the weighted headline): Pikalytics reports a
     # raw share of teams, so weighted usage would diverge by design.
-    limitless_top = usage.top(_TOP_N)
-    limitless_top10_tokens = {entry.token for entry in usage.top(10)}
+    raw_ranked = sorted(usage.entries, key=lambda entry: (-entry.team_count, entry.token))
+    limitless_top = raw_ranked[:_TOP_N]
+    limitless_top10_tokens = {entry.token for entry in raw_ranked[:10]}
 
     sources_meta: list[dict[str, object]] = [
         {
@@ -133,7 +137,8 @@ def reconcile(usage: UsageReport, secondary_sources: list[SourceUsage]) -> Recon
     # Directional agreement: of our top-10, how many also appear in each cross-check?
     overlaps: list[float] = []
     for source in available_sources:
-        source_tokens = set(base_maps[source.name])
+        values = base_maps[source.name]
+        source_tokens = set(sorted(values, key=lambda token: (-values[token], token))[:10])
         if limitless_top10_tokens:
             overlaps.append(len(limitless_top10_tokens & source_tokens) / len(limitless_top10_tokens))
     top10_overlap = sum(overlaps) / len(overlaps) if overlaps else 0.0

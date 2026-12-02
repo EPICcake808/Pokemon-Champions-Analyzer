@@ -7,8 +7,9 @@ import json
 import os
 import sys
 from dataclasses import dataclass
-from datetime import UTC, datetime
+from datetime import datetime, timezone
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 
 from ..analyzer import COMMON_META_POKEMON_CONTEXT, _render_series, _render_species_token
 from . import DEFAULT_FORMAT_CODE, DEFAULT_REGULATION_ID
@@ -19,11 +20,14 @@ from .sources import SourceUsage
 from .sources import limitless, limitlessvgc, pikalytics, pokemon_zone
 from .usage import UsageReport, compute_usage
 
-SOURCE_LABEL = "Pokemon Champions Analyzer automated multi-source Regulation M-A meta board"
 MAX_COMMON_META_POKEMON = 10
 _REPO_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_OUT_PATH = _REPO_ROOT / "build" / "meta-snapshots.json"
 PUBLISH_OUT_PATH = _REPO_ROOT / "web" / "public" / "meta-snapshots.json"
+
+
+class NoTournamentData(RuntimeError):
+    """No teams were available for the requested format and window."""
 
 
 @dataclass
@@ -38,11 +42,11 @@ class IngestResult:
 def _iso_now() -> str:
     # Zod's z.string().datetime() requires a trailing "Z" (UTC) and rejects
     # numeric offsets, so emit the same form the rest of the app uses.
-    return datetime.now(UTC).isoformat().replace("+00:00", "Z")
+    return datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
 
 
 def _build_common_meta_pokemon(
-    usage: UsageReport, snapshots: list[dict[str, object]]
+    usage: UsageReport, snapshots: list[dict[str, object]], format_code: str = DEFAULT_FORMAT_CODE
 ) -> list[dict[str, object]]:
     featured_by_token: dict[str, list[str]] = {}
     for snapshot in snapshots:
@@ -61,13 +65,13 @@ def _build_common_meta_pokemon(
             featured_text = _render_series(featured[:2]) if featured else ""
             if featured_text:
                 why_used = (
-                    f"{species} runs on {entry.raw_usage_pct:.1f}% of sampled Regulation M-A teams, "
+                    f"{species} runs on {entry.raw_usage_pct:.1f}% of sampled Regulation {format_code} teams, "
                     f"turning up in shells like {featured_text}. That much usage across different "
                     f"team styles is what lands it on the meta board."
                 )
             else:
                 why_used = (
-                    f"{species} runs on {entry.raw_usage_pct:.1f}% of sampled Regulation M-A teams, "
+                    f"{species} runs on {entry.raw_usage_pct:.1f}% of sampled Regulation {format_code} teams, "
                     f"spread across a range of team styles rather than tied to one shell — enough usage "
                     f"to land it on the meta board."
                 )
@@ -87,7 +91,6 @@ def _build_common_meta_pokemon(
                 "whyUsed": why_used[:400],
                 "whatItDoes": what_it_does[:400],
                 "featuredTeams": featured,
-                # Extra provenance (tolerated by the web schema; surfaced in a later pass).
                 "weightedUsagePercent": entry.weighted_usage_pct,
                 "usagePercent": entry.raw_usage_pct,
                 "teamCount": entry.team_count,
@@ -118,23 +121,20 @@ def build_feed(
         max_tournaments=max_tournaments,
         on_progress=on_progress,
     )
-    if not platform_rosters:
-        raise RuntimeError(
-            "No rosters were collected from Limitless (the authoritative source). "
-            "Widen --since, lower --min-players, or check connectivity."
-        )
-
-    # Official-event rosters (Regionals/Internationals/Specials/Worlds): species only,
-    # so they feed the weighted usage ranking but not shell discovery.
+    # Official standings contribute to usage even when full team details are unavailable.
     official_rosters: list = []
     official_tournaments: list = []
     if include_officials:
         official_rosters, official_tournaments, official_warnings = limitlessvgc.collect_official_rosters(
-            since_days=officials_since_days
+            since_days=officials_since_days, format_code=format_code
         )
         warnings.extend(official_warnings)
 
     all_rosters = platform_rosters + official_rosters
+    if not all_rosters:
+        if warnings:
+            raise RuntimeError("Tournament collection failed: " + "; ".join(warnings[:3]))
+        raise NoTournamentData(f"No Regulation {format_code} rosters in the requested window.")
     usage = compute_usage(
         all_rosters,
         tournament_count=len(tournaments) + len(official_tournaments),
@@ -151,11 +151,13 @@ def build_feed(
 
     secondary_sources: list[SourceUsage] = []
     if include_secondary:
-        secondary_sources = [pikalytics.fetch_usage(), pokemon_zone.fetch_usage()]
+        secondary_sources = [pikalytics.fetch_usage(format_code=format_code)]
+        if format_code.upper() == DEFAULT_FORMAT_CODE:
+            secondary_sources.append(pokemon_zone.fetch_usage())
     reconcile_report = reconcile(usage, secondary_sources)
 
     generated_at = _iso_now()
-    common_meta = _build_common_meta_pokemon(usage, discovery.snapshots)
+    common_meta = _build_common_meta_pokemon(usage, discovery.snapshots, format_code)
 
     official_summary = (
         ", ".join(f"{t.name} ({t.tier.replace('_', ' ')}, {t.players})" for t in official_tournaments[:4])
@@ -169,22 +171,23 @@ def build_feed(
         "is retained for transparency.",
         f"Official events weighted in: {official_summary}.",
         f"Discovered {len(discovery.snapshots)} representative shells from {discovery.teams_analyzed} "
-        f"analyzed grassroots teams ({discovery.clusters_formed} clusters).",
+        f"analyzed tournament rosters ({discovery.clusters_formed} clusters).",
         *reconcile_report.to_notes(),
-        "Provenance: limitlessvgc.com (official results) + Limitless tournament API (grassroots), "
-        "cross-checked against Pikalytics and Pokémon Zone.",
     ]
 
+    # Limitless publishes an event date separately from the time of this refresh.
+    event_dates = [limitless._parse_iso(t.date) for t in (*tournaments, *official_tournaments)]
+    latest_event = max((date for date in event_dates if date is not None), default=None)
     document = {
         "regulationId": regulation_id,
         "updatedAt": generated_at,
-        "sourceLabel": SOURCE_LABEL,
+        "sourceLabel": f"Pokemon Champions Analyzer automated Regulation {format_code} meta board",
         "notes": [note[:400] for note in notes][:20],
         "commonMetaPokemon": common_meta,
         "tournamentTeamSnapshots": discovery.snapshots,
-        # Extra provenance block (tolerated by the web schema today).
         "provenance": {
             "generatedAt": generated_at,
+            "latestTournamentDate": latest_event.date().isoformat() if latest_event else None,
             "windowDays": since_days,
             "officialsWindowDays": officials_since_days,
             "sampleSize": usage.sample_size,
@@ -192,13 +195,13 @@ def build_feed(
             "officialEventCount": usage.official_count,
             "tierBreakdown": usage.tier_breakdown,
             "officialEvents": [
-                {"name": t.name, "tier": t.tier, "players": t.players, "url": t.url}
+                {"name": t.name, "date": t.date, "tier": t.tier, "players": t.players, "url": t.url}
                 for t in official_tournaments
             ],
             "sources": reconcile_report.sources,
             "authoritativeSource": {
-                "name": "limitlessvgc.com (official results)",
-                "url": "https://limitlessvgc.com/tournaments",
+                "name": "Limitless VGC (official results)" if official_rosters else "Limitless tournament platform",
+                "url": "https://limitlessvgc.com/tournaments" if official_rosters else "https://play.limitlesstcg.com/tournaments/completed?game=VGC",
             },
         },
     }
@@ -222,7 +225,7 @@ def build_feed(
 def _parse_args(argv: list[str]) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         prog="python -m pokemon_team_analyzer.meta_ingest",
-        description="Build the Champions Regulation M-A meta-snapshot feed from real tournament data.",
+        description="Build a Champions regulation meta-snapshot feed from real tournament data.",
     )
     parser.add_argument("--since", type=int, default=30, help="Grassroots lookback window in days (default 30).")
     parser.add_argument(
@@ -296,9 +299,7 @@ def main(argv: list[str] | None = None) -> int:
             include_officials=not args.no_officials,
             on_progress=progress,
         )
-    except RuntimeError as error:
-        # build_feed raises RuntimeError when there are no rosters / no discoverable shells.
-        # For a regulation that has no tournament data yet, that is expected: skip cleanly.
+    except NoTournamentData as error:
         if args.skip_if_empty:
             print(
                 f"No board built for regulation '{args.regulation}' (no data yet); skipping: {error}",
@@ -337,7 +338,20 @@ def main(argv: list[str] | None = None) -> int:
 
     out_path = args.out or (PUBLISH_OUT_PATH if args.write else DEFAULT_OUT_PATH)
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(json.dumps(result.feed, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    output_feed = result.feed
+    if args.write and out_path.exists():
+        previous = json.loads(out_path.read_text(encoding="utf-8"))
+        validate_feed(previous)
+        boards = {board["regulationId"]: board for board in previous["regulations"]}
+        boards.update({board["regulationId"]: board for board in result.feed["regulations"]})
+        output_feed = {**result.feed, "regulations": list(boards.values())}
+        validate_feed(output_feed)
+    with NamedTemporaryFile(mode="w", dir=out_path.parent, encoding="utf-8", delete=False) as output:
+        json.dump(output_feed, output, indent=2, ensure_ascii=False)
+        output.write("\n")
+    # The served artifact must be readable by the web process.
+    os.chmod(output.name, 0o644)
+    os.replace(output.name, out_path)
     print(f"\nWrote validated feed -> {out_path}", file=sys.stderr)
 
     # Publish to the DB-backed route (the file is already written, so a publish failure

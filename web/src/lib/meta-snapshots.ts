@@ -7,6 +7,8 @@ import { db } from "@/db";
 import { publishedMetaSnapshots } from "@/db/schema";
 
 const snapshotString = z.string().trim().min(1);
+const count = z.number().int().nonnegative();
+const percent = z.number().min(0).max(100);
 
 export const tournamentTeamSnapshotSchema = z
   .object({
@@ -22,6 +24,9 @@ export const tournamentTeamSnapshotSchema = z
     broad_mix: z.record(z.string(), z.number().min(0).max(4)),
     key_pokemon: z.array(snapshotString.max(80)).min(1).max(12),
     key_cores: z.array(snapshotString.max(160)).min(1).max(8),
+    provenance_urls: z.array(z.string().url()).optional(),
+    team_count: count.optional(),
+    is_official: z.boolean().optional(),
   })
   .superRefine((snapshot, context) => {
     for (const mode of snapshot.modes) {
@@ -37,10 +42,14 @@ export const tournamentTeamSnapshotSchema = z
 
 export const commonMetaPokemonSchema = z.object({
   species: snapshotString.max(120),
-  metaShare: z.number().min(0).max(100),
+  metaShare: percent,
   whyUsed: snapshotString.max(400),
   whatItDoes: snapshotString.max(400),
   featuredTeams: z.array(snapshotString.max(120)).max(3).default([]),
+  weightedUsagePercent: percent.optional(),
+  usagePercent: percent.optional(),
+  teamCount: count.optional(),
+  sampleSize: count.optional(),
 });
 
 export const publishedMetaSnapshotDocumentSchema = z.object({
@@ -48,6 +57,11 @@ export const publishedMetaSnapshotDocumentSchema = z.object({
   updatedAt: z.string().datetime().optional(),
   sourceLabel: snapshotString.max(240).optional(),
   notes: z.array(snapshotString.max(400)).max(20).default([]),
+  // Keep the ingest diagnostics as well as the sample size used for proxy hand-off.
+  provenance: z.object({
+    sampleSize: count.optional(),
+    latestTournamentDate: z.iso.date().nullish(),
+  }).passthrough().optional(),
   commonMetaPokemon: z.array(commonMetaPokemonSchema).max(16).default([]),
   tournamentTeamSnapshots: z.array(tournamentTeamSnapshotSchema).min(1).max(64),
 });
@@ -302,13 +316,10 @@ function renderSeries(values: string[]) {
   return `${values.slice(0, -1).join(", ")}, and ${values.at(-1)}`;
 }
 
-function renderSpeciesToken(speciesToken: string) {
-  if (speciesToken.endsWith("-mega-x")) {
-    return `Mega ${speciesToken.slice(0, -"-mega-x".length).replaceAll("-", " ").replace(/\b\w/g, (letter) => letter.toUpperCase())} X`;
-  }
-
-  if (speciesToken.endsWith("-mega-y")) {
-    return `Mega ${speciesToken.slice(0, -"-mega-y".length).replaceAll("-", " ").replace(/\b\w/g, (letter) => letter.toUpperCase())} Y`;
+function renderSpeciesToken(speciesToken: string): string {
+  const megaForm = speciesToken.match(/^(.+)-mega-([xyz])$/);
+  if (megaForm) {
+    return `Mega ${renderSpeciesToken(megaForm[1])} ${megaForm[2].toUpperCase()}`;
   }
 
   if (speciesToken.endsWith("-mega")) {

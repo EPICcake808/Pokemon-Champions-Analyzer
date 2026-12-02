@@ -27,13 +27,12 @@ _STAT_FIELDS = {
 }
 
 
-# Keyed by PokeAPI slug (the species ``api_name``). Each value lists only the stats that
-# differ from mainline under Champions. Verified against Serebii's Champions dex.
+# Keys identify the exact form, since a Mega and its base have separate stat lines.
 CHAMPIONS_STAT_OVERRIDES: dict[str, dict[str, int]] = {
-    "alakazam": {"special_attack": 175, "speed": 150},
-    "gengar": {"special_attack": 170, "speed": 130},
-    "delphox": {"speed": 134},
-    "lopunny": {"speed": 135},
+    "alakazam-mega": {"special_attack": 175, "speed": 150},
+    "gengar-mega": {"special_attack": 170, "speed": 130},
+    "delphox-mega": {"speed": 134},
+    "lopunny-mega": {"speed": 135},
 }
 
 

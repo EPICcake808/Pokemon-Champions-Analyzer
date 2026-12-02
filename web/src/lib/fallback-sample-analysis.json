@@ -1,5 +1,21 @@
 {
-  "regulation_id": "champions_regulation_m_a",
+  "regulation_id": "champions_regulation_m_c",
+  "confidence": {
+    "legality": "high",
+    "roles": "high",
+    "speed": "high",
+    "coverage": "high",
+    "archetype": "medium",
+    "modes": "medium",
+    "matchup": "low",
+    "meta_board": "low"
+  },
+  "confidence_tiers": {
+    "high": "Based on directly checked facts \u2014 legality and the team's actual moves, items, and stats.",
+    "medium": "A heuristic read of archetype and mode from team composition.",
+    "low": "A heuristic matchup estimate \u2014 directional, not a win-rate prediction.",
+    "very_low": "Low-sample or unknown custom sets \u2014 treat as a rough signal only."
+  },
   "team_size": 6,
   "typing_counts": {
     "normal": 0,
@@ -293,17 +309,62 @@
     "grass",
     "dark"
   ],
+  "coverage_quality": [
+    {
+      "type": "electric",
+      "quality": "hard_gap",
+      "super_effective_lines": 0,
+      "best_multiplier": 1.0,
+      "contributors": []
+    },
+    {
+      "type": "steel",
+      "quality": "thin",
+      "super_effective_lines": 1,
+      "best_multiplier": 2.0,
+      "contributors": [
+        "Mega Lucario"
+      ]
+    },
+    {
+      "type": "dragon",
+      "quality": "thin",
+      "super_effective_lines": 1,
+      "best_multiplier": 2.0,
+      "contributors": [
+        "Archaludon"
+      ]
+    },
+    {
+      "type": "grass",
+      "quality": "thin",
+      "super_effective_lines": 1,
+      "best_multiplier": 2.0,
+      "contributors": [
+        "Aerodactyl"
+      ]
+    },
+    {
+      "type": "dark",
+      "quality": "thin",
+      "super_effective_lines": 1,
+      "best_multiplier": 2.0,
+      "contributors": [
+        "Mega Lucario"
+      ]
+    }
+  ],
   "speed_profile": {
     "average_base_speed": 87.5,
-    "average_battle_speed": 120.33,
+    "average_battle_speed": 121.5,
     "median_battle_speed": 121.0,
-    "standard_deviation": 43.59,
+    "standard_deviation": 44.77,
     "team_tier": "mixed",
     "normalized_level": 50,
     "fastest": {
       "pokemon": "Aerodactyl",
       "base_speed": 130,
-      "battle_speed": 197,
+      "battle_speed": 200,
       "tier": "elite_fast"
     },
     "slowest": {
@@ -324,8 +385,8 @@
     },
     "spread": {
       "minimum": 63,
-      "maximum": 197,
-      "range": 134
+      "maximum": 200,
+      "range": 137
     },
     "distribution": {
       "trick_room_slow": {
@@ -349,8 +410,8 @@
       "fast": {
         "count": 2,
         "members": [
-          "Lucario-Mega",
-          "Basculegion (M)"
+          "Mega Lucario",
+          "Basculegion (Male)"
         ]
       },
       "very_fast": {
@@ -366,261 +427,147 @@
     },
     "benchmarks": {
       "catalog": {
-        "regulation_id": "champions_regulation_m_a",
-        "display_name": "Pokemon Champions Regulation M-A Speed Benchmarks",
-        "notes": "Curated from repeated Regulation M-A tournament fast-mode shells and common max-Speed reference points. These are qualitative benchmark tiers, not exhaustive usage stats."
+        "regulation_id": "champions_regulation_m_c",
+        "display_name": "champions_regulation_m_c"
       },
       "notes": [
-        "Team speed shape: The roster has 3 fast members and 2 slow members, so preview planning matters more than on a one-speed team. Raw battle Speed runs from Sableye at 63 (Trick Room Slow) to Aerodactyl at 197 (Elite Fast).",
-        "Natural Speed: Aerodactyl is your fastest unboosted line at 197. That is still below Max-Speed Jolly Garchomp (200), so this mode does not clear any current curated benchmark.",
-        "Tailwind Speed: Aerodactyl is your fastest Tailwind line at 394. That is still below Tailwind Max-Speed Jolly Garchomp (400), so this mode does not clear any current curated benchmark.",
-        "Choice Scarf Speed: Basculegion (M) is your best Choice Scarf line at 208. That is still below Max-Speed Choice Scarf Jolly Basculegion (259), so this mode does not clear any current curated benchmark.",
-        "Trick Room underspeed: the team has no Trick Room setter, so it cannot create its own slower-first mode.",
-        "Benchmark depth: 0 members reach at least one natural-speed anchor; 0 members reach at least one Tailwind anchor; 0 Scarf lines clear at least one curated Scarf anchor.",
-        "Additional speed spikes: Basculegion (M) jumps from 139 to 417 with Tailwind + Choice Scarf."
+        "Team speed shape: The roster has 3 fast members and 2 slow members, so preview planning matters more than on a one-speed team. Raw battle Speed runs from Sableye at 63 (Trick Room Slow) to Aerodactyl at 200 (Elite Fast).",
+        "No curated speed benchmark table is defined for this regulation yet.",
+        "Additional speed spikes: Basculegion (Male) jumps from 143 to 429 with Tailwind + Choice Scarf.",
+        "Those benchmark lines matter most into teams with Farigiraf-style Armor Tail support, where the live board still rewards the side that controls the first speed exchange."
       ],
-      "groups": {
-        "natural": {
-          "label": "Natural Speed",
-          "comparison": "faster",
-          "available": true,
-          "best_member": "Aerodactyl",
-          "best_speed": 197,
-          "benchmarks": [
-            {
-              "slug": "jolly_garchomp",
-              "label": "Max-Speed Jolly Garchomp",
-              "target_speed": 200,
-              "source": "Common M-A fast physical cleaner",
-              "comparison": "faster",
-              "status": "miss",
-              "hit_members": [],
-              "tie_members": []
-            },
-            {
-              "slug": "timid_whimsicott",
-              "label": "Max-Speed Timid Whimsicott",
-              "target_speed": 215,
-              "source": "Common M-A Tailwind setter reference",
-              "comparison": "faster",
-              "status": "miss",
-              "hit_members": [],
-              "tie_members": []
-            },
-            {
-              "slug": "jolly_sneasler",
-              "label": "Max-Speed Jolly Sneasler",
-              "target_speed": 220,
-              "source": "Common M-A high-end unboosted speed threat",
-              "comparison": "faster",
-              "status": "miss",
-              "hit_members": [],
-              "tie_members": []
-            },
-            {
-              "slug": "timid_dragapult",
-              "label": "Max-Speed Timid Dragapult",
-              "target_speed": 244,
-              "source": "Top-end unboosted speed ceiling",
-              "comparison": "faster",
-              "status": "miss",
-              "hit_members": [],
-              "tie_members": []
-            }
-          ]
+      "groups": {}
+    },
+    "coverage": {
+      "available": true,
+      "weighted": true,
+      "sample_species": 10,
+      "sampled_pokemon": [
+        "Rillaboom",
+        "Sneasler",
+        "Incineroar",
+        "Kingambit",
+        "Garchomp",
+        "Raichu",
+        "Basculegion",
+        "Charizard",
+        "Floette Eternal",
+        "Archaludon"
+      ],
+      "contexts": [
+        "natural",
+        "tailwind",
+        "trick_room"
+      ],
+      "members": [
+        {
+          "pokemon": "Mega Lucario",
+          "battle_speed": 134,
+          "natural_pct": 24.3,
+          "tailwind_pct": 100.0,
+          "trick_room_pct": 75.7
         },
-        "tailwind": {
-          "label": "Tailwind Speed",
-          "comparison": "faster",
-          "available": true,
-          "best_member": "Aerodactyl",
-          "best_speed": 394,
-          "benchmarks": [
-            {
-              "slug": "tailwind_garchomp",
-              "label": "Tailwind Max-Speed Jolly Garchomp",
-              "target_speed": 400,
-              "source": "Common Tailwind offense floor",
-              "comparison": "faster",
-              "status": "miss",
-              "hit_members": [],
-              "tie_members": []
-            },
-            {
-              "slug": "tailwind_sneasler",
-              "label": "Tailwind Max-Speed Jolly Sneasler",
-              "target_speed": 440,
-              "source": "Common Tailwind high-end pressure line",
-              "comparison": "faster",
-              "status": "miss",
-              "hit_members": [],
-              "tie_members": []
-            },
-            {
-              "slug": "tailwind_dragapult",
-              "label": "Tailwind Max-Speed Timid Dragapult",
-              "target_speed": 488,
-              "source": "Top-end Tailwind ceiling",
-              "comparison": "faster",
-              "status": "miss",
-              "hit_members": [],
-              "tie_members": []
-            }
-          ]
+        {
+          "pokemon": "Sableye",
+          "battle_speed": 63,
+          "natural_pct": 0.0,
+          "tailwind_pct": 24.3,
+          "trick_room_pct": 100.0
         },
-        "choice_scarf": {
-          "label": "Choice Scarf Speed",
-          "comparison": "faster",
-          "available": true,
-          "best_member": "Basculegion (M)",
-          "best_speed": 208,
-          "benchmarks": [
-            {
-              "slug": "choice_scarf_basculegion",
-              "label": "Max-Speed Choice Scarf Jolly Basculegion",
-              "target_speed": 259,
-              "source": "Common M-A rain and Tailwind Scarf reference",
-              "comparison": "faster",
-              "status": "miss",
-              "hit_members": [],
-              "tie_members": []
-            },
-            {
-              "slug": "choice_scarf_garchomp",
-              "label": "Max-Speed Choice Scarf Jolly Garchomp",
-              "target_speed": 300,
-              "source": "Common M-A generic Scarf speed ceiling",
-              "comparison": "faster",
-              "status": "miss",
-              "hit_members": [],
-              "tie_members": []
-            }
-          ]
+        {
+          "pokemon": "Archaludon",
+          "battle_speed": 108,
+          "natural_pct": 0.0,
+          "tailwind_pct": 100.0,
+          "trick_room_pct": 100.0
         },
-        "trick_room": {
-          "label": "Trick Room Underspeed",
-          "comparison": "slower",
-          "available": false,
-          "best_member": null,
-          "best_speed": null,
-          "benchmarks": [
-            {
-              "slug": "min_speed_torkoal",
-              "label": "Min-Speed Torkoal",
-              "target_speed": 36,
-              "source": "Common dedicated Trick Room floor",
-              "comparison": "slower",
-              "status": "miss",
-              "hit_members": [],
-              "tie_members": []
-            },
-            {
-              "slug": "min_speed_snorlax",
-              "label": "Min-Speed Snorlax",
-              "target_speed": 45,
-              "source": "Common slow Trick Room attacker reference",
-              "comparison": "slower",
-              "status": "miss",
-              "hit_members": [],
-              "tie_members": []
-            },
-            {
-              "slug": "min_speed_kingambit",
-              "label": "Min-Speed Kingambit",
-              "target_speed": 63,
-              "source": "Common mid-slow Trick Room breaker reference",
-              "comparison": "slower",
-              "status": "miss",
-              "hit_members": [],
-              "tie_members": []
-            },
-            {
-              "slug": "min_speed_farigiraf",
-              "label": "Min-Speed Farigiraf",
-              "target_speed": 72,
-              "source": "Common Trick Room setter benchmark",
-              "comparison": "slower",
-              "status": "miss",
-              "hit_members": [],
-              "tie_members": []
-            },
-            {
-              "slug": "min_speed_sinistcha",
-              "label": "Min-Speed Sinistcha",
-              "target_speed": 81,
-              "source": "Common M-A Trick Room support benchmark",
-              "comparison": "slower",
-              "status": "miss",
-              "hit_members": [],
-              "tie_members": []
-            }
-          ]
+        {
+          "pokemon": "Sinistcha",
+          "battle_speed": 81,
+          "natural_pct": 0.0,
+          "tailwind_pct": 58.8,
+          "trick_room_pct": 100.0
+        },
+        {
+          "pokemon": "Basculegion (Male)",
+          "battle_speed": 143,
+          "natural_pct": 28.4,
+          "tailwind_pct": 100.0,
+          "trick_room_pct": 71.6
+        },
+        {
+          "pokemon": "Aerodactyl",
+          "battle_speed": 200,
+          "natural_pct": 100.0,
+          "tailwind_pct": 100.0,
+          "trick_room_pct": 0.0
         }
-      }
+      ],
+      "note": "Each common meta Pokemon is weighted by usage share and assumed to run a max-speed set, so the +0 and Tailwind figures are conservative."
     },
     "members": [
       {
         "pokemon": "Aerodactyl",
         "base_speed": 130,
-        "battle_speed": 197,
+        "battle_speed": 200,
         "stats": {
           "hp": 155,
           "attack": 157,
           "defense": 85,
           "special_attack": 72,
           "special_defense": 97,
-          "speed": 197
+          "speed": 200
         },
         "tier": "elite_fast",
         "speed_contexts": [
           {
             "slug": "tailwind",
             "label": "Tailwind",
-            "speed": 394
+            "speed": 400
           }
         ],
         "benchmark_tags": []
       },
       {
-        "pokemon": "Basculegion (M)",
+        "pokemon": "Basculegion (Male)",
         "base_speed": 78,
-        "battle_speed": 139,
+        "battle_speed": 143,
         "stats": {
           "hp": 195,
           "attack": 164,
           "defense": 87,
           "special_attack": 90,
           "special_defense": 95,
-          "speed": 139
+          "speed": 143
         },
         "tier": "fast",
         "speed_contexts": [
           {
             "slug": "tailwind_choice_scarf",
             "label": "Tailwind + Choice Scarf",
-            "speed": 417
+            "speed": 429
           },
           {
             "slug": "tailwind",
             "label": "Tailwind",
-            "speed": 278
+            "speed": 286
           },
           {
             "slug": "choice_scarf",
             "label": "Choice Scarf",
-            "speed": 208
+            "speed": 214
           }
         ],
         "benchmark_tags": []
       },
       {
-        "pokemon": "Lucario-Mega",
+        "pokemon": "Mega Lucario",
         "base_speed": 112,
         "battle_speed": 134,
         "stats": {
           "hp": 177,
           "attack": 148,
-          "defense": 150,
+          "defense": 154,
           "special_attack": 160,
           "special_defense": 90,
           "speed": 134
@@ -643,7 +590,7 @@
           "hp": 197,
           "attack": 112,
           "defense": 151,
-          "special_attack": 164,
+          "special_attack": 165,
           "special_defense": 110,
           "speed": 108
         },
@@ -666,7 +613,7 @@
           "attack": 80,
           "defense": 133,
           "special_attack": 141,
-          "special_defense": 138,
+          "special_defense": 140,
           "speed": 81
         },
         "tier": "slow",
@@ -688,7 +635,7 @@
           "attack": 95,
           "defense": 104,
           "special_attack": 85,
-          "special_defense": 118,
+          "special_defense": 121,
           "speed": 63
         },
         "tier": "trick_room_slow",
@@ -706,6 +653,894 @@
   "damage_split": {
     "physical": 6,
     "special": 6
+  },
+  "damage_matchups": {
+    "outgoing": [
+      {
+        "attacker": "Mega Lucario",
+        "defender": "Leftovers Sinistcha",
+        "move": "Dark Pulse",
+        "move_type": "dark",
+        "category": "special",
+        "min_percent": 38.2,
+        "max_percent": 44.9,
+        "type_multiplier": 2.0,
+        "summary": "Guaranteed 3HKO",
+        "guaranteed_ohko": false,
+        "possible_ohko": false,
+        "guaranteed_2hko": false,
+        "unmodeled": [
+          "attacker item Lucarionite"
+        ],
+        "assumptions": [],
+        "benchmark_set": "Leftovers \u00b7 Hospitality \u00b7 32 HP / 32 SpD (+SpD, -Spe)"
+      },
+      {
+        "attacker": "Mega Lucario",
+        "defender": "Bulky Archaludon",
+        "move": "Aura Sphere",
+        "move_type": "fighting",
+        "category": "special",
+        "min_percent": 93.4,
+        "max_percent": 111.7,
+        "type_multiplier": 2.0,
+        "summary": "Possible OHKO (62% of rolls)",
+        "guaranteed_ohko": false,
+        "possible_ohko": true,
+        "guaranteed_2hko": true,
+        "unmodeled": [
+          "attacker item Lucarionite"
+        ],
+        "assumptions": [],
+        "benchmark_set": "Leftovers \u00b7 Stamina \u00b7 32 HP / 14 Def / 20 SpD"
+      },
+      {
+        "attacker": "Mega Lucario",
+        "defender": "Bulky Incineroar",
+        "move": "Aura Sphere",
+        "move_type": "fighting",
+        "category": "special",
+        "min_percent": 75.2,
+        "max_percent": 89.1,
+        "type_multiplier": 2.0,
+        "summary": "Guaranteed 2HKO",
+        "guaranteed_ohko": false,
+        "possible_ohko": false,
+        "guaranteed_2hko": true,
+        "unmodeled": [
+          "attacker item Lucarionite"
+        ],
+        "assumptions": [],
+        "benchmark_set": "Sitrus Berry \u00b7 Intimidate \u00b7 32 HP / 14 Def / 20 SpD (-Spe)"
+      },
+      {
+        "attacker": "Mega Lucario",
+        "defender": "Trick Room Farigiraf",
+        "move": "Aura Sphere",
+        "move_type": "fighting",
+        "category": "special",
+        "min_percent": 41.4,
+        "max_percent": 49.3,
+        "type_multiplier": 1.0,
+        "summary": "Guaranteed 3HKO",
+        "guaranteed_ohko": false,
+        "possible_ohko": false,
+        "guaranteed_2hko": false,
+        "unmodeled": [
+          "attacker item Lucarionite"
+        ],
+        "assumptions": [],
+        "benchmark_set": "Sitrus Berry \u00b7 Armor Tail \u00b7 32 HP / 20 Def / 14 SpD (-Spe)"
+      },
+      {
+        "attacker": "Archaludon",
+        "defender": "Leftovers Sinistcha",
+        "move": "Dragon Pulse",
+        "move_type": "dragon",
+        "category": "special",
+        "min_percent": 30.9,
+        "max_percent": 37.1,
+        "type_multiplier": 1.0,
+        "summary": "Guaranteed 4HKO",
+        "guaranteed_ohko": false,
+        "possible_ohko": false,
+        "guaranteed_2hko": false,
+        "unmodeled": [],
+        "assumptions": [],
+        "benchmark_set": "Leftovers \u00b7 Hospitality \u00b7 32 HP / 32 SpD (+SpD, -Spe)"
+      },
+      {
+        "attacker": "Archaludon",
+        "defender": "Bulky Archaludon",
+        "move": "Dragon Pulse",
+        "move_type": "dragon",
+        "category": "special",
+        "min_percent": 38.6,
+        "max_percent": 45.7,
+        "type_multiplier": 1.0,
+        "summary": "Guaranteed 3HKO",
+        "guaranteed_ohko": false,
+        "possible_ohko": false,
+        "guaranteed_2hko": false,
+        "unmodeled": [],
+        "assumptions": [],
+        "benchmark_set": "Leftovers \u00b7 Stamina \u00b7 32 HP / 14 Def / 20 SpD"
+      },
+      {
+        "attacker": "Archaludon",
+        "defender": "Bulky Incineroar",
+        "move": "Electro Shot",
+        "move_type": "electric",
+        "category": "special",
+        "min_percent": 30.7,
+        "max_percent": 36.6,
+        "type_multiplier": 1.0,
+        "summary": "Guaranteed 4HKO",
+        "guaranteed_ohko": false,
+        "possible_ohko": false,
+        "guaranteed_2hko": false,
+        "unmodeled": [],
+        "assumptions": [
+          "Electro Shot normally charges a turn (rain skips it); calculated as if it fires this turn at 130 BP."
+        ],
+        "benchmark_set": "Sitrus Berry \u00b7 Intimidate \u00b7 32 HP / 14 Def / 20 SpD (-Spe)"
+      },
+      {
+        "attacker": "Archaludon",
+        "defender": "Trick Room Farigiraf",
+        "move": "Electro Shot",
+        "move_type": "electric",
+        "category": "special",
+        "min_percent": 34.4,
+        "max_percent": 40.5,
+        "type_multiplier": 1.0,
+        "summary": "Guaranteed 3HKO",
+        "guaranteed_ohko": false,
+        "possible_ohko": false,
+        "guaranteed_2hko": false,
+        "unmodeled": [],
+        "assumptions": [
+          "Electro Shot normally charges a turn (rain skips it); calculated as if it fires this turn at 130 BP."
+        ],
+        "benchmark_set": "Sitrus Berry \u00b7 Armor Tail \u00b7 32 HP / 20 Def / 14 SpD (-Spe)"
+      },
+      {
+        "attacker": "Sinistcha",
+        "defender": "Leftovers Sinistcha",
+        "move": "Matcha Gotcha",
+        "move_type": "grass",
+        "category": "special",
+        "min_percent": 12.4,
+        "max_percent": 15.2,
+        "type_multiplier": 0.5,
+        "summary": "Guaranteed 9HKO",
+        "guaranteed_ohko": false,
+        "possible_ohko": false,
+        "guaranteed_2hko": false,
+        "unmodeled": [],
+        "assumptions": [],
+        "benchmark_set": "Leftovers \u00b7 Hospitality \u00b7 32 HP / 32 SpD (+SpD, -Spe)"
+      },
+      {
+        "attacker": "Sinistcha",
+        "defender": "Bulky Archaludon",
+        "move": "Matcha Gotcha",
+        "move_type": "grass",
+        "category": "special",
+        "min_percent": 7.6,
+        "max_percent": 9.1,
+        "type_multiplier": 0.25,
+        "summary": "Guaranteed 14HKO",
+        "guaranteed_ohko": false,
+        "possible_ohko": false,
+        "guaranteed_2hko": false,
+        "unmodeled": [],
+        "assumptions": [],
+        "benchmark_set": "Leftovers \u00b7 Stamina \u00b7 32 HP / 14 Def / 20 SpD"
+      },
+      {
+        "attacker": "Sinistcha",
+        "defender": "Bulky Incineroar",
+        "move": "Matcha Gotcha",
+        "move_type": "grass",
+        "category": "special",
+        "min_percent": 12.4,
+        "max_percent": 14.9,
+        "type_multiplier": 0.5,
+        "summary": "Guaranteed 9HKO",
+        "guaranteed_ohko": false,
+        "possible_ohko": false,
+        "guaranteed_2hko": false,
+        "unmodeled": [],
+        "assumptions": [],
+        "benchmark_set": "Sitrus Berry \u00b7 Intimidate \u00b7 32 HP / 14 Def / 20 SpD (-Spe)"
+      },
+      {
+        "attacker": "Sinistcha",
+        "defender": "Trick Room Farigiraf",
+        "move": "Matcha Gotcha",
+        "move_type": "grass",
+        "category": "special",
+        "min_percent": 26.9,
+        "max_percent": 32.2,
+        "type_multiplier": 1.0,
+        "summary": "Guaranteed 4HKO",
+        "guaranteed_ohko": false,
+        "possible_ohko": false,
+        "guaranteed_2hko": false,
+        "unmodeled": [],
+        "assumptions": [],
+        "benchmark_set": "Sitrus Berry \u00b7 Armor Tail \u00b7 32 HP / 20 Def / 14 SpD (-Spe)"
+      },
+      {
+        "attacker": "Basculegion (Male)",
+        "defender": "Leftovers Sinistcha",
+        "move": "Last Respects",
+        "move_type": "ghost",
+        "category": "physical",
+        "min_percent": 56.2,
+        "max_percent": 67.4,
+        "type_multiplier": 2.0,
+        "summary": "Guaranteed 2HKO",
+        "guaranteed_ohko": false,
+        "possible_ohko": false,
+        "guaranteed_2hko": true,
+        "unmodeled": [
+          "attacker item Choice Scarf"
+        ],
+        "assumptions": [
+          "Last Respects scales with fainted allies (50 BP +50 each); calculated at 50 BP."
+        ],
+        "benchmark_set": "Leftovers \u00b7 Hospitality \u00b7 32 HP / 32 SpD (+SpD, -Spe)"
+      },
+      {
+        "attacker": "Basculegion (Male)",
+        "defender": "Bulky Archaludon",
+        "move": "Wave Crash",
+        "move_type": "water",
+        "category": "physical",
+        "min_percent": 22.8,
+        "max_percent": 27.4,
+        "type_multiplier": 0.5,
+        "summary": "Guaranteed 5HKO",
+        "guaranteed_ohko": false,
+        "possible_ohko": false,
+        "guaranteed_2hko": false,
+        "unmodeled": [
+          "attacker item Choice Scarf"
+        ],
+        "assumptions": [],
+        "benchmark_set": "Leftovers \u00b7 Stamina \u00b7 32 HP / 14 Def / 20 SpD"
+      },
+      {
+        "attacker": "Basculegion (Male)",
+        "defender": "Bulky Incineroar",
+        "move": "Wave Crash",
+        "move_type": "water",
+        "category": "physical",
+        "min_percent": 118.8,
+        "max_percent": 140.6,
+        "type_multiplier": 2.0,
+        "summary": "Guaranteed OHKO",
+        "guaranteed_ohko": true,
+        "possible_ohko": true,
+        "guaranteed_2hko": true,
+        "unmodeled": [
+          "attacker item Choice Scarf"
+        ],
+        "assumptions": [],
+        "benchmark_set": "Sitrus Berry \u00b7 Intimidate \u00b7 32 HP / 14 Def / 20 SpD (-Spe)"
+      },
+      {
+        "attacker": "Basculegion (Male)",
+        "defender": "Trick Room Farigiraf",
+        "move": "Wave Crash",
+        "move_type": "water",
+        "category": "physical",
+        "min_percent": 59.9,
+        "max_percent": 70.5,
+        "type_multiplier": 1.0,
+        "summary": "Guaranteed 2HKO",
+        "guaranteed_ohko": false,
+        "possible_ohko": false,
+        "guaranteed_2hko": true,
+        "unmodeled": [
+          "attacker item Choice Scarf"
+        ],
+        "assumptions": [],
+        "benchmark_set": "Sitrus Berry \u00b7 Armor Tail \u00b7 32 HP / 20 Def / 14 SpD (-Spe)"
+      },
+      {
+        "attacker": "Aerodactyl",
+        "defender": "Leftovers Sinistcha",
+        "move": "Dual Wingbeat",
+        "move_type": "flying",
+        "category": "physical",
+        "min_percent": 31.5,
+        "max_percent": 38.2,
+        "type_multiplier": 2.0,
+        "summary": "Guaranteed 4HKO",
+        "guaranteed_ohko": false,
+        "possible_ohko": false,
+        "guaranteed_2hko": false,
+        "unmodeled": [
+          "attacker ability Unnerve"
+        ],
+        "assumptions": [],
+        "benchmark_set": "Leftovers \u00b7 Hospitality \u00b7 32 HP / 32 SpD (+SpD, -Spe)"
+      },
+      {
+        "attacker": "Aerodactyl",
+        "defender": "Bulky Archaludon",
+        "move": "Rock Slide",
+        "move_type": "rock",
+        "category": "physical",
+        "min_percent": 7.6,
+        "max_percent": 9.1,
+        "type_multiplier": 0.5,
+        "summary": "Guaranteed 14HKO",
+        "guaranteed_ohko": false,
+        "possible_ohko": false,
+        "guaranteed_2hko": false,
+        "unmodeled": [
+          "attacker ability Unnerve"
+        ],
+        "assumptions": [
+          "Spread move: base damage \u00d70.75 (move hits multiple targets)."
+        ],
+        "benchmark_set": "Leftovers \u00b7 Stamina \u00b7 32 HP / 14 Def / 20 SpD"
+      },
+      {
+        "attacker": "Aerodactyl",
+        "defender": "Bulky Incineroar",
+        "move": "Rock Slide",
+        "move_type": "rock",
+        "category": "physical",
+        "min_percent": 39.6,
+        "max_percent": 47.5,
+        "type_multiplier": 2.0,
+        "summary": "Guaranteed 3HKO",
+        "guaranteed_ohko": false,
+        "possible_ohko": false,
+        "guaranteed_2hko": false,
+        "unmodeled": [
+          "attacker ability Unnerve"
+        ],
+        "assumptions": [
+          "Spread move: base damage \u00d70.75 (move hits multiple targets)."
+        ],
+        "benchmark_set": "Sitrus Berry \u00b7 Intimidate \u00b7 32 HP / 14 Def / 20 SpD (-Spe)"
+      },
+      {
+        "attacker": "Aerodactyl",
+        "defender": "Trick Room Farigiraf",
+        "move": "Rock Slide",
+        "move_type": "rock",
+        "category": "physical",
+        "min_percent": 20.3,
+        "max_percent": 24.2,
+        "type_multiplier": 1.0,
+        "summary": "Guaranteed 5HKO",
+        "guaranteed_ohko": false,
+        "possible_ohko": false,
+        "guaranteed_2hko": false,
+        "unmodeled": [
+          "attacker ability Unnerve"
+        ],
+        "assumptions": [
+          "Spread move: base damage \u00d70.75 (move hits multiple targets)."
+        ],
+        "benchmark_set": "Sitrus Berry \u00b7 Armor Tail \u00b7 32 HP / 20 Def / 14 SpD (-Spe)"
+      }
+    ],
+    "incoming": [
+      {
+        "attacker": "Sun Mega Charizard Y Heat Wave",
+        "defender": "Mega Lucario",
+        "move": "Heat Wave",
+        "move_type": "fire",
+        "category": "special",
+        "min_percent": 176.3,
+        "max_percent": 207.9,
+        "type_multiplier": 2.0,
+        "summary": "Guaranteed OHKO",
+        "guaranteed_ohko": true,
+        "possible_ohko": true,
+        "guaranteed_2hko": true,
+        "unmodeled": [
+          "defender ability Adaptability",
+          "defender item Lucarionite"
+        ],
+        "assumptions": [
+          "Spread move: base damage \u00d70.75 (move hits multiple targets).",
+          "Sun: Fire damage adjusted (\u00d71.5 boosted / \u00d70.5 weakened)."
+        ],
+        "benchmark_set": "Drought \u00b7 32 SpA / 32 Spe (+SpA, -Def)"
+      },
+      {
+        "attacker": "Sun Mega Charizard Y Heat Wave",
+        "defender": "Sableye",
+        "move": "Heat Wave",
+        "move_type": "fire",
+        "category": "special",
+        "min_percent": 73.2,
+        "max_percent": 86.6,
+        "type_multiplier": 1.0,
+        "summary": "Guaranteed 2HKO",
+        "guaranteed_ohko": false,
+        "possible_ohko": false,
+        "guaranteed_2hko": true,
+        "unmodeled": [
+          "defender item Roseli Berry"
+        ],
+        "assumptions": [
+          "Spread move: base damage \u00d70.75 (move hits multiple targets).",
+          "Sun: Fire damage adjusted (\u00d71.5 boosted / \u00d70.5 weakened)."
+        ],
+        "benchmark_set": "Drought \u00b7 32 SpA / 32 Spe (+SpA, -Def)"
+      },
+      {
+        "attacker": "Sun Mega Charizard Y Heat Wave",
+        "defender": "Archaludon",
+        "move": "Heat Wave",
+        "move_type": "fire",
+        "category": "special",
+        "min_percent": 64.5,
+        "max_percent": 76.1,
+        "type_multiplier": 1.0,
+        "summary": "Guaranteed 2HKO",
+        "guaranteed_ohko": false,
+        "possible_ohko": false,
+        "guaranteed_2hko": true,
+        "unmodeled": [],
+        "assumptions": [
+          "Spread move: base damage \u00d70.75 (move hits multiple targets).",
+          "Sun: Fire damage adjusted (\u00d71.5 boosted / \u00d70.5 weakened)."
+        ],
+        "benchmark_set": "Drought \u00b7 32 SpA / 32 Spe (+SpA, -Def)"
+      },
+      {
+        "attacker": "Sun Mega Charizard Y Heat Wave",
+        "defender": "Sinistcha",
+        "move": "Heat Wave",
+        "move_type": "fire",
+        "category": "special",
+        "min_percent": 113.0,
+        "max_percent": 133.3,
+        "type_multiplier": 2.0,
+        "summary": "Guaranteed OHKO",
+        "guaranteed_ohko": true,
+        "possible_ohko": true,
+        "guaranteed_2hko": true,
+        "unmodeled": [],
+        "assumptions": [
+          "Spread move: base damage \u00d70.75 (move hits multiple targets).",
+          "Sun: Fire damage adjusted (\u00d71.5 boosted / \u00d70.5 weakened)."
+        ],
+        "benchmark_set": "Drought \u00b7 32 SpA / 32 Spe (+SpA, -Def)"
+      },
+      {
+        "attacker": "Sun Mega Charizard Y Heat Wave",
+        "defender": "Basculegion (Male)",
+        "move": "Heat Wave",
+        "move_type": "fire",
+        "category": "special",
+        "min_percent": 37.9,
+        "max_percent": 44.6,
+        "type_multiplier": 0.5,
+        "summary": "Guaranteed 3HKO",
+        "guaranteed_ohko": false,
+        "possible_ohko": false,
+        "guaranteed_2hko": false,
+        "unmodeled": [
+          "defender ability Adaptability",
+          "defender item Choice Scarf"
+        ],
+        "assumptions": [
+          "Spread move: base damage \u00d70.75 (move hits multiple targets).",
+          "Sun: Fire damage adjusted (\u00d71.5 boosted / \u00d70.5 weakened)."
+        ],
+        "benchmark_set": "Drought \u00b7 32 SpA / 32 Spe (+SpA, -Def)"
+      },
+      {
+        "attacker": "Sun Mega Charizard Y Heat Wave",
+        "defender": "Aerodactyl",
+        "move": "Heat Wave",
+        "move_type": "fire",
+        "category": "special",
+        "min_percent": 46.5,
+        "max_percent": 54.8,
+        "type_multiplier": 0.5,
+        "summary": "Possible 2HKO",
+        "guaranteed_ohko": false,
+        "possible_ohko": false,
+        "guaranteed_2hko": false,
+        "unmodeled": [
+          "defender ability Unnerve"
+        ],
+        "assumptions": [
+          "Spread move: base damage \u00d70.75 (move hits multiple targets).",
+          "Sun: Fire damage adjusted (\u00d71.5 boosted / \u00d70.5 weakened)."
+        ],
+        "benchmark_set": "Drought \u00b7 32 SpA / 32 Spe (+SpA, -Def)"
+      },
+      {
+        "attacker": "Soft Sand Garchomp Earthquake",
+        "defender": "Mega Lucario",
+        "move": "Earthquake",
+        "move_type": "ground",
+        "category": "physical",
+        "min_percent": 74.6,
+        "max_percent": 88.1,
+        "type_multiplier": 2.0,
+        "summary": "Guaranteed 2HKO",
+        "guaranteed_ohko": false,
+        "possible_ohko": false,
+        "guaranteed_2hko": true,
+        "unmodeled": [
+          "defender ability Adaptability",
+          "defender item Lucarionite"
+        ],
+        "assumptions": [
+          "Spread move: base damage \u00d70.75 (move hits multiple targets)."
+        ],
+        "benchmark_set": "Soft Sand \u00b7 Rough Skin \u00b7 32 Atk / 32 Spe (+Atk)"
+      },
+      {
+        "attacker": "Soft Sand Garchomp Earthquake",
+        "defender": "Sableye",
+        "move": "Earthquake",
+        "move_type": "ground",
+        "category": "physical",
+        "min_percent": 61.8,
+        "max_percent": 73.2,
+        "type_multiplier": 1.0,
+        "summary": "Guaranteed 2HKO",
+        "guaranteed_ohko": false,
+        "possible_ohko": false,
+        "guaranteed_2hko": true,
+        "unmodeled": [
+          "defender item Roseli Berry"
+        ],
+        "assumptions": [
+          "Spread move: base damage \u00d70.75 (move hits multiple targets)."
+        ],
+        "benchmark_set": "Soft Sand \u00b7 Rough Skin \u00b7 32 Atk / 32 Spe (+Atk)"
+      },
+      {
+        "attacker": "Soft Sand Garchomp Earthquake",
+        "defender": "Archaludon",
+        "move": "Earthquake",
+        "move_type": "ground",
+        "category": "physical",
+        "min_percent": 68.0,
+        "max_percent": 80.2,
+        "type_multiplier": 2.0,
+        "summary": "Guaranteed 2HKO",
+        "guaranteed_ohko": false,
+        "possible_ohko": false,
+        "guaranteed_2hko": true,
+        "unmodeled": [],
+        "assumptions": [
+          "Spread move: base damage \u00d70.75 (move hits multiple targets)."
+        ],
+        "benchmark_set": "Soft Sand \u00b7 Rough Skin \u00b7 32 Atk / 32 Spe (+Atk)"
+      },
+      {
+        "attacker": "Soft Sand Garchomp Earthquake",
+        "defender": "Sinistcha",
+        "move": "Earthquake",
+        "move_type": "ground",
+        "category": "physical",
+        "min_percent": 21.5,
+        "max_percent": 25.4,
+        "type_multiplier": 0.5,
+        "summary": "Guaranteed 5HKO",
+        "guaranteed_ohko": false,
+        "possible_ohko": false,
+        "guaranteed_2hko": false,
+        "unmodeled": [],
+        "assumptions": [
+          "Spread move: base damage \u00d70.75 (move hits multiple targets)."
+        ],
+        "benchmark_set": "Soft Sand \u00b7 Rough Skin \u00b7 32 Atk / 32 Spe (+Atk)"
+      },
+      {
+        "attacker": "Soft Sand Garchomp Earthquake",
+        "defender": "Basculegion (Male)",
+        "move": "Earthquake",
+        "move_type": "ground",
+        "category": "physical",
+        "min_percent": 60.0,
+        "max_percent": 70.8,
+        "type_multiplier": 1.0,
+        "summary": "Guaranteed 2HKO",
+        "guaranteed_ohko": false,
+        "possible_ohko": false,
+        "guaranteed_2hko": true,
+        "unmodeled": [
+          "defender ability Adaptability",
+          "defender item Choice Scarf"
+        ],
+        "assumptions": [
+          "Spread move: base damage \u00d70.75 (move hits multiple targets)."
+        ],
+        "benchmark_set": "Soft Sand \u00b7 Rough Skin \u00b7 32 Atk / 32 Spe (+Atk)"
+      },
+      {
+        "attacker": "Soft Sand Garchomp Earthquake",
+        "defender": "Aerodactyl",
+        "move": "Earthquake",
+        "move_type": "ground",
+        "category": "physical",
+        "min_percent": 0.0,
+        "max_percent": 0.0,
+        "type_multiplier": 0.0,
+        "summary": "No damage (immune)",
+        "guaranteed_ohko": false,
+        "possible_ohko": false,
+        "guaranteed_2hko": false,
+        "unmodeled": [
+          "defender ability Unnerve"
+        ],
+        "assumptions": [
+          "Spread move: base damage \u00d70.75 (move hits multiple targets)."
+        ],
+        "benchmark_set": "Soft Sand \u00b7 Rough Skin \u00b7 32 Atk / 32 Spe (+Atk)"
+      },
+      {
+        "attacker": "Rain Mystic Water Basculegion Wave Crash",
+        "defender": "Mega Lucario",
+        "move": "Wave Crash",
+        "move_type": "water",
+        "category": "physical",
+        "min_percent": 81.4,
+        "max_percent": 96.6,
+        "type_multiplier": 1.0,
+        "summary": "Guaranteed 2HKO",
+        "guaranteed_ohko": false,
+        "possible_ohko": false,
+        "guaranteed_2hko": true,
+        "unmodeled": [
+          "defender ability Adaptability",
+          "defender item Lucarionite"
+        ],
+        "assumptions": [
+          "Rain: Water damage adjusted (\u00d71.5 boosted / \u00d70.5 weakened)."
+        ],
+        "benchmark_set": "Mystic Water \u00b7 Swift Swim \u00b7 32 Atk / 32 Spe (+Atk)"
+      },
+      {
+        "attacker": "Rain Mystic Water Basculegion Wave Crash",
+        "defender": "Sableye",
+        "move": "Wave Crash",
+        "move_type": "water",
+        "category": "physical",
+        "min_percent": 134.4,
+        "max_percent": 158.6,
+        "type_multiplier": 1.0,
+        "summary": "Guaranteed OHKO",
+        "guaranteed_ohko": true,
+        "possible_ohko": true,
+        "guaranteed_2hko": true,
+        "unmodeled": [
+          "defender item Roseli Berry"
+        ],
+        "assumptions": [
+          "Rain: Water damage adjusted (\u00d71.5 boosted / \u00d70.5 weakened)."
+        ],
+        "benchmark_set": "Mystic Water \u00b7 Swift Swim \u00b7 32 Atk / 32 Spe (+Atk)"
+      },
+      {
+        "attacker": "Rain Mystic Water Basculegion Wave Crash",
+        "defender": "Archaludon",
+        "move": "Wave Crash",
+        "move_type": "water",
+        "category": "physical",
+        "min_percent": 36.5,
+        "max_percent": 43.7,
+        "type_multiplier": 0.5,
+        "summary": "Guaranteed 3HKO",
+        "guaranteed_ohko": false,
+        "possible_ohko": false,
+        "guaranteed_2hko": false,
+        "unmodeled": [],
+        "assumptions": [
+          "Rain: Water damage adjusted (\u00d71.5 boosted / \u00d70.5 weakened)."
+        ],
+        "benchmark_set": "Mystic Water \u00b7 Swift Swim \u00b7 32 Atk / 32 Spe (+Atk)"
+      },
+      {
+        "attacker": "Rain Mystic Water Basculegion Wave Crash",
+        "defender": "Sinistcha",
+        "move": "Wave Crash",
+        "move_type": "water",
+        "category": "physical",
+        "min_percent": 46.3,
+        "max_percent": 54.8,
+        "type_multiplier": 0.5,
+        "summary": "Possible 2HKO",
+        "guaranteed_ohko": false,
+        "possible_ohko": false,
+        "guaranteed_2hko": false,
+        "unmodeled": [],
+        "assumptions": [
+          "Rain: Water damage adjusted (\u00d71.5 boosted / \u00d70.5 weakened)."
+        ],
+        "benchmark_set": "Mystic Water \u00b7 Swift Swim \u00b7 32 Atk / 32 Spe (+Atk)"
+      },
+      {
+        "attacker": "Rain Mystic Water Basculegion Wave Crash",
+        "defender": "Basculegion (Male)",
+        "move": "Wave Crash",
+        "move_type": "water",
+        "category": "physical",
+        "min_percent": 64.6,
+        "max_percent": 76.4,
+        "type_multiplier": 0.5,
+        "summary": "Guaranteed 2HKO",
+        "guaranteed_ohko": false,
+        "possible_ohko": false,
+        "guaranteed_2hko": true,
+        "unmodeled": [
+          "defender ability Adaptability",
+          "defender item Choice Scarf"
+        ],
+        "assumptions": [
+          "Rain: Water damage adjusted (\u00d71.5 boosted / \u00d70.5 weakened)."
+        ],
+        "benchmark_set": "Mystic Water \u00b7 Swift Swim \u00b7 32 Atk / 32 Spe (+Atk)"
+      },
+      {
+        "attacker": "Rain Mystic Water Basculegion Wave Crash",
+        "defender": "Aerodactyl",
+        "move": "Wave Crash",
+        "move_type": "water",
+        "category": "physical",
+        "min_percent": 334.2,
+        "max_percent": 394.8,
+        "type_multiplier": 2.0,
+        "summary": "Guaranteed OHKO",
+        "guaranteed_ohko": true,
+        "possible_ohko": true,
+        "guaranteed_2hko": true,
+        "unmodeled": [
+          "defender ability Unnerve"
+        ],
+        "assumptions": [
+          "Rain: Water damage adjusted (\u00d71.5 boosted / \u00d70.5 weakened)."
+        ],
+        "benchmark_set": "Mystic Water \u00b7 Swift Swim \u00b7 32 Atk / 32 Spe (+Atk)"
+      },
+      {
+        "attacker": "Kingambit Kowtow Cleave",
+        "defender": "Mega Lucario",
+        "move": "Kowtow Cleave",
+        "move_type": "dark",
+        "category": "physical",
+        "min_percent": 21.5,
+        "max_percent": 25.4,
+        "type_multiplier": 0.5,
+        "summary": "Guaranteed 5HKO",
+        "guaranteed_ohko": false,
+        "possible_ohko": false,
+        "guaranteed_2hko": false,
+        "unmodeled": [
+          "defender ability Adaptability",
+          "defender item Lucarionite"
+        ],
+        "assumptions": [],
+        "benchmark_set": "Black Glasses \u00b7 Defiant \u00b7 20 HP / 32 Atk (+Atk, -Spe)"
+      },
+      {
+        "attacker": "Kingambit Kowtow Cleave",
+        "defender": "Sableye",
+        "move": "Kowtow Cleave",
+        "move_type": "dark",
+        "category": "physical",
+        "min_percent": 72.6,
+        "max_percent": 86.0,
+        "type_multiplier": 1.0,
+        "summary": "Guaranteed 2HKO",
+        "guaranteed_ohko": false,
+        "possible_ohko": false,
+        "guaranteed_2hko": true,
+        "unmodeled": [
+          "defender item Roseli Berry"
+        ],
+        "assumptions": [],
+        "benchmark_set": "Black Glasses \u00b7 Defiant \u00b7 20 HP / 32 Atk (+Atk, -Spe)"
+      },
+      {
+        "attacker": "Kingambit Kowtow Cleave",
+        "defender": "Archaludon",
+        "move": "Kowtow Cleave",
+        "move_type": "dark",
+        "category": "physical",
+        "min_percent": 39.6,
+        "max_percent": 47.2,
+        "type_multiplier": 1.0,
+        "summary": "Guaranteed 3HKO",
+        "guaranteed_ohko": false,
+        "possible_ohko": false,
+        "guaranteed_2hko": false,
+        "unmodeled": [],
+        "assumptions": [],
+        "benchmark_set": "Black Glasses \u00b7 Defiant \u00b7 20 HP / 32 Atk (+Atk, -Spe)"
+      },
+      {
+        "attacker": "Kingambit Kowtow Cleave",
+        "defender": "Sinistcha",
+        "move": "Kowtow Cleave",
+        "move_type": "dark",
+        "category": "physical",
+        "min_percent": 101.7,
+        "max_percent": 119.8,
+        "type_multiplier": 2.0,
+        "summary": "Guaranteed OHKO",
+        "guaranteed_ohko": true,
+        "possible_ohko": true,
+        "guaranteed_2hko": true,
+        "unmodeled": [],
+        "assumptions": [],
+        "benchmark_set": "Black Glasses \u00b7 Defiant \u00b7 20 HP / 32 Atk (+Atk, -Spe)"
+      },
+      {
+        "attacker": "Kingambit Kowtow Cleave",
+        "defender": "Basculegion (Male)",
+        "move": "Kowtow Cleave",
+        "move_type": "dark",
+        "category": "physical",
+        "min_percent": 138.5,
+        "max_percent": 164.1,
+        "type_multiplier": 2.0,
+        "summary": "Guaranteed OHKO",
+        "guaranteed_ohko": true,
+        "possible_ohko": true,
+        "guaranteed_2hko": true,
+        "unmodeled": [
+          "defender ability Adaptability",
+          "defender item Choice Scarf"
+        ],
+        "assumptions": [],
+        "benchmark_set": "Black Glasses \u00b7 Defiant \u00b7 20 HP / 32 Atk (+Atk, -Spe)"
+      },
+      {
+        "attacker": "Kingambit Kowtow Cleave",
+        "defender": "Aerodactyl",
+        "move": "Kowtow Cleave",
+        "move_type": "dark",
+        "category": "physical",
+        "min_percent": 89.7,
+        "max_percent": 106.5,
+        "type_multiplier": 1.0,
+        "summary": "Possible OHKO (38% of rolls)",
+        "guaranteed_ohko": false,
+        "possible_ohko": true,
+        "guaranteed_2hko": true,
+        "unmodeled": [
+          "defender ability Unnerve"
+        ],
+        "assumptions": [],
+        "benchmark_set": "Black Glasses \u00b7 Defiant \u00b7 20 HP / 32 Atk (+Atk, -Spe)"
+      }
+    ],
+    "benchmark_walls": [
+      "Leftovers Sinistcha",
+      "Bulky Archaludon",
+      "Bulky Incineroar",
+      "Trick Room Farigiraf"
+    ],
+    "benchmark_attackers": [
+      "Sun Mega Charizard Y Heat Wave",
+      "Soft Sand Garchomp Earthquake",
+      "Rain Mystic Water Basculegion Wave Crash",
+      "Kingambit Kowtow Cleave"
+    ],
+    "notes": [
+      "OHKO/2HKO calls use the standard Gen 9 formula on Champions stats against curated reference sets.",
+      "Reference sets assume common spreads/items; real opponents vary."
+    ]
   },
   "utility_moves": 12,
   "utility_breakdown": {
@@ -819,33 +1654,32 @@
     "physical_sweeper": {
       "count": 1,
       "members": [
-        "Basculegion (M)"
+        "Basculegion (Male)"
       ]
     },
     "special_sweeper": {
       "count": 2,
       "members": [
-        "Lucario-Mega",
+        "Mega Lucario",
         "Archaludon"
       ]
     },
     "setup_sweeper": {
       "count": 1,
       "members": [
-        "Lucario-Mega"
+        "Mega Lucario"
       ]
     },
     "cleaner": {
       "count": 1,
       "members": [
-        "Basculegion (M)"
+        "Basculegion (Male)"
       ]
     },
     "bulky_attacker": {
-      "count": 2,
+      "count": 1,
       "members": [
-        "Archaludon",
-        "Basculegion (M)"
+        "Archaludon"
       ]
     },
     "pivot": {
@@ -933,7 +1767,7 @@
     }
   },
   "member_roles": {
-    "Lucario-Mega": [
+    "Mega Lucario": [
       "special_sweeper",
       "setup_sweeper"
     ],
@@ -953,10 +1787,9 @@
       "healing_support",
       "redirector"
     ],
-    "Basculegion (M)": [
+    "Basculegion (Male)": [
       "physical_sweeper",
-      "cleaner",
-      "bulky_attacker"
+      "cleaner"
     ],
     "Aerodactyl": [
       "support",
@@ -967,28 +1800,28 @@
   "team_archetype": "rain_tailwind",
   "team_archetype_scores": {
     "hyper_offense": 9.8,
-    "bulky_offense": 7.8,
+    "bulky_offense": 6.6,
     "balance": 7.95,
-    "semi_stall": -2.3,
+    "semi_stall": -2.9,
     "stall": -8.6,
-    "trick_room": 0.7,
+    "trick_room": -0.0,
     "rain": 6.5,
     "sun": -2.2,
-    "sand": 0.4,
+    "sand": -0.3,
     "snow": -1.0,
     "electric_terrain": 1.3,
-    "grassy_terrain": -0.4,
+    "grassy_terrain": -1.1,
     "misty_terrain": -2.4,
     "psychic_terrain": 0.2,
     "tailwind": 11.8,
-    "semiroom": 0.6,
+    "semiroom": -0.1,
     "rain_tailwind": 13.0,
     "sun_tailwind": 4.9,
-    "sand_tailwind": 5.4,
+    "sand_tailwind": 4.9,
     "snow_tailwind": 0.8,
-    "rain_room": 1.1,
-    "sun_room": -5.1,
-    "sand_room": -3.1,
+    "rain_room": 0.4,
+    "sun_room": -5.8,
+    "sand_room": -3.8,
     "snow_room": -5.0,
     "tailroom": 5.45,
     "rain_tailroom": 2.2,
@@ -996,16 +1829,16 @@
     "screens_offense": 10.35,
     "dual_mode": 7.75,
     "psyspam": -6.6,
-    "perish_trap": -7.4
+    "perish_trap": -11.4
   },
   "team_package_profile": {
     "style": {
-      "label": "hyper_offense",
+      "label": "balance",
       "scores": {
-        "hyper_offense": 9.8,
-        "bulky_offense": 7.8,
-        "balance": 7.95,
-        "semi_stall": -2.3,
+        "hyper_offense": 8.2,
+        "bulky_offense": 7.2,
+        "balance": 8.55,
+        "semi_stall": -2.9,
         "stall": -8.6
       }
     },
@@ -1019,24 +1852,24 @@
       "scores": {
         "tailwind": 13.0,
         "trick_room": 5.45,
-        "semiroom": 0.6,
+        "semiroom": -0.1,
         "tailroom": 5.45,
         "dual_mode": 7.75,
         "rain": 13.0,
         "sun": 4.9,
-        "sand": 5.4,
+        "sand": 4.9,
         "snow": 0.8,
         "electric_terrain": 1.3,
-        "grassy_terrain": -0.4,
+        "grassy_terrain": -1.1,
         "misty_terrain": -2.4,
         "psychic_terrain": 0.2,
         "rain_tailwind": 13.0,
         "sun_tailwind": 4.9,
-        "sand_tailwind": 5.4,
+        "sand_tailwind": 4.9,
         "snow_tailwind": 0.8,
-        "rain_room": 1.1,
-        "sun_room": -5.1,
-        "sand_room": -3.1,
+        "rain_room": 0.4,
+        "sun_room": -5.8,
+        "sand_room": -3.8,
         "snow_room": -5.0,
         "rain_tailroom": 2.2,
         "sun_tailroom": -3.8
@@ -1048,7 +1881,7 @@
         "setup_sweep"
       ],
       "scores": {
-        "perish_trap": -7.4,
+        "perish_trap": -11.4,
         "screens_offense": 10.35,
         "setup_sweep": 5.4,
         "psyspam": -6.6
@@ -1057,12 +1890,113 @@
   },
   "matchup_profile": {
     "scores": {
-      "hyper_offense": 2.37,
-      "bulky_offense": 0.87,
-      "balance": -1.11,
-      "semi_stall": -0.65,
-      "stall": 0.74,
-      "trick_room": -2.23
+      "hyper_offense": 3.09,
+      "bulky_offense": 1.69,
+      "balance": -1.1,
+      "semi_stall": -1.39,
+      "stall": -0.64,
+      "trick_room": -1.65
+    },
+    "details": {
+      "hyper_offense": {
+        "base_score": 8.27,
+        "contextual_adjustment": 0.33,
+        "reasons": [
+          "Wide Guard, priority, redirection, and layered Protect give it real ways to blunt fast offense.",
+          "The roster has enough raw bulk to survive the first fast tempo cycle.",
+          "Low natural speed leaves little margin if the first fast turn cycle goes cleanly for the opponent."
+        ],
+        "positives": [
+          "Wide Guard, priority, redirection, and layered Protect give it real ways to blunt fast offense.",
+          "The roster has enough raw bulk to survive the first fast tempo cycle.",
+          "Its setup pressure means one protected turn can flip the damage race."
+        ],
+        "negatives": [
+          "Low natural speed leaves little margin if the first fast turn cycle goes cleanly for the opponent."
+        ],
+        "failure_condition": "Low natural speed leaves little margin if the first fast turn cycle goes cleanly for the opponent.",
+        "score": 3.09
+      },
+      "bulky_offense": {
+        "base_score": 6.97,
+        "contextual_adjustment": 0.22,
+        "reasons": [
+          "The team still presents immediate enough damage to pressure bulky attackers before they snowball.",
+          "Recovery and healing support help it survive the first trade cycle against bulky offense.",
+          "It can struggle to force progress if bulky offense stabilizes the board early."
+        ],
+        "positives": [
+          "The team still presents immediate enough damage to pressure bulky attackers before they snowball.",
+          "Recovery and healing support help it survive the first trade cycle against bulky offense."
+        ],
+        "negatives": [
+          "It can struggle to force progress if bulky offense stabilizes the board early."
+        ],
+        "failure_condition": "It can struggle to force progress if bulky offense stabilizes the board early.",
+        "score": 1.69
+      },
+      "balance": {
+        "base_score": 4.19,
+        "contextual_adjustment": 0.22,
+        "reasons": [
+          "Redirection and healing give it real midgame reset options against balance shells.",
+          "A credible setup plan helps it punish passive balance turns."
+        ],
+        "positives": [
+          "Redirection and healing give it real midgame reset options against balance shells.",
+          "A credible setup plan helps it punish passive balance turns."
+        ],
+        "negatives": [
+          "The balance mirror is one of this team's softer matchups relative to its spread; the clash itself is even, so it comes down to the better-built side."
+        ],
+        "failure_condition": "The balance mirror is one of this team's softer matchups relative to its spread; the clash itself is even, so it comes down to the better-built side.",
+        "score": -1.1
+      },
+      "semi_stall": {
+        "base_score": 3.95,
+        "contextual_adjustment": 0.16,
+        "reasons": [
+          "Setup pressure and progress tools stop semi-stall shells from sitting comfortably forever."
+        ],
+        "positives": [
+          "Setup pressure and progress tools stop semi-stall shells from sitting comfortably forever."
+        ],
+        "negatives": [
+          "It's a known balance pain point: semi stall leans on recovery and pivoting that drag games long and blunt one-shot pressure."
+        ],
+        "failure_condition": "It's a known balance pain point: semi stall leans on recovery and pivoting that drag games long and blunt one-shot pressure.",
+        "score": -1.39
+      },
+      "stall": {
+        "base_score": 4.64,
+        "contextual_adjustment": 0.22,
+        "reasons": [
+          "Its best stall matchups come from having a real setup or progress plan instead of only chip damage."
+        ],
+        "positives": [
+          "Its best stall matchups come from having a real setup or progress plan instead of only chip damage."
+        ],
+        "negatives": [
+          "It's a known balance pain point: stall leans on passive, recovery-heavy cores that outlast offense lacking a way to force progress."
+        ],
+        "failure_condition": "It's a known balance pain point: stall leans on passive, recovery-heavy cores that outlast offense lacking a way to force progress.",
+        "score": -0.64
+      },
+      "trick_room": {
+        "base_score": 3.67,
+        "contextual_adjustment": 0.18,
+        "reasons": [
+          "Enough bulky or slower members still function if Trick Room goes up."
+        ],
+        "positives": [
+          "Enough bulky or slower members still function if Trick Room goes up."
+        ],
+        "negatives": [
+          "It's a known balance pain point: trick room leans on the speed order flipping so their slow, hard hitters move first."
+        ],
+        "failure_condition": "It's a known balance pain point: trick room leans on the speed order flipping so their slow, hard hitters move first.",
+        "score": -1.65
+      }
     },
     "favorable": [
       "hyper_offense",
@@ -1070,61 +2004,61 @@
     ],
     "unfavorable": [
       "trick_room",
-      "balance"
+      "semi_stall"
     ]
   },
   "meta_mode_profile": {
     "team_scores": {
       "tailwind": 5.5,
-      "trick_room": 1.15,
-      "semiroom": 0.7,
-      "tailroom": 3.29,
-      "dual_mode": 4.83,
-      "rain": 4.94,
+      "trick_room": 0.98,
+      "semiroom": 0.51,
+      "tailroom": 3.21,
+      "dual_mode": 4.71,
+      "rain": 4.86,
       "sun": -0.45,
-      "sand": -0.08,
-      "snow": -0.52,
+      "sand": -0.19,
+      "snow": -0.6,
       "electric_terrain": -0.31,
-      "grassy_terrain": 0.32,
-      "misty_terrain": -0.58,
+      "grassy_terrain": 0.24,
+      "misty_terrain": -0.68,
       "psychic_terrain": -0.62,
-      "rain_tailwind": 7.55,
+      "rain_tailwind": 7.47,
       "sun_tailwind": 2.09,
-      "sand_tailwind": 2.15,
+      "sand_tailwind": 2.09,
       "snow_tailwind": 1.63,
-      "rain_room": 2.73,
+      "rain_room": 2.56,
       "sun_room": -1.17,
-      "sand_room": -0.9,
-      "snow_room": -1.1,
-      "rain_tailroom": 5.18,
-      "sun_tailroom": 0.48
+      "sand_room": -0.98,
+      "snow_room": -1.18,
+      "rain_tailroom": 5.12,
+      "sun_tailroom": 0.43
     },
     "team_labels": [
       "rain_tailwind"
     ],
     "scores": {
-      "tailwind": 2.52,
-      "trick_room": -2.8,
-      "semiroom": -2.1,
-      "tailroom": -0.07,
-      "dual_mode": -0.65,
-      "rain": 0.97,
-      "sun": 0.34,
-      "sand": 0.97,
-      "snow": -0.52,
-      "electric_terrain": -0.26,
-      "grassy_terrain": -1.18,
-      "misty_terrain": -1.83,
-      "psychic_terrain": -0.99,
-      "rain_tailwind": 3.08,
-      "sun_tailwind": 1.99,
-      "sand_tailwind": 2.11,
-      "snow_tailwind": 1.52,
+      "tailwind": 2.75,
+      "trick_room": -2.69,
+      "semiroom": -2.18,
+      "tailroom": -0.14,
+      "dual_mode": -0.68,
+      "rain": 1.01,
+      "sun": 0.44,
+      "sand": 0.96,
+      "snow": -0.54,
+      "electric_terrain": -0.17,
+      "grassy_terrain": -1.6,
+      "misty_terrain": -2.32,
+      "psychic_terrain": -0.91,
+      "rain_tailwind": 3.18,
+      "sun_tailwind": 2.08,
+      "sand_tailwind": 2.21,
+      "snow_tailwind": 1.57,
       "rain_room": -1.24,
-      "sun_room": -0.3,
-      "sand_room": -0.88,
-      "snow_room": -1.8,
-      "rain_tailroom": 0.69,
+      "sun_room": -0.14,
+      "sand_room": -0.89,
+      "snow_room": -1.85,
+      "rain_tailroom": 0.73,
       "sun_tailroom": 0.44
     },
     "favorable": [
@@ -1133,18 +2067,18 @@
     ],
     "unfavorable": [
       "trick_room",
-      "semiroom"
+      "misty_terrain"
     ]
   },
   "team_difficulty": {
     "label": "moderate",
-    "score": 4.8,
+    "score": 5.2,
     "factors": [
       "One of the main win routes is a setup sweeper, so finding even a single safe boost turn matters.",
       "The team has 5 major support pieces through support roles, screens, or redirection, so each turn can branch into many reasonable lines.",
       "Weather or terrain management matters here, so part of the difficulty is keeping the right field effect active at the right time.",
       "The team has 3 speed-control pieces, which is powerful but means you need to choose the right speed mode for each matchup.",
-      "A solid bulky backbone gives the team some room to absorb a bad turn or an awkward trade."
+      "The live board adds extra sequencing pressure because teams with Farigiraf-style Armor Tail support still demand ability-aware counterplay, not just a generic mode answer."
     ]
   },
   "beginner_guidance": {
@@ -1152,692 +2086,705 @@
       "This build leans support-first: 12 of 24 moves are support or board-control actions. Make sure each support turn is buying a later knockout or safer board state.",
       "The team has no clear anti-setup button such as Taunt, Haze, Encore, or phazing. Opposing setup usually has to be answered with direct damage.",
       "The roster mixes fast and slow attackers, but it only has one real speed-mode button. Some members may be stranded if that single mode is denied.",
-      "The current attack spread still struggles to pressure Electric, Steel, Dragon. Against those types, support turns need to create especially clean damage positions."
+      "The current attack spread still struggles to pressure Electric, Steel, Dragon. Against those types, support turns need to create especially clean damage positions.",
+      "No member resists Fairy. You can hit Fairy attackers super-effectively, but offensive Steel/Poison coverage is not a defensive answer: nothing here safely sponges Dazzling Gleam or denies a Mega Floette the room to set up.",
+      "Start your matchup reps into teams with Farigiraf-style Armor Tail support. That kind of board is one of the clearest current checks on this build, and farigiraf headlines this board and your Wide Guard only partly checks it, so expect to play from behind.",
+      "Your cleanest live-field punish currently shows up into Tailwind teams with repeated spread pressure, so use those games to learn which four actually cash in your main mode instead of defaulting to the same opener every round."
     ]
   },
   "team_preview": {
     "bring_plans": [
       {
-        "label": "Primary Tailwind plan",
-        "summary": "Lead Archaludon and Aerodactyl to get the fast mode online quickly and force early tempo. Keep Basculegion (M) and Lucario-Mega in back as the cleaner or stabilizing endgame line.",
+        "label": "Primary Screens Offense plan",
+        "summary": "Lead Sableye and Archaludon to stall out the first burst of pressure with screens and utility, then buy clean setup or damage turns for the backline. Keep Mega Lucario and Basculegion (Male) in back as the cleaner or stabilizing endgame line.",
         "leads": [
-          "Archaludon",
-          "Aerodactyl"
+          "Sableye",
+          "Archaludon"
         ],
         "back": [
-          "Basculegion (M)",
-          "Lucario-Mega"
+          "Mega Lucario",
+          "Basculegion (Male)"
         ],
         "pick_four": [
+          "Sableye",
           "Archaludon",
-          "Aerodactyl",
-          "Basculegion (M)",
-          "Lucario-Mega"
+          "Mega Lucario",
+          "Basculegion (Male)"
         ],
         "recommended_into": [],
         "member_reasons": {
-          "Archaludon": "Turns the first speed-control turns into immediate pressure.",
-          "Aerodactyl": "Gets Tailwind online immediately.",
-          "Basculegion (M)": "Stays in back as the main cleaner once the opener has forced trades.",
-          "Lucario-Mega": "Stays in back as the main cleaner once the opener has forced trades."
+          "Sableye": "Sets the support turns that let the main sweepers boost or trade safely.",
+          "Archaludon": "Turns the early support turns into immediate pressure without exposing the closer too soon.",
+          "Mega Lucario": "Stays in back as the main setup win condition once support is established.",
+          "Basculegion (Male)": "Stays in back as the payoff piece that cashes in the support turns."
         }
       },
       {
-        "label": "Tailwind mirror plan",
-        "summary": "Into Tailwind, lead Basculegion (M) and Aerodactyl to get the fast mode online quickly and force early tempo. Keep Lucario-Mega and Sableye in back as the cleaner or stabilizing endgame line.",
+        "label": "Into Tailwind",
+        "summary": "Into Tailwind, lead Sableye and Basculegion (Male) to stall out the first burst of pressure with screens and utility, then buy clean setup or damage turns for the backline. Keep Archaludon and Mega Lucario in back as the cleaner or stabilizing endgame line. This is the clearest direct plan into Kingambit Sneasler Tailwind, where spread counterplay matters most around Kingambit and Sneasler.",
         "leads": [
-          "Basculegion (M)",
-          "Aerodactyl"
+          "Sableye",
+          "Basculegion (Male)"
         ],
         "back": [
-          "Lucario-Mega",
-          "Sableye"
+          "Archaludon",
+          "Mega Lucario"
         ],
         "pick_four": [
-          "Basculegion (M)",
-          "Aerodactyl",
-          "Lucario-Mega",
-          "Sableye"
+          "Sableye",
+          "Basculegion (Male)",
+          "Archaludon",
+          "Mega Lucario"
         ],
         "recommended_into": [
-          "Tailwind"
+          "Tailwind",
+          "Kingambit Sneasler Tailwind"
         ],
         "member_reasons": {
-          "Basculegion (M)": "Still threatens damage even when the opposing fast mode gets first move.",
-          "Aerodactyl": "Blunts common spread-pressure turns from Tailwind offense.",
-          "Lucario-Mega": "Stays in back as the main cleaner once the opener has forced trades.",
-          "Sableye": "Helps keep opposing Tailwind turns from snowballing immediately."
+          "Sableye": "Helps keep opposing Tailwind turns from snowballing immediately.",
+          "Basculegion (Male)": "Still threatens damage even when the opposing fast mode gets first move.",
+          "Archaludon": "Stays in back as the direct punish line once Kingambit Sneasler Tailwind has been forced into a fair trade pattern.",
+          "Mega Lucario": "Stays in back as the direct punish line once Kingambit Sneasler Tailwind has been forced into a fair trade pattern."
         }
       },
       {
-        "label": "Rain Tailwind mirror plan",
-        "summary": "Into Rain Tailwind, lead Lucario-Mega and Aerodactyl to get the fast mode online quickly and force early tempo. Keep Archaludon and Sableye in back as the cleaner or stabilizing endgame line.",
+        "label": "Into Rain Tailwind",
+        "summary": "Into Rain Tailwind, lead Mega Lucario and Sableye to stall out the first burst of pressure with screens and utility, then buy clean setup or damage turns for the backline. Keep Archaludon and Aerodactyl in back as the cleaner or stabilizing endgame line. This is the clearest direct plan into Archaludon Pelipper Rain, where ability-aware counterplay matters most around Archaludon and Pelipper.",
         "leads": [
-          "Lucario-Mega",
-          "Aerodactyl"
+          "Mega Lucario",
+          "Sableye"
         ],
         "back": [
           "Archaludon",
-          "Sableye"
+          "Aerodactyl"
         ],
         "pick_four": [
-          "Lucario-Mega",
-          "Aerodactyl",
+          "Mega Lucario",
+          "Sableye",
           "Archaludon",
-          "Sableye"
+          "Aerodactyl"
         ],
         "recommended_into": [
-          "Rain Tailwind"
+          "Rain Tailwind",
+          "Archaludon Pelipper Rain"
         ],
         "member_reasons": {
-          "Lucario-Mega": "Turns the first speed-control turns into immediate pressure.",
-          "Aerodactyl": "Blunts common spread-pressure turns from Tailwind offense.",
+          "Mega Lucario": "Turns the early support turns into immediate pressure without exposing the closer too soon.",
+          "Sableye": "Helps keep opposing Tailwind turns from snowballing immediately.",
           "Archaludon": "Pressures common rain pieces with direct coverage.",
-          "Sableye": "Helps keep opposing Tailwind turns from snowballing immediately."
+          "Aerodactyl": "Blunts common spread-pressure turns from Tailwind offense."
         }
       },
       {
         "label": "Into Trick Room",
-        "summary": "Into Trick Room, lead Archaludon and Aerodactyl to get the fast mode online quickly and force early tempo. Keep Basculegion (M) and Sinistcha in back as the cleaner or stabilizing endgame line.",
+        "summary": "Into Trick Room, lead Archaludon and Sinistcha to disrupt the first few turns and buy cleaner setup or damage windows before the real closer has to commit. Keep Mega Lucario and Basculegion (Male) in back as the cleaner or stabilizing endgame line. This is the clearest direct plan into Kingambit Sneasler Tailwind, where spread counterplay matters most around Kingambit and Sneasler.",
         "leads": [
           "Archaludon",
-          "Aerodactyl"
+          "Sinistcha"
         ],
         "back": [
-          "Basculegion (M)",
-          "Sinistcha"
+          "Mega Lucario",
+          "Basculegion (Male)"
         ],
         "pick_four": [
           "Archaludon",
-          "Aerodactyl",
-          "Basculegion (M)",
-          "Sinistcha"
+          "Sinistcha",
+          "Mega Lucario",
+          "Basculegion (Male)"
         ],
         "recommended_into": [
-          "Trick Room"
+          "Trick Room",
+          "Kingambit Sneasler Tailwind"
         ],
         "member_reasons": {
-          "Archaludon": "Turns the first speed-control turns into immediate pressure.",
-          "Aerodactyl": "Gets Tailwind online immediately.",
-          "Basculegion (M)": "Stays in back as the main cleaner once the opener has forced trades.",
-          "Sinistcha": "Stays in back as the stabilizing midgame piece if the opener gets messy."
+          "Archaludon": "Buys a safer first cycle against the immediate spread pressure attached to Kingambit Sneasler Tailwind.",
+          "Sinistcha": "Buys a safer first cycle against the immediate spread pressure attached to Kingambit Sneasler Tailwind.",
+          "Mega Lucario": "Stays in back as the direct punish line once Kingambit Sneasler Tailwind has been forced into a fair trade pattern.",
+          "Basculegion (Male)": "Stays in back as the direct punish line once Kingambit Sneasler Tailwind has been forced into a fair trade pattern."
         }
       },
       {
         "label": "Into Tailroom",
-        "summary": "Into Tailroom, lead Basculegion (M) and Aerodactyl to get the fast mode online quickly and force early tempo. Keep Lucario-Mega and Sinistcha in back as the cleaner or stabilizing endgame line.",
+        "summary": "Into Tailroom, lead Sableye and Archaludon to stall out the first burst of pressure with screens and utility, then buy clean setup or damage turns for the backline. Keep Basculegion (Male) and Aerodactyl in back as the cleaner or stabilizing endgame line. This is the clearest direct plan into Kingambit Sneasler Tailwind, where spread counterplay matters most around Kingambit and Sneasler.",
         "leads": [
-          "Basculegion (M)",
-          "Aerodactyl"
+          "Sableye",
+          "Archaludon"
         ],
         "back": [
-          "Lucario-Mega",
-          "Sinistcha"
+          "Basculegion (Male)",
+          "Aerodactyl"
         ],
         "pick_four": [
-          "Basculegion (M)",
-          "Aerodactyl",
-          "Lucario-Mega",
-          "Sinistcha"
+          "Sableye",
+          "Archaludon",
+          "Basculegion (Male)",
+          "Aerodactyl"
         ],
         "recommended_into": [
-          "Tailroom"
+          "Tailroom",
+          "Kingambit Sneasler Tailwind"
         ],
         "member_reasons": {
-          "Basculegion (M)": "Still threatens damage even when the opposing fast mode gets first move.",
-          "Aerodactyl": "Blunts common spread-pressure turns from Tailwind offense.",
-          "Lucario-Mega": "Stays in back as the main cleaner once the opener has forced trades.",
-          "Sinistcha": "Stays in back as the stabilizing midgame piece if the opener gets messy."
+          "Sableye": "Helps keep opposing Tailwind turns from snowballing immediately.",
+          "Archaludon": "Buys a safer first cycle against the immediate spread pressure attached to Kingambit Sneasler Tailwind.",
+          "Basculegion (Male)": "Still threatens damage even when the opposing fast mode gets first move.",
+          "Aerodactyl": "Blunts common spread-pressure turns from Tailwind offense."
         }
       },
       {
         "label": "Into Rain Room",
-        "summary": "Into Rain Room, lead Sableye and Aerodactyl to get the fast mode online quickly and force early tempo. Keep Archaludon and Sinistcha in back as the cleaner or stabilizing endgame line.",
+        "summary": "Into Rain Room, lead Mega Lucario and Sinistcha to disrupt the first few turns and buy cleaner setup or damage windows before the real closer has to commit. Keep Archaludon and Sableye in back as the cleaner or stabilizing endgame line.",
         "leads": [
-          "Sableye",
-          "Aerodactyl"
+          "Mega Lucario",
+          "Sinistcha"
         ],
         "back": [
           "Archaludon",
-          "Sinistcha"
+          "Sableye"
         ],
         "pick_four": [
-          "Sableye",
-          "Aerodactyl",
+          "Mega Lucario",
+          "Sinistcha",
           "Archaludon",
-          "Sinistcha"
+          "Sableye"
         ],
         "recommended_into": [
           "Rain Room"
         ],
         "member_reasons": {
-          "Sableye": "Can reset weather and cut off the opponent's boosted turns.",
-          "Aerodactyl": "Checks common spread damage from the current weather shells.",
-          "Archaludon": "Pressures common rain pieces with direct coverage.",
-          "Sinistcha": "Pressures common rain pieces with direct coverage."
-        }
-      },
-      {
-        "label": "Into Rain",
-        "summary": "Into Rain, lead Sinistcha and Aerodactyl to get the fast mode online quickly and force early tempo. Keep Archaludon and Lucario-Mega in back as the cleaner or stabilizing endgame line.",
-        "leads": [
-          "Sinistcha",
-          "Aerodactyl"
-        ],
-        "back": [
-          "Archaludon",
-          "Lucario-Mega"
-        ],
-        "pick_four": [
-          "Sinistcha",
-          "Aerodactyl",
-          "Archaludon",
-          "Lucario-Mega"
-        ],
-        "recommended_into": [
-          "Rain"
-        ],
-        "member_reasons": {
+          "Mega Lucario": "Turns the early support turns into immediate pressure without exposing the closer too soon.",
           "Sinistcha": "Pressures common rain pieces with direct coverage.",
-          "Aerodactyl": "Checks common spread damage from the current weather shells.",
           "Archaludon": "Pressures common rain pieces with direct coverage.",
-          "Lucario-Mega": "Stays in back as the main cleaner once the opener has forced trades."
-        }
-      },
-      {
-        "label": "Into Sand",
-        "summary": "Into Sand, lead Lucario-Mega and Aerodactyl to get the fast mode online quickly and force early tempo. Keep Basculegion (M) and Sableye in back as the cleaner or stabilizing endgame line.",
-        "leads": [
-          "Lucario-Mega",
-          "Aerodactyl"
-        ],
-        "back": [
-          "Basculegion (M)",
-          "Sableye"
-        ],
-        "pick_four": [
-          "Lucario-Mega",
-          "Aerodactyl",
-          "Basculegion (M)",
-          "Sableye"
-        ],
-        "recommended_into": [
-          "Sand"
-        ],
-        "member_reasons": {
-          "Lucario-Mega": "Pressures common sand pieces with direct coverage.",
-          "Aerodactyl": "Checks common spread damage from the current weather shells.",
-          "Basculegion (M)": "Pressures common sand pieces with direct coverage.",
           "Sableye": "Can reset weather and cut off the opponent's boosted turns."
         }
       },
       {
-        "label": "Into Rain Tailroom",
-        "summary": "Into Rain Tailroom, lead Sableye and Archaludon to get the fast mode online quickly and force early tempo. Keep Basculegion (M) and Sinistcha in back as the cleaner or stabilizing endgame line.",
+        "label": "Into Rain",
+        "summary": "Into Rain, lead Archaludon and Aerodactyl to disrupt the first few turns and buy cleaner setup or damage windows before the real closer has to commit. Keep Mega Lucario and Sinistcha in back as the cleaner or stabilizing endgame line. This is the clearest direct plan into Archaludon Pelipper Rain, where ability-aware counterplay matters most around Archaludon and Pelipper.",
         "leads": [
-          "Sableye",
-          "Archaludon"
+          "Archaludon",
+          "Aerodactyl"
         ],
         "back": [
-          "Basculegion (M)",
+          "Mega Lucario",
           "Sinistcha"
         ],
         "pick_four": [
-          "Sableye",
           "Archaludon",
-          "Basculegion (M)",
+          "Aerodactyl",
+          "Mega Lucario",
           "Sinistcha"
+        ],
+        "recommended_into": [
+          "Rain",
+          "Archaludon Pelipper Rain"
+        ],
+        "member_reasons": {
+          "Archaludon": "Pressures common rain pieces with direct coverage.",
+          "Aerodactyl": "Checks common spread damage from the current weather shells.",
+          "Mega Lucario": "Stays in back as the direct punish line once Archaludon Pelipper Rain has been forced into a fair trade pattern.",
+          "Sinistcha": "Pressures common rain pieces with direct coverage."
+        }
+      },
+      {
+        "label": "Into Sand",
+        "summary": "Into Sand, lead Sableye and Basculegion (Male) to stall out the first burst of pressure with screens and utility, then buy clean setup or damage turns for the backline. Keep Mega Lucario and Aerodactyl in back as the cleaner or stabilizing endgame line. This is the clearest direct plan into Excadrill Milotic Sand Tailwind, where redirection counterplay matters most around Excadrill and Milotic.",
+        "leads": [
+          "Sableye",
+          "Basculegion (Male)"
+        ],
+        "back": [
+          "Mega Lucario",
+          "Aerodactyl"
+        ],
+        "pick_four": [
+          "Sableye",
+          "Basculegion (Male)",
+          "Mega Lucario",
+          "Aerodactyl"
+        ],
+        "recommended_into": [
+          "Sand",
+          "Excadrill Milotic Sand Tailwind"
+        ],
+        "member_reasons": {
+          "Sableye": "Can reset weather and cut off the opponent's boosted turns.",
+          "Basculegion (Male)": "Pressures common sand pieces with direct coverage.",
+          "Mega Lucario": "Pressures common sand pieces with direct coverage.",
+          "Aerodactyl": "Checks common spread damage from the current weather shells."
+        }
+      },
+      {
+        "label": "Into Rain Tailroom",
+        "summary": "Into Rain Tailroom, lead Sinistcha and Basculegion (Male) to disrupt the first few turns and buy cleaner setup or damage windows before the real closer has to commit. Keep Archaludon and Sableye in back as the cleaner or stabilizing endgame line.",
+        "leads": [
+          "Sinistcha",
+          "Basculegion (Male)"
+        ],
+        "back": [
+          "Archaludon",
+          "Sableye"
+        ],
+        "pick_four": [
+          "Sinistcha",
+          "Basculegion (Male)",
+          "Archaludon",
+          "Sableye"
         ],
         "recommended_into": [
           "Rain Tailroom"
         ],
         "member_reasons": {
-          "Sableye": "Can reset weather and cut off the opponent's boosted turns.",
+          "Sinistcha": "Pressures common rain pieces with direct coverage.",
+          "Basculegion (Male)": "Turns the early support turns into immediate pressure without exposing the closer too soon.",
           "Archaludon": "Pressures common rain pieces with direct coverage.",
-          "Basculegion (M)": "Stays in back as the main cleaner once the opener has forced trades.",
-          "Sinistcha": "Pressures common rain pieces with direct coverage."
+          "Sableye": "Can reset weather and cut off the opponent's boosted turns."
         }
       },
       {
         "label": "Into Dual Mode",
-        "summary": "Into Dual Mode, lead Sinistcha and Basculegion (M) to get the fast mode online quickly and force early tempo. Keep Lucario-Mega and Archaludon in back as the cleaner or stabilizing endgame line.",
+        "summary": "Into Dual Mode, lead Basculegion (Male) and Aerodactyl to disrupt the first few turns and buy cleaner setup or damage windows before the real closer has to commit. Keep Mega Lucario and Sinistcha in back as the cleaner or stabilizing endgame line. This is the clearest direct plan into Kingambit Sneasler Tailwind, where spread counterplay matters most around Kingambit and Sneasler.",
         "leads": [
-          "Sinistcha",
-          "Basculegion (M)"
+          "Basculegion (Male)",
+          "Aerodactyl"
         ],
         "back": [
-          "Lucario-Mega",
-          "Archaludon"
+          "Mega Lucario",
+          "Sinistcha"
         ],
         "pick_four": [
-          "Sinistcha",
-          "Basculegion (M)",
-          "Lucario-Mega",
-          "Archaludon"
+          "Basculegion (Male)",
+          "Aerodactyl",
+          "Mega Lucario",
+          "Sinistcha"
         ],
         "recommended_into": [
-          "Dual Mode"
+          "Dual Mode",
+          "Kingambit Sneasler Tailwind"
         ],
         "member_reasons": {
-          "Sinistcha": "Rounds out the four by covering a role the opening pair should not expose too early.",
-          "Basculegion (M)": "Turns the first speed-control turns into immediate pressure.",
-          "Lucario-Mega": "Stays in back as the main cleaner once the opener has forced trades.",
-          "Archaludon": "Stays in back as the stabilizing midgame piece if the opener gets messy."
+          "Basculegion (Male)": "Turns the early support turns into immediate pressure without exposing the closer too soon.",
+          "Aerodactyl": "Blunts the spread-pressure turns that usually let Kingambit Sneasler Tailwind snowball early.",
+          "Mega Lucario": "Stays in back as the direct punish line once Kingambit Sneasler Tailwind has been forced into a fair trade pattern.",
+          "Sinistcha": "Stays in back as the fallback support button if the first setup line gets disrupted."
         }
       },
       {
-        "label": "Snow Tailwind mirror plan",
-        "summary": "Into Snow Tailwind, lead Sableye and Basculegion (M) to get the fast mode online quickly and force early tempo. Keep Aerodactyl and Archaludon in back as the cleaner or stabilizing endgame line.",
+        "label": "Into Snow Tailwind",
+        "summary": "Into Snow Tailwind, lead Sableye and Archaludon to stall out the first burst of pressure with screens and utility, then buy clean setup or damage turns for the backline. Keep Aerodactyl and Sinistcha in back as the cleaner or stabilizing endgame line.",
         "leads": [
           "Sableye",
-          "Basculegion (M)"
+          "Archaludon"
         ],
         "back": [
           "Aerodactyl",
-          "Archaludon"
+          "Sinistcha"
         ],
         "pick_four": [
           "Sableye",
-          "Basculegion (M)",
+          "Archaludon",
           "Aerodactyl",
-          "Archaludon"
+          "Sinistcha"
         ],
         "recommended_into": [
           "Snow Tailwind"
         ],
         "member_reasons": {
           "Sableye": "Helps keep opposing Tailwind turns from snowballing immediately.",
-          "Basculegion (M)": "Still threatens damage even when the opposing fast mode gets first move.",
+          "Archaludon": "Pressures common snow pieces with direct coverage.",
           "Aerodactyl": "Blunts common spread-pressure turns from Tailwind offense.",
-          "Archaludon": "Pressures common snow pieces with direct coverage."
+          "Sinistcha": "Stays in back as the fallback support button if the first setup line gets disrupted."
         }
       },
       {
         "label": "Into Sun Room",
-        "summary": "Into Sun Room, lead Lucario-Mega and Aerodactyl to get the fast mode online quickly and force early tempo. Keep Sableye and Sinistcha in back as the cleaner or stabilizing endgame line.",
+        "summary": "Into Sun Room, lead Mega Lucario and Aerodactyl to disrupt the first few turns and buy cleaner setup or damage windows before the real closer has to commit. Keep Archaludon and Basculegion (Male) in back as the cleaner or stabilizing endgame line. This is the clearest direct plan into Farigiraf Kingambit Sun Room, where spread counterplay and ability-aware counterplay matters most around Farigiraf and Kingambit.",
         "leads": [
-          "Lucario-Mega",
+          "Mega Lucario",
           "Aerodactyl"
         ],
         "back": [
-          "Sableye",
-          "Sinistcha"
+          "Archaludon",
+          "Basculegion (Male)"
         ],
         "pick_four": [
-          "Lucario-Mega",
+          "Mega Lucario",
           "Aerodactyl",
-          "Sableye",
-          "Sinistcha"
+          "Archaludon",
+          "Basculegion (Male)"
         ],
         "recommended_into": [
-          "Sun Room"
+          "Sun Room",
+          "Farigiraf Kingambit Sun Room"
         ],
         "member_reasons": {
-          "Lucario-Mega": "Turns the first speed-control turns into immediate pressure.",
+          "Mega Lucario": "Buys a safer first cycle against the immediate spread pressure attached to Farigiraf Kingambit Sun Room.",
           "Aerodactyl": "Checks common spread damage from the current weather shells.",
-          "Sableye": "Can reset weather and cut off the opponent's boosted turns.",
-          "Sinistcha": "Stays in back as the stabilizing midgame piece if the opener gets messy."
+          "Archaludon": "Stays in back as the direct punish line once Farigiraf Kingambit Sun Room has been forced into a fair trade pattern.",
+          "Basculegion (Male)": "Pressures common sun pieces with direct coverage."
         }
       },
       {
         "label": "Into Semiroom",
-        "summary": "Into Semiroom, lead Archaludon and Sinistcha to get the fast mode online quickly and force early tempo. Keep Basculegion (M) and Lucario-Mega in back as the cleaner or stabilizing endgame line.",
+        "summary": "Into Semiroom, lead Mega Lucario and Sableye to stall out the first burst of pressure with screens and utility, then buy clean setup or damage turns for the backline. Keep Basculegion (Male) and Sinistcha in back as the cleaner or stabilizing endgame line.",
         "leads": [
-          "Archaludon",
-          "Sinistcha"
+          "Mega Lucario",
+          "Sableye"
         ],
         "back": [
-          "Basculegion (M)",
-          "Lucario-Mega"
+          "Basculegion (Male)",
+          "Sinistcha"
         ],
         "pick_four": [
-          "Archaludon",
-          "Sinistcha",
-          "Basculegion (M)",
-          "Lucario-Mega"
+          "Mega Lucario",
+          "Sableye",
+          "Basculegion (Male)",
+          "Sinistcha"
         ],
         "recommended_into": [
           "Semiroom"
         ],
         "member_reasons": {
-          "Archaludon": "Turns the first speed-control turns into immediate pressure.",
-          "Sinistcha": "Rounds out the four by covering a role the opening pair should not expose too early.",
-          "Basculegion (M)": "Stays in back as the main cleaner once the opener has forced trades.",
-          "Lucario-Mega": "Stays in back as the main cleaner once the opener has forced trades."
+          "Mega Lucario": "Turns the early support turns into immediate pressure without exposing the closer too soon.",
+          "Sableye": "Sets the support turns that let the main sweepers boost or trade safely.",
+          "Basculegion (Male)": "Stays in back as the payoff piece that cashes in the support turns.",
+          "Sinistcha": "Stays in back as the fallback support button if the first setup line gets disrupted."
         }
       },
       {
-        "label": "Sun Tailwind mirror plan",
-        "summary": "Into Sun Tailwind, lead Basculegion (M) and Aerodactyl to get the fast mode online quickly and force early tempo. Keep Archaludon and Sableye in back as the cleaner or stabilizing endgame line.",
+        "label": "Into Sun Tailwind",
+        "summary": "Into Sun Tailwind, lead Sableye and Basculegion (Male) to stall out the first burst of pressure with screens and utility, then buy clean setup or damage turns for the backline. Keep Archaludon and Aerodactyl in back as the cleaner or stabilizing endgame line.",
         "leads": [
-          "Basculegion (M)",
-          "Aerodactyl"
+          "Sableye",
+          "Basculegion (Male)"
         ],
         "back": [
           "Archaludon",
-          "Sableye"
+          "Aerodactyl"
         ],
         "pick_four": [
-          "Basculegion (M)",
-          "Aerodactyl",
+          "Sableye",
+          "Basculegion (Male)",
           "Archaludon",
-          "Sableye"
+          "Aerodactyl"
         ],
         "recommended_into": [
           "Sun Tailwind"
         ],
         "member_reasons": {
-          "Basculegion (M)": "Still threatens damage even when the opposing fast mode gets first move.",
+          "Sableye": "Helps keep opposing Tailwind turns from snowballing immediately.",
+          "Basculegion (Male)": "Still threatens damage even when the opposing fast mode gets first move.",
+          "Archaludon": "Stays in back as the payoff piece that cashes in the support turns.",
+          "Aerodactyl": "Blunts common spread-pressure turns from Tailwind offense."
+        }
+      },
+      {
+        "label": "Into Sand Tailwind",
+        "summary": "Into Sand Tailwind, lead Sinistcha and Aerodactyl to disrupt the first few turns and buy cleaner setup or damage windows before the real closer has to commit. Keep Mega Lucario and Sableye in back as the cleaner or stabilizing endgame line. This is the clearest direct plan into Excadrill Milotic Sand Tailwind, where redirection counterplay matters most around Excadrill and Milotic.",
+        "leads": [
+          "Sinistcha",
+          "Aerodactyl"
+        ],
+        "back": [
+          "Mega Lucario",
+          "Sableye"
+        ],
+        "pick_four": [
+          "Sinistcha",
+          "Aerodactyl",
+          "Mega Lucario",
+          "Sableye"
+        ],
+        "recommended_into": [
+          "Sand Tailwind",
+          "Excadrill Milotic Sand Tailwind"
+        ],
+        "member_reasons": {
+          "Sinistcha": "Pressures common sand pieces with direct coverage.",
           "Aerodactyl": "Blunts common spread-pressure turns from Tailwind offense.",
-          "Archaludon": "Stays in back as the stabilizing midgame piece if the opener gets messy.",
+          "Mega Lucario": "Pressures common sand pieces with direct coverage.",
           "Sableye": "Helps keep opposing Tailwind turns from snowballing immediately."
         }
       },
       {
-        "label": "Sand Tailwind mirror plan",
-        "summary": "Into Sand Tailwind, lead Lucario-Mega and Sableye to get the fast mode online quickly and force early tempo. Keep Basculegion (M) and Sinistcha in back as the cleaner or stabilizing endgame line.",
-        "leads": [
-          "Lucario-Mega",
-          "Sableye"
-        ],
-        "back": [
-          "Basculegion (M)",
-          "Sinistcha"
-        ],
-        "pick_four": [
-          "Lucario-Mega",
-          "Sableye",
-          "Basculegion (M)",
-          "Sinistcha"
-        ],
-        "recommended_into": [
-          "Sand Tailwind"
-        ],
-        "member_reasons": {
-          "Lucario-Mega": "Pressures common sand pieces with direct coverage.",
-          "Sableye": "Helps keep opposing Tailwind turns from snowballing immediately.",
-          "Basculegion (M)": "Still threatens damage even when the opposing fast mode gets first move.",
-          "Sinistcha": "Pressures common sand pieces with direct coverage."
-        }
-      },
-      {
         "label": "Into Sun Tailroom",
-        "summary": "Into Sun Tailroom, lead Archaludon and Aerodactyl to get the fast mode online quickly and force early tempo. Keep Lucario-Mega and Sableye in back as the cleaner or stabilizing endgame line.",
+        "summary": "Into Sun Tailroom, lead Archaludon and Aerodactyl to disrupt the first few turns and buy cleaner setup or damage windows before the real closer has to commit. Keep Basculegion (Male) and Sinistcha in back as the cleaner or stabilizing endgame line.",
         "leads": [
           "Archaludon",
           "Aerodactyl"
         ],
         "back": [
-          "Lucario-Mega",
-          "Sableye"
+          "Basculegion (Male)",
+          "Sinistcha"
         ],
         "pick_four": [
           "Archaludon",
           "Aerodactyl",
-          "Lucario-Mega",
-          "Sableye"
+          "Basculegion (Male)",
+          "Sinistcha"
         ],
         "recommended_into": [
           "Sun Tailroom"
         ],
         "member_reasons": {
-          "Archaludon": "Turns the first speed-control turns into immediate pressure.",
+          "Archaludon": "Turns the early support turns into immediate pressure without exposing the closer too soon.",
           "Aerodactyl": "Checks common spread damage from the current weather shells.",
-          "Lucario-Mega": "Stays in back as the main cleaner once the opener has forced trades.",
-          "Sableye": "Can reset weather and cut off the opponent's boosted turns."
+          "Basculegion (Male)": "Pressures common sun pieces with direct coverage.",
+          "Sinistcha": "Stays in back as the fallback support button if the first setup line gets disrupted."
         }
       },
       {
         "label": "Into Psychic Terrain",
-        "summary": "Into Psychic Terrain, lead Lucario-Mega and Sinistcha to get the fast mode online quickly and force early tempo. Keep Basculegion (M) and Aerodactyl in back as the cleaner or stabilizing endgame line.",
+        "summary": "Into Psychic Terrain, lead Sinistcha and Basculegion (Male) to disrupt the first few turns and buy cleaner setup or damage windows before the real closer has to commit. Keep Archaludon and Mega Lucario in back as the cleaner or stabilizing endgame line.",
         "leads": [
-          "Lucario-Mega",
-          "Sinistcha"
+          "Sinistcha",
+          "Basculegion (Male)"
         ],
         "back": [
-          "Basculegion (M)",
-          "Aerodactyl"
+          "Archaludon",
+          "Mega Lucario"
         ],
         "pick_four": [
-          "Lucario-Mega",
           "Sinistcha",
-          "Basculegion (M)",
-          "Aerodactyl"
+          "Basculegion (Male)",
+          "Archaludon",
+          "Mega Lucario"
         ],
         "recommended_into": [
           "Psychic Terrain"
         ],
         "member_reasons": {
-          "Lucario-Mega": "Pressures common psychic terrain pieces with useful coverage.",
-          "Sinistcha": "Rounds out the four by covering a role the opening pair should not expose too early.",
-          "Basculegion (M)": "Pressures common psychic terrain pieces with useful coverage.",
-          "Aerodactyl": "Rounds out the four by covering a role the opening pair should not expose too early."
+          "Sinistcha": "Opens the setup window that the team's main win conditions want.",
+          "Basculegion (Male)": "Pressures common psychic terrain pieces with useful coverage.",
+          "Archaludon": "Pressures common psychic terrain pieces with useful coverage.",
+          "Mega Lucario": "Pressures common psychic terrain pieces with useful coverage."
         }
       },
       {
         "label": "Into Sand Room",
-        "summary": "Into Sand Room, lead Sableye and Sinistcha to get the fast mode online quickly and force early tempo. Keep Lucario-Mega and Archaludon in back as the cleaner or stabilizing endgame line.",
+        "summary": "Into Sand Room, lead Archaludon and Sinistcha to disrupt the first few turns and buy cleaner setup or damage windows before the real closer has to commit. Keep Mega Lucario and Sableye in back as the cleaner or stabilizing endgame line.",
         "leads": [
-          "Sableye",
+          "Archaludon",
           "Sinistcha"
         ],
         "back": [
-          "Lucario-Mega",
-          "Archaludon"
+          "Mega Lucario",
+          "Sableye"
         ],
         "pick_four": [
-          "Sableye",
+          "Archaludon",
           "Sinistcha",
-          "Lucario-Mega",
-          "Archaludon"
+          "Mega Lucario",
+          "Sableye"
         ],
         "recommended_into": [
           "Sand Room"
         ],
         "member_reasons": {
-          "Sableye": "Can reset weather and cut off the opponent's boosted turns.",
+          "Archaludon": "Turns the early support turns into immediate pressure without exposing the closer too soon.",
           "Sinistcha": "Pressures common sand pieces with direct coverage.",
-          "Lucario-Mega": "Pressures common sand pieces with direct coverage.",
-          "Archaludon": "Stays in back as the stabilizing midgame piece if the opener gets messy."
+          "Mega Lucario": "Pressures common sand pieces with direct coverage.",
+          "Sableye": "Can reset weather and cut off the opponent's boosted turns."
         }
       },
       {
         "label": "Into Snow",
-        "summary": "Into Snow, lead Sableye and Aerodactyl to get the fast mode online quickly and force early tempo. Keep Archaludon and Basculegion (M) in back as the cleaner or stabilizing endgame line.",
+        "summary": "Into Snow, lead Mega Lucario and Aerodactyl to disrupt the first few turns and buy cleaner setup or damage windows before the real closer has to commit. Keep Archaludon and Sableye in back as the cleaner or stabilizing endgame line.",
         "leads": [
-          "Sableye",
+          "Mega Lucario",
           "Aerodactyl"
         ],
         "back": [
           "Archaludon",
-          "Basculegion (M)"
+          "Sableye"
         ],
         "pick_four": [
-          "Sableye",
+          "Mega Lucario",
           "Aerodactyl",
           "Archaludon",
-          "Basculegion (M)"
+          "Sableye"
         ],
         "recommended_into": [
           "Snow"
         ],
         "member_reasons": {
-          "Sableye": "Can reset weather and cut off the opponent's boosted turns.",
+          "Mega Lucario": "Turns the early support turns into immediate pressure without exposing the closer too soon.",
           "Aerodactyl": "Checks common spread damage from the current weather shells.",
           "Archaludon": "Pressures common snow pieces with direct coverage.",
-          "Basculegion (M)": "Stays in back as the main cleaner once the opener has forced trades."
-        }
-      },
-      {
-        "label": "Into Sun",
-        "summary": "Into Sun, lead Sinistcha and Aerodactyl to get the fast mode online quickly and force early tempo. Keep Basculegion (M) and Sableye in back as the cleaner or stabilizing endgame line.",
-        "leads": [
-          "Sinistcha",
-          "Aerodactyl"
-        ],
-        "back": [
-          "Basculegion (M)",
-          "Sableye"
-        ],
-        "pick_four": [
-          "Sinistcha",
-          "Aerodactyl",
-          "Basculegion (M)",
-          "Sableye"
-        ],
-        "recommended_into": [
-          "Sun"
-        ],
-        "member_reasons": {
-          "Sinistcha": "Rounds out the four by covering a role the opening pair should not expose too early.",
-          "Aerodactyl": "Checks common spread damage from the current weather shells.",
-          "Basculegion (M)": "Pressures common sun pieces with direct coverage.",
           "Sableye": "Can reset weather and cut off the opponent's boosted turns."
         }
       },
       {
-        "label": "Into Snow Room",
-        "summary": "Into Snow Room, lead Archaludon and Basculegion (M) to get the fast mode online quickly and force early tempo. Keep Aerodactyl and Lucario-Mega in back as the cleaner or stabilizing endgame line.",
+        "label": "Into Sun",
+        "summary": "Into Sun, lead Sableye and Aerodactyl to stall out the first burst of pressure with screens and utility, then buy clean setup or damage turns for the backline. Keep Basculegion (Male) and Sinistcha in back as the cleaner or stabilizing endgame line. This is the clearest direct plan into Farigiraf Kingambit Sun Room, where spread counterplay and ability-aware counterplay matters most around Farigiraf and Kingambit.",
         "leads": [
-          "Archaludon",
-          "Basculegion (M)"
+          "Sableye",
+          "Aerodactyl"
         ],
         "back": [
-          "Aerodactyl",
-          "Lucario-Mega"
+          "Basculegion (Male)",
+          "Sinistcha"
         ],
         "pick_four": [
-          "Archaludon",
-          "Basculegion (M)",
+          "Sableye",
           "Aerodactyl",
-          "Lucario-Mega"
+          "Basculegion (Male)",
+          "Sinistcha"
+        ],
+        "recommended_into": [
+          "Sun",
+          "Farigiraf Kingambit Sun Room"
+        ],
+        "member_reasons": {
+          "Sableye": "Can reset weather and cut off the opponent's boosted turns.",
+          "Aerodactyl": "Checks common spread damage from the current weather shells.",
+          "Basculegion (Male)": "Pressures common sun pieces with direct coverage.",
+          "Sinistcha": "Stays in back as the fallback support button if the first setup line gets disrupted."
+        }
+      },
+      {
+        "label": "Into Snow Room",
+        "summary": "Into Snow Room, lead Mega Lucario and Sableye to stall out the first burst of pressure with screens and utility, then buy clean setup or damage turns for the backline. Keep Basculegion (Male) and Aerodactyl in back as the cleaner or stabilizing endgame line.",
+        "leads": [
+          "Mega Lucario",
+          "Sableye"
+        ],
+        "back": [
+          "Basculegion (Male)",
+          "Aerodactyl"
+        ],
+        "pick_four": [
+          "Mega Lucario",
+          "Sableye",
+          "Basculegion (Male)",
+          "Aerodactyl"
         ],
         "recommended_into": [
           "Snow Room"
         ],
         "member_reasons": {
-          "Archaludon": "Pressures common snow pieces with direct coverage.",
-          "Basculegion (M)": "Turns the first speed-control turns into immediate pressure.",
-          "Aerodactyl": "Checks common spread damage from the current weather shells.",
-          "Lucario-Mega": "Stays in back as the main cleaner once the opener has forced trades."
+          "Mega Lucario": "Turns the early support turns into immediate pressure without exposing the closer too soon.",
+          "Sableye": "Can reset weather and cut off the opponent's boosted turns.",
+          "Basculegion (Male)": "Stays in back as the payoff piece that cashes in the support turns.",
+          "Aerodactyl": "Checks common spread damage from the current weather shells."
         }
       },
       {
         "label": "Into Electric Terrain",
-        "summary": "Into Electric Terrain, lead Archaludon and Sinistcha to get the fast mode online quickly and force early tempo. Keep Lucario-Mega and Sableye in back as the cleaner or stabilizing endgame line.",
+        "summary": "Into Electric Terrain, lead Mega Lucario and Sinistcha to disrupt the first few turns and buy cleaner setup or damage windows before the real closer has to commit. Keep Archaludon and Basculegion (Male) in back as the cleaner or stabilizing endgame line.",
         "leads": [
-          "Archaludon",
+          "Mega Lucario",
           "Sinistcha"
         ],
         "back": [
-          "Lucario-Mega",
-          "Sableye"
+          "Archaludon",
+          "Basculegion (Male)"
         ],
         "pick_four": [
-          "Archaludon",
+          "Mega Lucario",
           "Sinistcha",
-          "Lucario-Mega",
-          "Sableye"
+          "Archaludon",
+          "Basculegion (Male)"
         ],
         "recommended_into": [
           "Electric Terrain"
         ],
         "member_reasons": {
-          "Archaludon": "Turns the first speed-control turns into immediate pressure.",
-          "Sinistcha": "Rounds out the four by covering a role the opening pair should not expose too early.",
-          "Lucario-Mega": "Stays in back as the main cleaner once the opener has forced trades.",
-          "Sableye": "Rounds out the four by covering a role the opening pair should not expose too early."
+          "Mega Lucario": "Turns the early support turns into immediate pressure without exposing the closer too soon.",
+          "Sinistcha": "Opens the setup window that the team's main win conditions want.",
+          "Archaludon": "Stays in back as the payoff piece that cashes in the support turns.",
+          "Basculegion (Male)": "Stays in back as the payoff piece that cashes in the support turns."
         }
       },
       {
         "label": "Into Grassy Terrain",
-        "summary": "Into Grassy Terrain, lead Sinistcha and Basculegion (M) to get the fast mode online quickly and force early tempo. Keep Aerodactyl and Archaludon in back as the cleaner or stabilizing endgame line.",
+        "summary": "Into Grassy Terrain, lead Archaludon and Basculegion (Male) to establish screens or immediate setup support before your main closer comes in. Keep Aerodactyl and Sinistcha in back as the cleaner or stabilizing endgame line.",
         "leads": [
-          "Sinistcha",
-          "Basculegion (M)"
+          "Archaludon",
+          "Basculegion (Male)"
         ],
         "back": [
           "Aerodactyl",
-          "Archaludon"
+          "Sinistcha"
         ],
         "pick_four": [
-          "Sinistcha",
-          "Basculegion (M)",
+          "Archaludon",
+          "Basculegion (Male)",
           "Aerodactyl",
-          "Archaludon"
+          "Sinistcha"
         ],
         "recommended_into": [
           "Grassy Terrain"
         ],
         "member_reasons": {
-          "Sinistcha": "Rounds out the four by covering a role the opening pair should not expose too early.",
-          "Basculegion (M)": "Turns the first speed-control turns into immediate pressure.",
+          "Archaludon": "Turns the early support turns into immediate pressure without exposing the closer too soon.",
+          "Basculegion (Male)": "Turns the early support turns into immediate pressure without exposing the closer too soon.",
           "Aerodactyl": "Pressures common grassy terrain pieces with useful coverage.",
-          "Archaludon": "Stays in back as the stabilizing midgame piece if the opener gets messy."
+          "Sinistcha": "Stays in back as the fallback support button if the first setup line gets disrupted."
         }
       },
       {
         "label": "Into Misty Terrain",
-        "summary": "Into Misty Terrain, lead Lucario-Mega and Sableye to get the fast mode online quickly and force early tempo. Keep Archaludon and Basculegion (M) in back as the cleaner or stabilizing endgame line.",
+        "summary": "Into Misty Terrain, lead Sableye and Archaludon to stall out the first burst of pressure with screens and utility, then buy clean setup or damage turns for the backline. Keep Mega Lucario and Sinistcha in back as the cleaner or stabilizing endgame line.",
         "leads": [
-          "Lucario-Mega",
-          "Sableye"
+          "Sableye",
+          "Archaludon"
         ],
         "back": [
-          "Archaludon",
-          "Basculegion (M)"
+          "Mega Lucario",
+          "Sinistcha"
         ],
         "pick_four": [
-          "Lucario-Mega",
           "Sableye",
           "Archaludon",
-          "Basculegion (M)"
+          "Mega Lucario",
+          "Sinistcha"
         ],
         "recommended_into": [
           "Misty Terrain"
         ],
         "member_reasons": {
-          "Lucario-Mega": "Turns the first speed-control turns into immediate pressure.",
-          "Sableye": "Rounds out the four by covering a role the opening pair should not expose too early.",
+          "Sableye": "Sets the support turns that let the main sweepers boost or trade safely.",
           "Archaludon": "Pressures common misty terrain pieces with useful coverage.",
-          "Basculegion (M)": "Stays in back as the main cleaner once the opener has forced trades."
+          "Mega Lucario": "Stays in back as the main setup win condition once support is established.",
+          "Sinistcha": "Stays in back as the fallback support button if the first setup line gets disrupted."
         }
       }
     ],
     "watch_teams": [
       "Trick Room teams want their slow attackers moving first, so treat the setup turn and the first room turn as the real danger window.",
-      "Semiroom teams can switch between fast and slow plans midgame, so do not expose your cleaner until you know which speed button they are actually leaning on.",
+      "Misty Terrain teams get value from field turns and positioning, so identify which attacker the terrain is meant to boost or protect before you choose your four.",
       "Trick Room teams punish teams that only function while moving first, so preview should already know which of your four can survive the slow turns.",
-      "Balance teams usually force repeated small trades, so preserve your control pieces until you know which exchange actually opens your win condition."
+      "Semi Stall teams try to stretch the game and tax your support tools, so save your setup or cleaner route for the sequence that actually breaks through."
     ],
     "watch_pokemon": [
-      "Farigiraf (Trick Room)",
-      "Torkoal (Trick Room)",
-      "Incineroar (Trick Room)",
-      "Kangaskhan (Trick Room)",
-      "Aegislash (Trick Room)",
-      "Hatterene (Trick Room)"
+      "Farigiraf (Trick Room setter)",
+      "Torkoal (Trick Room abuser)",
+      "Incineroar (Trick Room support)",
+      "Kangaskhan (Trick Room abuser)",
+      "Aegislash (Trick Room abuser)",
+      "Hatterene (Trick Room setter)"
     ],
     "strategy_notes": [
-      "Default to Archaludon and Aerodactyl in front with Basculegion (M) and Lucario-Mega in back unless preview gives you a clear reason to pivot off that line. That opener keeps your safest first-turn tempo button in front while saving the back pair that usually closes once the board is stable.",
+      "Default to Sableye and Archaludon in front with Mega Lucario and Basculegion (Male) in back unless preview gives you a clear reason to pivot off that line. That opener keeps your safest first-turn tempo button in front while saving the back pair that usually closes once the board is stable.",
       "Try to keep Aerodactyl and Sableye healthy until the board is ready. Those are your cleanest buttons for claiming speed or field control, so avoid cashing them in for small early chip unless that trade immediately opens your endgame.",
       "Use Sableye to make the first two turns safer, then hand the game to your setup or cleaner pieces rather than overextending with support. The screen turn matters most when it buys two attacks or a setup window, not when it only patches a bad lead for one exchange.",
-      "If preview has strong answers to your default opener, pivot early into Basculegion (M) and Aerodactyl rather than forcing the same four every round. That swap is usually better than making your best cleaner defend from turn one."
+      "If preview has strong answers to your default opener, pivot early into Sableye and Basculegion (Male) rather than forcing the same four every round. That swap is usually better than making your best cleaner defend from turn one."
     ],
     "counterplay_notes": [
-      "Into Trick Room preview, lean on Sinistcha to either contest the setup turn or make the first room turn low-impact. Beginners often lose this matchup by aiming only at the sweeper; making the setup turn or first room turn low-value is usually enough.",
+      "Into Trick Room preview, you have no direct way to deny the Room, but Sinistcha can soften the first room turn. Keep a bulkier or slower member that survives the room turns rather than bringing four frail fast attackers.",
       "If preview is built around Ghost, Dark pressure, do not bring four members that all amplify that axis unless your mode advantage is overwhelming. In practice, at least one of your four should resist, pivot around, or disrupt that lane instead of simply racing it."
     ]
   },
   "meta_analysis": {
     "label": "strong",
-    "overall_score": 0.62,
+    "overall_score": 0.63,
     "positive_weight_share": 63.4,
-    "negative_weight_share": 14.2,
+    "negative_weight_share": 10.6,
     "strongest_modes": [
-      "rain_tailwind",
       "tailwind",
-      "rain"
+      "rain_tailwind",
+      "sun_tailwind"
     ],
     "pressured_modes": [
       "trick_room",
@@ -1845,245 +2792,1387 @@
       "semiroom"
     ],
     "strongest_targets": [
-      "Rain Archaludon",
-      "Whimsicott Glimmora",
-      "Venusaur Charizard Sun"
+      "Kingambit Sneasler Tailwind",
+      "Rillaboom Basculegion Tailwind",
+      "Archaludon Grimmsnarl Rain"
     ],
     "pressured_targets": [
-      "Farigiraf Torkoal Room",
-      "Mega Venusaur Kommo-o"
+      "Farigiraf Incineroar Trick Room",
+      "Incineroar Sinistcha Trick Room",
+      "Hisuian Arcanine Gardevoir Trick Room"
     ],
     "tournament_rows": [
       {
-        "slug": "rain-archaludon",
-        "label": "Rain Archaludon",
-        "source": "Repeated May 2026 M-A top-cut shell",
-        "result_label": "multiple top cuts",
-        "modes": [
-          "Rain Tailwind",
-          "Rain"
-        ],
-        "key_cores": [
-          "Pelipper + Archaludon",
-          "Archaludon + Basculegion"
-        ],
-        "key_pokemon": [
-          "Pelipper",
-          "Archaludon",
-          "Basculegion",
-          "Sinistcha",
-          "Incineroar",
-          "Scizor"
-        ],
-        "popularity_score": 92.0,
-        "result_score": 94.0,
-        "meta_weight": 0.9264,
-        "meta_share": 17.4,
-        "matchup_score": 2.1,
-        "impact_score": 1.95,
-        "standing": "favored"
-      },
-      {
-        "slug": "whimsicott-glimmora",
-        "label": "Whimsicott Glimmora",
-        "source": "Late May 2026 rank-one and top-team recap shell",
-        "result_label": "rank-one finish",
+        "slug": "live-kingambit-sneasler-tailwind",
+        "label": "Kingambit Sneasler Tailwind",
+        "source": "Official + grassroots results (317 teams): Regional Gda\u0144sk, Regional Puebla",
+        "result_label": "Regional winner",
         "modes": [
           "Tailwind",
-          "Sun Tailwind"
+          "Dual Mode",
+          "Tailroom",
+          "Trick Room"
         ],
         "key_cores": [
-          "Whimsicott + Glimmora",
-          "Glimmora + Mega Charizard Y"
+          "Kingambit + Sneasler",
+          "Basculegion + Whimsicott"
         ],
         "key_pokemon": [
-          "Whimsicott",
-          "Glimmora",
-          "Mega Charizard Y",
-          "Garchomp",
+          "Kingambit",
+          "Sneasler",
           "Basculegion",
-          "Kingambit"
+          "Whimsicott",
+          "Garchomp",
+          "Charizard"
         ],
-        "popularity_score": 86.0,
-        "result_score": 84.0,
-        "meta_weight": 0.7597,
-        "meta_share": 14.3,
-        "matchup_score": 1.88,
-        "impact_score": 1.43,
+        "popularity_score": 100.0,
+        "result_score": 100.0,
+        "meta_weight": 1.3,
+        "meta_share": 9.9,
+        "contextual_score": 1.02,
+        "context_reasons": [
+          "Into Kingambit-led boards, lean on your Wide Guard and redirection to keep this matchup playable.",
+          "Wide Guard, priority, and redirection give it real play into Tailwind tempo.",
+          "Its own immediate pressure helps it trade back into hyper-offense shells.",
+          "Current coverage gaps line up badly into the fast fire-flying tempo shells on this board."
+        ],
+        "target_summary": {
+          "resolved_targets": 6,
+          "strong_answer_targets": 6,
+          "shaky_answer_targets": 0,
+          "fast_cleanup_targets": 4,
+          "average_offensive_pressure": 2.42,
+          "average_stab_pressure": -0.01
+        },
+        "interaction_summary": {
+          "redirection_targets": 0,
+          "redirection_answers": 1,
+          "setup_pressure_targets": 0,
+          "setup_denial_answers": 1,
+          "spread_pressure_targets": 1,
+          "spread_answers": 2,
+          "ability_clause_targets": 0,
+          "ability_clause_answers": 0,
+          "tags": [
+            "spread counterplay"
+          ]
+        },
+        "matchup_score": 1.41,
+        "impact_score": 1.83,
         "standing": "favored"
       },
       {
-        "slug": "farigiraf-torkoal-room",
-        "label": "Farigiraf Torkoal Room",
-        "source": "Repeated May 2026 M-A top-cut shell",
-        "result_label": "repeated deep runs",
+        "slug": "live-rillaboom-basculegion-tailwind",
+        "label": "Rillaboom Basculegion Tailwind",
+        "source": "Official + grassroots results (197 teams): Regional Stuttgart, LAIC 2026\u201327, S\u00e3o Paulo",
+        "result_label": "Regional winner",
         "modes": [
-          "Trick Room",
-          "Sun Room"
+          "Tailwind",
+          "Dual Mode"
         ],
         "key_cores": [
-          "Farigiraf + Torkoal",
-          "Farigiraf + Sinistcha"
+          "Rillaboom + Basculegion",
+          "Incineroar + Sneasler"
+        ],
+        "key_pokemon": [
+          "Rillaboom",
+          "Basculegion",
+          "Incineroar",
+          "Sneasler",
+          "Floette Eternal",
+          "Salamence"
+        ],
+        "popularity_score": 80.0,
+        "result_score": 100.0,
+        "meta_weight": 1.0109,
+        "meta_share": 7.7,
+        "contextual_score": 0.78,
+        "context_reasons": [
+          "Into Rillaboom-led boards, lean on your Wide Guard and redirection to keep this matchup playable.",
+          "Wide Guard, priority, and redirection give it real play into Tailwind tempo.",
+          "Its own immediate pressure helps it trade back into hyper-offense shells.",
+          "Current coverage gaps line up badly into the fast fire-flying tempo shells on this board."
+        ],
+        "target_summary": {
+          "resolved_targets": 6,
+          "strong_answer_targets": 6,
+          "shaky_answer_targets": 0,
+          "fast_cleanup_targets": 2,
+          "average_offensive_pressure": 2.03,
+          "average_stab_pressure": -0.01
+        },
+        "interaction_summary": {
+          "redirection_targets": 0,
+          "redirection_answers": 1,
+          "setup_pressure_targets": 0,
+          "setup_denial_answers": 1,
+          "spread_pressure_targets": 0,
+          "spread_answers": 2,
+          "ability_clause_targets": 0,
+          "ability_clause_answers": 0,
+          "tags": []
+        },
+        "matchup_score": 1.15,
+        "impact_score": 1.16,
+        "standing": "favored"
+      },
+      {
+        "slug": "live-excadrill-milotic-sand-tailwind",
+        "label": "Excadrill Milotic Sand Tailwind",
+        "source": "Official + grassroots results (128 teams): LAIC 2026\u201327, S\u00e3o Paulo, Regional Gda\u0144sk",
+        "result_label": "Regional winner",
+        "modes": [
+          "Sand Tailwind",
+          "Sand",
+          "Tailwind",
+          "Dual Mode"
+        ],
+        "key_cores": [
+          "Excadrill + Milotic",
+          "Sinistcha + Gholdengo"
+        ],
+        "key_pokemon": [
+          "Excadrill",
+          "Milotic",
+          "Sinistcha",
+          "Gholdengo",
+          "Mega Tyranitar",
+          "Tyranitar"
+        ],
+        "popularity_score": 55.0,
+        "result_score": 100.0,
+        "meta_weight": 0.7009,
+        "meta_share": 5.4,
+        "contextual_score": 0.8,
+        "context_reasons": [
+          "Into Excadrill-led boards, lean on your Wide Guard and redirection to keep this matchup playable.",
+          "Wide Guard, priority, and redirection give it real play into Tailwind tempo.",
+          "Water, Grass, and Fighting lines give it counterpressure into sand cores.",
+          "Its own immediate pressure helps it trade back into hyper-offense shells."
+        ],
+        "target_summary": {
+          "resolved_targets": 6,
+          "strong_answer_targets": 6,
+          "shaky_answer_targets": 0,
+          "fast_cleanup_targets": 0,
+          "average_offensive_pressure": 2.19,
+          "average_stab_pressure": 0.06
+        },
+        "interaction_summary": {
+          "redirection_targets": 1,
+          "redirection_answers": 1,
+          "setup_pressure_targets": 0,
+          "setup_denial_answers": 1,
+          "spread_pressure_targets": 0,
+          "spread_answers": 2,
+          "ability_clause_targets": 0,
+          "ability_clause_answers": 0,
+          "tags": [
+            "redirection counterplay"
+          ]
+        },
+        "matchup_score": 1.15,
+        "impact_score": 0.81,
+        "standing": "favored"
+      },
+      {
+        "slug": "live-farigiraf-sylveon-trick-room",
+        "label": "Farigiraf Sylveon Trick Room",
+        "source": "Official + grassroots results (68 teams): Regional Stuttgart, LAIC 2026\u201327, S\u00e3o Paulo",
+        "result_label": "Regional winner",
+        "modes": [
+          "Trick Room",
+          "Tailroom",
+          "Tailwind",
+          "Dual Mode"
+        ],
+        "key_cores": [
+          "Farigiraf + Sylveon",
+          "Garchomp + Charizard"
         ],
         "key_pokemon": [
           "Farigiraf",
-          "Torkoal",
-          "Sinistcha",
-          "Kangaskhan",
-          "Hatterene",
-          "Aegislash"
+          "Sylveon",
+          "Garchomp",
+          "Charizard",
+          "Incineroar",
+          "Venusaur"
         ],
-        "popularity_score": 84.0,
-        "result_score": 91.0,
-        "meta_weight": 0.7589,
-        "meta_share": 14.2,
-        "matchup_score": -2.2,
-        "impact_score": -1.67,
-        "standing": "pressured"
-      },
-      {
-        "slug": "mega-venusaur-kommo-o",
-        "label": "Mega Venusaur Kommo-o",
-        "source": "Late May 2026 nationals winner and rank-one carry shell",
-        "result_label": "nationals winner",
-        "modes": [
-          "Dual Mode",
-          "Sun"
+        "popularity_score": 54.0,
+        "result_score": 100.0,
+        "meta_weight": 0.6872,
+        "meta_share": 5.3,
+        "contextual_score": 0.76,
+        "context_reasons": [
+          "Farigiraf headlines this board and your Wide Guard only partly checks it, so expect to play from behind.",
+          "Wide Guard, priority, and redirection give it real play into Tailwind tempo.",
+          "Current coverage gaps line up badly into the fast fire-flying tempo shells on this board.",
+          "Protect lets it stall sleep turns and scout powder lines more safely."
         ],
-        "key_cores": [
-          "Mega Venusaur + Kommo-o"
-        ],
-        "key_pokemon": [
-          "Mega Venusaur",
-          "Kommo O",
-          "Torkoal",
-          "Whimsicott",
-          "Sinistcha",
-          "Incineroar"
-        ],
-        "popularity_score": 73.0,
-        "result_score": 91.0,
-        "meta_weight": 0.6931,
-        "meta_share": 13.0,
-        "matchup_score": -0.13,
-        "impact_score": -0.09,
+        "target_summary": {
+          "resolved_targets": 6,
+          "strong_answer_targets": 6,
+          "shaky_answer_targets": 0,
+          "fast_cleanup_targets": 2,
+          "average_offensive_pressure": 1.96,
+          "average_stab_pressure": -0.07
+        },
+        "interaction_summary": {
+          "redirection_targets": 0,
+          "redirection_answers": 1,
+          "setup_pressure_targets": 0,
+          "setup_denial_answers": 1,
+          "spread_pressure_targets": 1,
+          "spread_answers": 2,
+          "ability_clause_targets": 2,
+          "ability_clause_answers": 1,
+          "tags": [
+            "spread counterplay",
+            "ability-aware counterplay"
+          ]
+        },
+        "matchup_score": -0.1,
+        "impact_score": -0.07,
         "standing": "even"
       },
       {
-        "slug": "venusaur-charizard-sun",
-        "label": "Venusaur Charizard Sun",
-        "source": "Late May 2026 weekend winner and sun recap shell",
-        "result_label": "weekend winner",
+        "slug": "live-hisuian-arcanine-gholdengo-tailwind",
+        "label": "Hisuian Arcanine Gholdengo Tailwind",
+        "source": "Official + grassroots results (106 teams): Regional Stuttgart, LAIC 2026\u201327, S\u00e3o Paulo",
+        "result_label": "Regional top-4 finish",
         "modes": [
-          "Sun",
-          "Sun Tailwind"
+          "Tailwind",
+          "Dual Mode"
         ],
         "key_cores": [
-          "Venusaur + Mega Charizard Y",
-          "Helping Hand + Leaf Storm"
+          "Mega Raichu Y + Hisuian Arcanine",
+          "Mega Staraptor + Gholdengo",
+          "Rillaboom + Milotic"
         ],
         "key_pokemon": [
-          "Venusaur",
-          "Mega Charizard Y",
-          "Torkoal",
-          "Whimsicott",
-          "Garchomp",
-          "Incineroar"
+          "Hisuian Arcanine",
+          "Gholdengo",
+          "Rillaboom",
+          "Milotic",
+          "Mega Raichu Y",
+          "Mega Staraptor"
         ],
-        "popularity_score": 76.0,
-        "result_score": 88.0,
-        "meta_weight": 0.6866,
-        "meta_share": 12.9,
-        "matchup_score": 1.09,
-        "impact_score": 0.75,
+        "popularity_score": 51.0,
+        "result_score": 97.0,
+        "meta_weight": 0.6441,
+        "meta_share": 4.9,
+        "contextual_score": 0.64,
+        "context_reasons": [
+          "Into Hisuian Arcanine-led boards, lean on your Wide Guard and redirection to keep this matchup playable.",
+          "Wide Guard, priority, and redirection give it real play into Tailwind tempo.",
+          "Its own immediate pressure helps it trade back into hyper-offense shells.",
+          "Current coverage gaps line up badly into the fast fire-flying tempo shells on this board."
+        ],
+        "target_summary": {
+          "resolved_targets": 6,
+          "strong_answer_targets": 5,
+          "shaky_answer_targets": 0,
+          "fast_cleanup_targets": 2,
+          "average_offensive_pressure": 1.75,
+          "average_stab_pressure": 0.01
+        },
+        "interaction_summary": {
+          "redirection_targets": 0,
+          "redirection_answers": 1,
+          "setup_pressure_targets": 0,
+          "setup_denial_answers": 1,
+          "spread_pressure_targets": 0,
+          "spread_answers": 2,
+          "ability_clause_targets": 1,
+          "ability_clause_answers": 1,
+          "tags": [
+            "ability-aware counterplay"
+          ]
+        },
+        "matchup_score": 1.26,
+        "impact_score": 0.81,
         "standing": "favored"
       },
       {
-        "slug": "vivillon-mega-blastoise",
-        "label": "Vivillon Mega Blastoise",
-        "source": "Late May 2026 Thailand recap and Shell Smash trend shell",
-        "result_label": "multiple high finishes",
+        "slug": "live-archaludon-pelipper-rain",
+        "label": "Archaludon Pelipper Rain",
+        "source": "Official + grassroots results (76 teams): Regional Stuttgart, LAIC 2026\u201327, S\u00e3o Paulo",
+        "result_label": "Regional winner",
         "modes": [
+          "Rain",
           "Dual Mode",
+          "Rain Tailwind",
           "Tailwind"
         ],
         "key_cores": [
-          "Choice Scarf Vivillon + Mega Blastoise",
-          "Sleep Powder + Shell Smash"
+          "Archaludon + Pelipper",
+          "Basculegion F + Sneasler"
         ],
         "key_pokemon": [
+          "Archaludon",
+          "Pelipper",
+          "Basculegion F",
+          "Sneasler",
+          "Golisopod",
+          "Raichu"
+        ],
+        "popularity_score": 50.0,
+        "result_score": 100.0,
+        "meta_weight": 0.6468,
+        "meta_share": 4.9,
+        "contextual_score": 1.04,
+        "context_reasons": [
+          "Into Archaludon-led boards, lean on your Wide Guard and redirection to keep this matchup playable.",
+          "Grass and Electric pressure give it real leverage into rain payoffs.",
+          "Wide Guard, priority, and redirection give it real play into Tailwind tempo.",
+          "The roster already plays into Dual Mode, Rain, Rain Tailwind, Tailwind patterns, so the pacing is familiar."
+        ],
+        "target_summary": {
+          "resolved_targets": 6,
+          "strong_answer_targets": 5,
+          "shaky_answer_targets": 0,
+          "fast_cleanup_targets": 2,
+          "average_offensive_pressure": 1.99,
+          "average_stab_pressure": -0.07
+        },
+        "interaction_summary": {
+          "redirection_targets": 0,
+          "redirection_answers": 1,
+          "setup_pressure_targets": 0,
+          "setup_denial_answers": 1,
+          "spread_pressure_targets": 0,
+          "spread_answers": 2,
+          "ability_clause_targets": 1,
+          "ability_clause_answers": 1,
+          "tags": [
+            "ability-aware counterplay"
+          ]
+        },
+        "matchup_score": 1.08,
+        "impact_score": 0.7,
+        "standing": "favored"
+      },
+      {
+        "slug": "live-archaludon-grimmsnarl-rain",
+        "label": "Archaludon Grimmsnarl Rain",
+        "source": "Official + grassroots results (55 teams): Regional Puebla, Regional Nice",
+        "result_label": "Regional top-4 finish",
+        "modes": [
+          "Rain",
+          "Rain Tailwind",
+          "Tailwind",
+          "Dual Mode"
+        ],
+        "key_cores": [
+          "Archaludon + Grimmsnarl",
+          "Pelipper + Venusaur"
+        ],
+        "key_pokemon": [
+          "Archaludon",
+          "Grimmsnarl",
+          "Pelipper",
+          "Venusaur",
+          "Charizard",
+          "Garchomp"
+        ],
+        "popularity_score": 48.0,
+        "result_score": 97.0,
+        "meta_weight": 0.6113,
+        "meta_share": 4.7,
+        "contextual_score": 1.22,
+        "context_reasons": [
+          "Into Archaludon-led boards, lean on your Wide Guard and redirection to keep this matchup playable.",
+          "Grass and Electric pressure give it real leverage into rain payoffs.",
+          "Wide Guard, priority, and redirection give it real play into Tailwind tempo.",
+          "The roster already plays into Dual Mode, Rain, Rain Tailwind, Tailwind patterns, so the pacing is familiar."
+        ],
+        "target_summary": {
+          "resolved_targets": 6,
+          "strong_answer_targets": 6,
+          "shaky_answer_targets": 0,
+          "fast_cleanup_targets": 2,
+          "average_offensive_pressure": 2.07,
+          "average_stab_pressure": -0.03
+        },
+        "interaction_summary": {
+          "redirection_targets": 0,
+          "redirection_answers": 1,
+          "setup_pressure_targets": 0,
+          "setup_denial_answers": 1,
+          "spread_pressure_targets": 1,
+          "spread_answers": 2,
+          "ability_clause_targets": 0,
+          "ability_clause_answers": 0,
+          "tags": [
+            "spread counterplay"
+          ]
+        },
+        "matchup_score": 1.54,
+        "impact_score": 0.94,
+        "standing": "favored"
+      },
+      {
+        "slug": "live-incineroar-politoed-rain",
+        "label": "Incineroar Politoed Rain",
+        "source": "Official + grassroots results (63 teams): Regional Stuttgart, LAIC 2026\u201327, S\u00e3o Paulo",
+        "result_label": "International winner",
+        "modes": [
+          "Rain",
+          "Dual Mode"
+        ],
+        "key_cores": [
+          "Incineroar + Politoed",
+          "Rillaboom + Archaludon"
+        ],
+        "key_pokemon": [
+          "Incineroar",
+          "Politoed",
+          "Rillaboom",
+          "Archaludon",
+          "Gengar",
+          "Mega Gengar"
+        ],
+        "popularity_score": 43.0,
+        "result_score": 100.0,
+        "meta_weight": 0.5695,
+        "meta_share": 4.4,
+        "contextual_score": 0.66,
+        "context_reasons": [
+          "Into Incineroar-led boards, lean on your Wide Guard and redirection to keep this matchup playable.",
+          "Grass and Electric pressure give it real leverage into rain payoffs.",
+          "The roster has enough water resistances to avoid drowning in rain chip races.",
+          "The roster already plays into Dual Mode, Rain patterns, so the pacing is familiar."
+        ],
+        "target_summary": {
+          "resolved_targets": 6,
+          "strong_answer_targets": 6,
+          "shaky_answer_targets": 0,
+          "fast_cleanup_targets": 2,
+          "average_offensive_pressure": 1.83,
+          "average_stab_pressure": -0.06
+        },
+        "interaction_summary": {
+          "redirection_targets": 0,
+          "redirection_answers": 1,
+          "setup_pressure_targets": 0,
+          "setup_denial_answers": 1,
+          "spread_pressure_targets": 0,
+          "spread_answers": 2,
+          "ability_clause_targets": 1,
+          "ability_clause_answers": 1,
+          "tags": [
+            "ability-aware counterplay"
+          ]
+        },
+        "matchup_score": 0.72,
+        "impact_score": 0.41,
+        "standing": "slightly_favored"
+      },
+      {
+        "slug": "live-farigiraf-incineroar-trick-room",
+        "label": "Farigiraf Incineroar Trick Room",
+        "source": "Official + grassroots results (108 teams): LAIC 2026\u201327, S\u00e3o Paulo, Regional Nice",
+        "result_label": "Regional top-8 finish",
+        "modes": [
+          "Trick Room",
+          "Dual Mode"
+        ],
+        "key_cores": [
+          "Mega Camerupt + Farigiraf",
+          "Mega Raichu Y + Incineroar",
+          "Rillaboom + Sylveon"
+        ],
+        "key_pokemon": [
+          "Farigiraf",
+          "Incineroar",
+          "Rillaboom",
+          "Mega Camerupt",
+          "Mega Raichu Y",
+          "Sylveon"
+        ],
+        "popularity_score": 45.0,
+        "result_score": 88.0,
+        "meta_weight": 0.5347,
+        "meta_share": 4.1,
+        "contextual_score": 0.34,
+        "context_reasons": [
+          "Farigiraf headlines this board and your Wide Guard only partly checks it, so expect to play from behind.",
+          "It still has enough slower pieces to function under opposing Trick Room.",
+          "Healing support keeps it from auto-losing long Room cycles.",
+          "Its defensive overlaps still make sustained fire pressure uncomfortable."
+        ],
+        "target_summary": {
+          "resolved_targets": 6,
+          "strong_answer_targets": 5,
+          "shaky_answer_targets": 0,
+          "fast_cleanup_targets": 1,
+          "average_offensive_pressure": 1.73,
+          "average_stab_pressure": 0.01
+        },
+        "interaction_summary": {
+          "redirection_targets": 0,
+          "redirection_answers": 1,
+          "setup_pressure_targets": 0,
+          "setup_denial_answers": 1,
+          "spread_pressure_targets": 0,
+          "spread_answers": 2,
+          "ability_clause_targets": 2,
+          "ability_clause_answers": 1,
+          "tags": [
+            "ability-aware counterplay"
+          ]
+        },
+        "matchup_score": -0.61,
+        "impact_score": -0.33,
+        "standing": "slightly_pressured"
+      },
+      {
+        "slug": "live-kingambit-sneasler-dual-mode",
+        "label": "Kingambit Sneasler Dual Mode",
+        "source": "Official results (6 teams): Regional Gda\u0144sk, Regional Nice",
+        "result_label": "Regional top-4 finish",
+        "modes": [
+          "Dual Mode"
+        ],
+        "key_cores": [
+          "Kingambit + Sneasler",
+          "Rillaboom + Garchomp"
+        ],
+        "key_pokemon": [
+          "Kingambit",
+          "Sneasler",
+          "Rillaboom",
+          "Garchomp",
+          "Incineroar",
+          "Floette Eternal"
+        ],
+        "popularity_score": 37.0,
+        "result_score": 97.0,
+        "meta_weight": 0.5002,
+        "meta_share": 3.8,
+        "contextual_score": 0.26,
+        "context_reasons": [
+          "Its defensive overlaps still make sustained fire pressure uncomfortable.",
+          "The roster has at least some direct lines into common fire attackers."
+        ],
+        "target_summary": {
+          "resolved_targets": 6,
+          "strong_answer_targets": 6,
+          "shaky_answer_targets": 0,
+          "fast_cleanup_targets": 2,
+          "average_offensive_pressure": 2.16,
+          "average_stab_pressure": -0.01
+        },
+        "interaction_summary": {
+          "redirection_targets": 0,
+          "redirection_answers": 1,
+          "setup_pressure_targets": 0,
+          "setup_denial_answers": 1,
+          "spread_pressure_targets": 1,
+          "spread_answers": 2,
+          "ability_clause_targets": 0,
+          "ability_clause_answers": 0,
+          "tags": [
+            "spread counterplay"
+          ]
+        },
+        "matchup_score": -0.03,
+        "impact_score": -0.02,
+        "standing": "even"
+      },
+      {
+        "slug": "live-incineroar-sinistcha-trick-room",
+        "label": "Incineroar Sinistcha Trick Room",
+        "source": "Official + grassroots results (52 teams): LAIC 2026\u201327, S\u00e3o Paulo, Regional Gda\u0144sk",
+        "result_label": "Regional top-8 finish",
+        "modes": [
+          "Trick Room",
+          "Dual Mode"
+        ],
+        "key_cores": [
+          "Mega Delphox + Incineroar",
+          "Mega Floette + Sinistcha",
+          "Sneasler + Kingambit"
+        ],
+        "key_pokemon": [
+          "Incineroar",
+          "Sinistcha",
+          "Sneasler",
+          "Kingambit",
+          "Mega Delphox",
+          "Mega Floette"
+        ],
+        "popularity_score": 39.0,
+        "result_score": 88.0,
+        "meta_weight": 0.4812,
+        "meta_share": 3.7,
+        "contextual_score": 0.54,
+        "context_reasons": [
+          "Incineroar headlines this board and your Wide Guard only partly checks it, so expect to play from behind.",
+          "It still has enough slower pieces to function under opposing Trick Room.",
+          "Healing support keeps it from auto-losing long Room cycles.",
+          "Its defensive overlaps still make sustained fire pressure uncomfortable."
+        ],
+        "target_summary": {
+          "resolved_targets": 6,
+          "strong_answer_targets": 6,
+          "shaky_answer_targets": 0,
+          "fast_cleanup_targets": 3,
+          "average_offensive_pressure": 2.32,
+          "average_stab_pressure": 0.02
+        },
+        "interaction_summary": {
+          "redirection_targets": 1,
+          "redirection_answers": 1,
+          "setup_pressure_targets": 0,
+          "setup_denial_answers": 1,
+          "spread_pressure_targets": 0,
+          "spread_answers": 2,
+          "ability_clause_targets": 1,
+          "ability_clause_answers": 1,
+          "tags": [
+            "redirection counterplay",
+            "ability-aware counterplay"
+          ]
+        },
+        "matchup_score": -0.54,
+        "impact_score": -0.26,
+        "standing": "slightly_pressured"
+      },
+      {
+        "slug": "live-farigiraf-kingambit-sun-room",
+        "label": "Farigiraf Kingambit Sun Room",
+        "source": "Official + grassroots results (26 teams): LAIC 2026\u201327, S\u00e3o Paulo, Regional Louisville, KY",
+        "result_label": "International top-4 finish",
+        "modes": [
+          "Sun Room",
+          "Sun",
+          "Trick Room",
+          "Dual Mode"
+        ],
+        "key_cores": [
+          "Farigiraf + Kingambit",
+          "Torkoal + Venusaur"
+        ],
+        "key_pokemon": [
+          "Farigiraf",
+          "Kingambit",
+          "Torkoal",
+          "Venusaur",
+          "Garchomp",
+          "Delphox"
+        ],
+        "popularity_score": 36.0,
+        "result_score": 97.0,
+        "meta_weight": 0.4886,
+        "meta_share": 3.7,
+        "contextual_score": 0.42,
+        "context_reasons": [
+          "Current coverage gaps line up badly into the fast fire-flying tempo shells on this board.",
+          "Rock, Ground, and Water coverage keeps sun from getting fully free turns.",
+          "Protect lets it stall sleep turns and scout powder lines more safely."
+        ],
+        "target_summary": {
+          "resolved_targets": 6,
+          "strong_answer_targets": 6,
+          "shaky_answer_targets": 0,
+          "fast_cleanup_targets": 2,
+          "average_offensive_pressure": 2.04,
+          "average_stab_pressure": -0.11
+        },
+        "interaction_summary": {
+          "redirection_targets": 0,
+          "redirection_answers": 1,
+          "setup_pressure_targets": 0,
+          "setup_denial_answers": 1,
+          "spread_pressure_targets": 2,
+          "spread_answers": 2,
+          "ability_clause_targets": 2,
+          "ability_clause_answers": 1,
+          "tags": [
+            "spread counterplay",
+            "ability-aware counterplay"
+          ]
+        },
+        "matchup_score": 0.09,
+        "impact_score": 0.04,
+        "standing": "even"
+      },
+      {
+        "slug": "live-gengar-incineroar-dual-mode",
+        "label": "Gengar Incineroar Dual Mode",
+        "source": "Official results (3 teams): Regional Gda\u0144sk, Regional Nice",
+        "result_label": "Regional top-4 finish",
+        "modes": [
+          "Dual Mode"
+        ],
+        "key_cores": [
+          "Gengar + Incineroar",
+          "Rillaboom + Vivillon"
+        ],
+        "key_pokemon": [
+          "Gengar",
+          "Incineroar",
+          "Rillaboom",
           "Vivillon",
-          "Mega Blastoise",
-          "Whimsicott",
+          "Delphox",
+          "Kommo O"
+        ],
+        "popularity_score": 33.0,
+        "result_score": 97.0,
+        "meta_weight": 0.4599,
+        "meta_share": 3.5,
+        "contextual_score": 0.23,
+        "context_reasons": [
+          "Protect lets it stall sleep turns and scout powder lines more safely.",
+          "Its defensive overlaps still make sustained fire pressure uncomfortable.",
+          "The roster has at least some direct lines into common fire attackers."
+        ],
+        "target_summary": {
+          "resolved_targets": 6,
+          "strong_answer_targets": 6,
+          "shaky_answer_targets": 0,
+          "fast_cleanup_targets": 2,
+          "average_offensive_pressure": 2.16,
+          "average_stab_pressure": -0.07
+        },
+        "interaction_summary": {
+          "redirection_targets": 0,
+          "redirection_answers": 1,
+          "setup_pressure_targets": 0,
+          "setup_denial_answers": 1,
+          "spread_pressure_targets": 0,
+          "spread_answers": 2,
+          "ability_clause_targets": 0,
+          "ability_clause_answers": 0,
+          "tags": []
+        },
+        "matchup_score": -0.03,
+        "impact_score": -0.01,
+        "standing": "even"
+      },
+      {
+        "slug": "live-archaludon-gholdengo-tailroom",
+        "label": "Archaludon Gholdengo Tailroom",
+        "source": "Official results (1 team): Regional Louisville, KY",
+        "result_label": "Regional top-4 finish",
+        "modes": [
+          "Tailroom",
+          "Rain",
+          "Tailwind",
+          "Trick Room"
+        ],
+        "key_cores": [
+          "Archaludon + Gholdengo",
+          "Pelipper + Sinistcha"
+        ],
+        "key_pokemon": [
+          "Archaludon",
+          "Gholdengo",
+          "Pelipper",
+          "Sinistcha",
+          "Staraptor",
+          "Swampert"
+        ],
+        "popularity_score": 31.0,
+        "result_score": 97.0,
+        "meta_weight": 0.443,
+        "meta_share": 3.4,
+        "contextual_score": 1.03,
+        "context_reasons": [
+          "Into Archaludon-led boards, lean on your Wide Guard and redirection to keep this matchup playable.",
+          "Grass and Electric pressure give it real leverage into rain payoffs.",
+          "Wide Guard, priority, and redirection give it real play into Tailwind tempo.",
+          "Current coverage gaps line up badly into the fast fire-flying tempo shells on this board."
+        ],
+        "target_summary": {
+          "resolved_targets": 6,
+          "strong_answer_targets": 6,
+          "shaky_answer_targets": 0,
+          "fast_cleanup_targets": 1,
+          "average_offensive_pressure": 2.14,
+          "average_stab_pressure": -0.05
+        },
+        "interaction_summary": {
+          "redirection_targets": 1,
+          "redirection_answers": 1,
+          "setup_pressure_targets": 0,
+          "setup_denial_answers": 1,
+          "spread_pressure_targets": 0,
+          "spread_answers": 2,
+          "ability_clause_targets": 0,
+          "ability_clause_answers": 0,
+          "tags": [
+            "redirection counterplay"
+          ]
+        },
+        "matchup_score": 0.56,
+        "impact_score": 0.25,
+        "standing": "slightly_favored"
+      },
+      {
+        "slug": "live-garchomp-incineroar-dual-mode",
+        "label": "Garchomp Incineroar Dual Mode",
+        "source": "Official + grassroots results (21 teams): Regional Puebla, Regional Nice",
+        "result_label": "Regional top-16 finish",
+        "modes": [
+          "Dual Mode"
+        ],
+        "key_cores": [
+          "Garchomp + Incineroar",
+          "Venusaur + Charizard"
+        ],
+        "key_pokemon": [
+          "Garchomp",
+          "Incineroar",
+          "Venusaur",
+          "Charizard",
+          "Sylveon",
+          "Toxapex"
+        ],
+        "popularity_score": 39.0,
+        "result_score": 79.0,
+        "meta_weight": 0.4455,
+        "meta_share": 3.4,
+        "contextual_score": 0.3,
+        "context_reasons": [
+          "Protect lets it stall sleep turns and scout powder lines more safely.",
+          "Its defensive overlaps still make sustained fire pressure uncomfortable.",
+          "The roster has at least some direct lines into common fire attackers."
+        ],
+        "target_summary": {
+          "resolved_targets": 6,
+          "strong_answer_targets": 6,
+          "shaky_answer_targets": 0,
+          "fast_cleanup_targets": 2,
+          "average_offensive_pressure": 1.99,
+          "average_stab_pressure": -0.04
+        },
+        "interaction_summary": {
+          "redirection_targets": 0,
+          "redirection_answers": 1,
+          "setup_pressure_targets": 0,
+          "setup_denial_answers": 1,
+          "spread_pressure_targets": 1,
+          "spread_answers": 2,
+          "ability_clause_targets": 0,
+          "ability_clause_answers": 0,
+          "tags": [
+            "spread counterplay"
+          ]
+        },
+        "matchup_score": 0.08,
+        "impact_score": 0.04,
+        "standing": "even"
+      },
+      {
+        "slug": "live-blaziken-kingambit-dual-mode",
+        "label": "Blaziken Kingambit Dual Mode",
+        "source": "Official + grassroots results (2 teams): Regional Puebla, Champions League VGC November",
+        "result_label": "Regional top-4 finish",
+        "modes": [
+          "Dual Mode"
+        ],
+        "key_cores": [
+          "Blaziken + Kingambit",
+          "Primarina + Raichu"
+        ],
+        "key_pokemon": [
+          "Blaziken",
+          "Kingambit",
+          "Primarina",
+          "Raichu",
+          "Rillaboom",
+          "Sneasler"
+        ],
+        "popularity_score": 31.0,
+        "result_score": 97.0,
+        "meta_weight": 0.443,
+        "meta_share": 3.4,
+        "contextual_score": 0.3,
+        "context_reasons": [],
+        "target_summary": {
+          "resolved_targets": 6,
+          "strong_answer_targets": 5,
+          "shaky_answer_targets": 0,
+          "fast_cleanup_targets": 2,
+          "average_offensive_pressure": 2.0,
+          "average_stab_pressure": -0.03
+        },
+        "interaction_summary": {
+          "redirection_targets": 0,
+          "redirection_answers": 1,
+          "setup_pressure_targets": 0,
+          "setup_denial_answers": 1,
+          "spread_pressure_targets": 0,
+          "spread_answers": 2,
+          "ability_clause_targets": 1,
+          "ability_clause_answers": 1,
+          "tags": [
+            "ability-aware counterplay"
+          ]
+        },
+        "matchup_score": -0.01,
+        "impact_score": -0.0,
+        "standing": "even"
+      },
+      {
+        "slug": "live-basculegion-garchomp-tailwind",
+        "label": "Basculegion Garchomp Tailwind",
+        "source": "Official + grassroots results (12 teams): LAIC 2026\u201327, S\u00e3o Paulo, Amyverse VGC Champions Arena #21 \u2764\ufe0f Cash Prize!",
+        "result_label": "International top-8 finish",
+        "modes": [
+          "Tailwind",
+          "Dual Mode"
+        ],
+        "key_cores": [
+          "Basculegion + Garchomp",
+          "Kingambit + Sylveon"
+        ],
+        "key_pokemon": [
+          "Basculegion",
           "Garchomp",
           "Kingambit",
+          "Sylveon",
+          "Dragonite",
+          "Raichu"
+        ],
+        "popularity_score": 33.0,
+        "result_score": 88.0,
+        "meta_weight": 0.425,
+        "meta_share": 3.2,
+        "contextual_score": 0.73,
+        "context_reasons": [
+          "Into Basculegion-led boards, lean on your Wide Guard and redirection to keep this matchup playable.",
+          "Wide Guard, priority, and redirection give it real play into Tailwind tempo.",
+          "Its own immediate pressure helps it trade back into hyper-offense shells.",
+          "Current coverage gaps line up badly into the fast fire-flying tempo shells on this board."
+        ],
+        "target_summary": {
+          "resolved_targets": 6,
+          "strong_answer_targets": 5,
+          "shaky_answer_targets": 0,
+          "fast_cleanup_targets": 2,
+          "average_offensive_pressure": 1.78,
+          "average_stab_pressure": 0.08
+        },
+        "interaction_summary": {
+          "redirection_targets": 0,
+          "redirection_answers": 1,
+          "setup_pressure_targets": 0,
+          "setup_denial_answers": 1,
+          "spread_pressure_targets": 1,
+          "spread_answers": 2,
+          "ability_clause_targets": 1,
+          "ability_clause_answers": 1,
+          "tags": [
+            "spread counterplay",
+            "ability-aware counterplay"
+          ]
+        },
+        "matchup_score": 1.33,
+        "impact_score": 0.57,
+        "standing": "favored"
+      },
+      {
+        "slug": "live-glimmora-kingambit-tailwind",
+        "label": "Glimmora Kingambit Tailwind",
+        "source": "Official results (3 teams): Regional Gda\u0144sk, Regional Nice",
+        "result_label": "Regional top-8 finish",
+        "modes": [
+          "Tailwind"
+        ],
+        "key_cores": [
+          "Glimmora + Kingambit",
+          "Rillaboom + Volcarona"
+        ],
+        "key_pokemon": [
+          "Glimmora",
+          "Kingambit",
+          "Rillaboom",
+          "Volcarona",
+          "Garchomp",
+          "Salamence"
+        ],
+        "popularity_score": 33.0,
+        "result_score": 88.0,
+        "meta_weight": 0.425,
+        "meta_share": 3.2,
+        "contextual_score": -0.01,
+        "context_reasons": [
+          "Into Glimmora-led boards, lean on your Wide Guard and redirection to keep this matchup playable.",
+          "With no hazard control, repeated chip from Glimmora-style boards adds up quickly.",
+          "Wide Guard, priority, and redirection give it real play into Tailwind tempo.",
+          "Hazards layered with fire pressure create especially punishing chip races for this shell."
+        ],
+        "target_summary": {
+          "resolved_targets": 6,
+          "strong_answer_targets": 6,
+          "shaky_answer_targets": 0,
+          "fast_cleanup_targets": 3,
+          "average_offensive_pressure": 2.19,
+          "average_stab_pressure": -0.08
+        },
+        "interaction_summary": {
+          "redirection_targets": 0,
+          "redirection_answers": 1,
+          "setup_pressure_targets": 0,
+          "setup_denial_answers": 1,
+          "spread_pressure_targets": 2,
+          "spread_answers": 2,
+          "ability_clause_targets": 0,
+          "ability_clause_answers": 0,
+          "tags": [
+            "spread counterplay"
+          ]
+        },
+        "matchup_score": 1.13,
+        "impact_score": 0.48,
+        "standing": "favored"
+      },
+      {
+        "slug": "live-gengar-hippowdon-sand",
+        "label": "Gengar Hippowdon Sand",
+        "source": "Official results (3 teams): Regional Gda\u0144sk, Regional Nice",
+        "result_label": "Regional top-16 finish",
+        "modes": [
+          "Sand"
+        ],
+        "key_cores": [
+          "Gengar + Hippowdon",
+          "Incineroar + Rillaboom"
+        ],
+        "key_pokemon": [
+          "Gengar",
+          "Hippowdon",
+          "Incineroar",
+          "Rillaboom",
+          "Kingambit",
+          "Sneasler"
+        ],
+        "popularity_score": 33.0,
+        "result_score": 79.0,
+        "meta_weight": 0.3913,
+        "meta_share": 3.0,
+        "contextual_score": 0.41,
+        "context_reasons": [
+          "Into Gengar-led boards, lean on your Wide Guard and redirection to keep this matchup playable.",
+          "Water, Grass, and Fighting lines give it counterpressure into sand cores.",
+          "Its defensive overlaps still make sustained fire pressure uncomfortable.",
+          "The roster has at least some direct lines into common fire attackers."
+        ],
+        "target_summary": {
+          "resolved_targets": 6,
+          "strong_answer_targets": 6,
+          "shaky_answer_targets": 0,
+          "fast_cleanup_targets": 2,
+          "average_offensive_pressure": 2.28,
+          "average_stab_pressure": -0.04
+        },
+        "interaction_summary": {
+          "redirection_targets": 0,
+          "redirection_answers": 1,
+          "setup_pressure_targets": 0,
+          "setup_denial_answers": 1,
+          "spread_pressure_targets": 0,
+          "spread_answers": 2,
+          "ability_clause_targets": 0,
+          "ability_clause_answers": 0,
+          "tags": []
+        },
+        "matchup_score": 0.66,
+        "impact_score": 0.26,
+        "standing": "slightly_favored"
+      },
+      {
+        "slug": "live-archaludon-basculegion-tailroom",
+        "label": "Archaludon Basculegion Tailroom",
+        "source": "Official results (2 teams): Regional Puebla, Regional Louisville, KY",
+        "result_label": "Regional top-16 finish",
+        "modes": [
+          "Tailroom",
+          "Rain",
+          "Tailwind",
+          "Trick Room"
+        ],
+        "key_cores": [
+          "Archaludon + Basculegion",
+          "Floette Eternal + Incineroar"
+        ],
+        "key_pokemon": [
+          "Archaludon",
+          "Basculegion",
+          "Floette Eternal",
+          "Incineroar",
+          "Pelipper",
           "Sinistcha"
         ],
-        "popularity_score": 74.0,
-        "result_score": 80.0,
-        "meta_weight": 0.615,
-        "meta_share": 11.5,
+        "popularity_score": 32.0,
+        "result_score": 79.0,
+        "meta_weight": 0.381,
+        "meta_share": 2.9,
+        "contextual_score": 0.99,
+        "context_reasons": [
+          "Into Archaludon-led boards, lean on your Wide Guard and redirection to keep this matchup playable.",
+          "Grass and Electric pressure give it real leverage into rain payoffs.",
+          "Wide Guard, priority, and redirection give it real play into Tailwind tempo.",
+          "Current coverage gaps line up badly into the fast fire-flying tempo shells on this board."
+        ],
+        "target_summary": {
+          "resolved_targets": 6,
+          "strong_answer_targets": 6,
+          "shaky_answer_targets": 0,
+          "fast_cleanup_targets": 0,
+          "average_offensive_pressure": 2.02,
+          "average_stab_pressure": 0.08
+        },
+        "interaction_summary": {
+          "redirection_targets": 1,
+          "redirection_answers": 1,
+          "setup_pressure_targets": 0,
+          "setup_denial_answers": 1,
+          "spread_pressure_targets": 0,
+          "spread_answers": 2,
+          "ability_clause_targets": 0,
+          "ability_clause_answers": 0,
+          "tags": [
+            "redirection counterplay"
+          ]
+        },
         "matchup_score": 0.54,
-        "impact_score": 0.33,
+        "impact_score": 0.21,
         "standing": "slightly_favored"
       },
       {
-        "slug": "sableye-archaludon-screens",
-        "label": "Sableye Archaludon Screens",
-        "source": "Late May 2026 high-ladder surge and metagame recap shell",
-        "result_label": "high-ladder surge",
+        "slug": "live-armarouge-froslass-tailroom",
+        "label": "Armarouge Froslass Tailroom",
+        "source": "Official results (2 teams): Regional Gda\u0144sk, Regional Louisville, KY",
+        "result_label": "Regional top-16 finish",
         "modes": [
-          "Dual Mode",
-          "Rain"
+          "Tailroom",
+          "Tailwind",
+          "Trick Room"
         ],
         "key_cores": [
-          "Sableye + Archaludon",
-          "Dual Screens + Healing support"
+          "Armarouge + Froslass",
+          "Glimmora + Kingambit"
         ],
         "key_pokemon": [
-          "Sableye",
-          "Archaludon",
-          "Sinistcha",
-          "Pelipper",
-          "Basculegion",
-          "Incineroar"
+          "Armarouge",
+          "Froslass",
+          "Glimmora",
+          "Kingambit",
+          "Staraptor",
+          "Whimsicott"
         ],
-        "popularity_score": 69.0,
-        "result_score": 69.0,
-        "meta_weight": 0.4968,
-        "meta_share": 9.3,
-        "matchup_score": 0.18,
-        "impact_score": 0.09,
-        "standing": "slightly_favored"
+        "popularity_score": 32.0,
+        "result_score": 79.0,
+        "meta_weight": 0.381,
+        "meta_share": 2.9,
+        "contextual_score": 0.33,
+        "context_reasons": [
+          "Into Armarouge-led boards, lean on your Wide Guard and redirection to keep this matchup playable.",
+          "With no hazard control, repeated chip from Glimmora-style boards adds up quickly.",
+          "Wide Guard, priority, and redirection give it real play into Tailwind tempo.",
+          "Current coverage gaps line up badly into the fast fire-flying tempo shells on this board."
+        ],
+        "target_summary": {
+          "resolved_targets": 6,
+          "strong_answer_targets": 6,
+          "shaky_answer_targets": 0,
+          "fast_cleanup_targets": 3,
+          "average_offensive_pressure": 2.18,
+          "average_stab_pressure": -0.06
+        },
+        "interaction_summary": {
+          "redirection_targets": 0,
+          "redirection_answers": 1,
+          "setup_pressure_targets": 0,
+          "setup_denial_answers": 1,
+          "spread_pressure_targets": 1,
+          "spread_answers": 2,
+          "ability_clause_targets": 1,
+          "ability_clause_answers": 1,
+          "tags": [
+            "spread counterplay",
+            "ability-aware counterplay"
+          ]
+        },
+        "matchup_score": 0.1,
+        "impact_score": 0.04,
+        "standing": "even"
       },
       {
-        "slug": "sand-garchomp-balance",
-        "label": "Sand Garchomp Balance",
-        "source": "Repeated May 2026 M-A tournament shell",
-        "result_label": "repeated day two",
+        "slug": "live-charizard-garchomp-tailwind",
+        "label": "Charizard Garchomp Tailwind",
+        "source": "Official results (1 team): Regional Nice",
+        "result_label": "Regional top-16 finish",
         "modes": [
-          "Sand",
-          "Sand Tailwind"
+          "Tailwind"
         ],
         "key_cores": [
-          "Tyranitar + Garchomp",
-          "Corviknight + Garchomp"
+          "Charizard + Garchomp",
+          "Incineroar + Milotic"
         ],
         "key_pokemon": [
-          "Tyranitar",
+          "Charizard",
           "Garchomp",
-          "Corviknight",
-          "Mega Scizor",
-          "Sinistcha",
-          "Milotic"
+          "Incineroar",
+          "Milotic",
+          "Venusaur",
+          "Whimsicott"
         ],
-        "popularity_score": 46.0,
-        "result_score": 68.0,
-        "meta_weight": 0.3925,
-        "meta_share": 7.4,
-        "matchup_score": 1.32,
-        "impact_score": 0.52,
+        "popularity_score": 31.0,
+        "result_score": 79.0,
+        "meta_weight": 0.3709,
+        "meta_share": 2.8,
+        "contextual_score": 0.74,
+        "context_reasons": [
+          "Into Charizard-led boards, lean on your Wide Guard and redirection to keep this matchup playable.",
+          "Wide Guard, priority, and redirection give it real play into Tailwind tempo.",
+          "Its own immediate pressure helps it trade back into hyper-offense shells.",
+          "Current coverage gaps line up badly into the fast fire-flying tempo shells on this board."
+        ],
+        "target_summary": {
+          "resolved_targets": 6,
+          "strong_answer_targets": 6,
+          "shaky_answer_targets": 0,
+          "fast_cleanup_targets": 3,
+          "average_offensive_pressure": 2.01,
+          "average_stab_pressure": -0.02
+        },
+        "interaction_summary": {
+          "redirection_targets": 0,
+          "redirection_answers": 1,
+          "setup_pressure_targets": 0,
+          "setup_denial_answers": 1,
+          "spread_pressure_targets": 1,
+          "spread_answers": 2,
+          "ability_clause_targets": 0,
+          "ability_clause_answers": 0,
+          "tags": [
+            "spread counterplay"
+          ]
+        },
+        "matchup_score": 1.55,
+        "impact_score": 0.57,
         "standing": "favored"
+      },
+      {
+        "slug": "live-hisuian-arcanine-gardevoir-trick-room",
+        "label": "Hisuian Arcanine Gardevoir Trick Room",
+        "source": "Official results (1 team): Regional Nice",
+        "result_label": "Regional top-16 finish",
+        "modes": [
+          "Trick Room"
+        ],
+        "key_cores": [
+          "Hisuian Arcanine + Gardevoir",
+          "Gengar + Indeedee F"
+        ],
+        "key_pokemon": [
+          "Hisuian Arcanine",
+          "Gardevoir",
+          "Gengar",
+          "Indeedee F",
+          "Milotic",
+          "Sneasler"
+        ],
+        "popularity_score": 31.0,
+        "result_score": 79.0,
+        "meta_weight": 0.3709,
+        "meta_share": 2.8,
+        "contextual_score": 0.5,
+        "context_reasons": [
+          "Hisuian Arcanine headlines this board and your Wide Guard only partly checks it, so expect to play from behind.",
+          "It still has enough slower pieces to function under opposing Trick Room.",
+          "Healing support keeps it from auto-losing long Room cycles.",
+          "Wide Guard blunts the spread attackers that cash in under Trick Room, but it does not stop the Room itself."
+        ],
+        "target_summary": {
+          "resolved_targets": 6,
+          "strong_answer_targets": 6,
+          "shaky_answer_targets": 0,
+          "fast_cleanup_targets": 2,
+          "average_offensive_pressure": 2.19,
+          "average_stab_pressure": -0.18
+        },
+        "interaction_summary": {
+          "redirection_targets": 1,
+          "redirection_answers": 1,
+          "setup_pressure_targets": 0,
+          "setup_denial_answers": 1,
+          "spread_pressure_targets": 0,
+          "spread_answers": 2,
+          "ability_clause_targets": 1,
+          "ability_clause_answers": 1,
+          "tags": [
+            "redirection counterplay",
+            "ability-aware counterplay"
+          ]
+        },
+        "matchup_score": -0.71,
+        "impact_score": -0.26,
+        "standing": "slightly_pressured"
+      },
+      {
+        "slug": "live-armarouge-blastoise-tailroom",
+        "label": "Armarouge Blastoise Tailroom",
+        "source": "Official results (1 team): Regional Stuttgart",
+        "result_label": "Regional top-16 finish",
+        "modes": [
+          "Tailroom",
+          "Tailwind",
+          "Trick Room"
+        ],
+        "key_cores": [
+          "Armarouge + Blastoise",
+          "Gardevoir + Indeedee F"
+        ],
+        "key_pokemon": [
+          "Armarouge",
+          "Blastoise",
+          "Gardevoir",
+          "Indeedee F",
+          "Sneasler",
+          "Whimsicott"
+        ],
+        "popularity_score": 31.0,
+        "result_score": 79.0,
+        "meta_weight": 0.3709,
+        "meta_share": 2.8,
+        "contextual_score": 0.7,
+        "context_reasons": [
+          "Into Armarouge-led boards, lean on your Wide Guard and redirection to keep this matchup playable.",
+          "Wide Guard, priority, and redirection give it real play into Tailwind tempo.",
+          "Current coverage gaps line up badly into the fast fire-flying tempo shells on this board.",
+          "Multiple Protect turns help it waste opposing Tailwind cycles."
+        ],
+        "target_summary": {
+          "resolved_targets": 5,
+          "strong_answer_targets": 5,
+          "shaky_answer_targets": 0,
+          "fast_cleanup_targets": 2,
+          "average_offensive_pressure": 2.03,
+          "average_stab_pressure": -0.19
+        },
+        "interaction_summary": {
+          "redirection_targets": 1,
+          "redirection_answers": 1,
+          "setup_pressure_targets": 0,
+          "setup_denial_answers": 1,
+          "spread_pressure_targets": 0,
+          "spread_answers": 2,
+          "ability_clause_targets": 1,
+          "ability_clause_answers": 1,
+          "tags": [
+            "redirection counterplay",
+            "ability-aware counterplay"
+          ]
+        },
+        "matchup_score": 0.3,
+        "impact_score": 0.11,
+        "standing": "slightly_favored"
       }
     ],
     "weighted_matchups": [
@@ -2091,8 +4180,8 @@
         "mode": "tailwind",
         "tournament_weight": 1.0,
         "meta_share": 12.8,
-        "matchup_score": 2.15,
-        "impact_score": 2.15,
+        "matchup_score": 2.75,
+        "impact_score": 2.75,
         "identity_score": 5.5,
         "standing": "favored"
       },
@@ -2100,80 +4189,80 @@
         "mode": "rain_tailwind",
         "tournament_weight": 0.82,
         "meta_share": 10.5,
-        "matchup_score": 3.15,
-        "impact_score": 2.58,
-        "identity_score": 7.55,
+        "matchup_score": 3.18,
+        "impact_score": 2.61,
+        "identity_score": 7.47,
         "standing": "favored"
       },
       {
         "mode": "trick_room",
         "tournament_weight": 0.7,
         "meta_share": 9.0,
-        "matchup_score": -3.39,
-        "impact_score": -2.37,
-        "identity_score": 1.15,
+        "matchup_score": -2.69,
+        "impact_score": -1.88,
+        "identity_score": 0.98,
         "standing": "pressured"
       },
       {
         "mode": "tailroom",
         "tournament_weight": 0.64,
         "meta_share": 8.2,
-        "matchup_score": -0.56,
-        "impact_score": -0.36,
-        "identity_score": 3.29,
-        "standing": "slightly_pressured"
+        "matchup_score": -0.14,
+        "impact_score": -0.09,
+        "identity_score": 3.21,
+        "standing": "even"
       },
       {
         "mode": "rain_room",
         "tournament_weight": 0.48,
         "meta_share": 6.1,
-        "matchup_score": -1.45,
-        "impact_score": -0.7,
-        "identity_score": 2.73,
+        "matchup_score": -1.24,
+        "impact_score": -0.6,
+        "identity_score": 2.56,
         "standing": "pressured"
       },
       {
         "mode": "rain",
         "tournament_weight": 0.42,
         "meta_share": 5.4,
-        "matchup_score": 1.35,
-        "impact_score": 0.57,
-        "identity_score": 4.94,
+        "matchup_score": 1.01,
+        "impact_score": 0.42,
+        "identity_score": 4.86,
         "standing": "favored"
       },
       {
         "mode": "sand",
         "tournament_weight": 0.36,
         "meta_share": 4.6,
-        "matchup_score": 1.22,
-        "impact_score": 0.44,
-        "identity_score": -0.08,
+        "matchup_score": 0.96,
+        "impact_score": 0.35,
+        "identity_score": -0.19,
         "standing": "favored"
       },
       {
         "mode": "rain_tailroom",
         "tournament_weight": 0.36,
         "meta_share": 4.6,
-        "matchup_score": 0.5,
-        "impact_score": 0.18,
-        "identity_score": 5.18,
+        "matchup_score": 0.73,
+        "impact_score": 0.26,
+        "identity_score": 5.12,
         "standing": "slightly_favored"
       },
       {
         "mode": "dual_mode",
         "tournament_weight": 0.34,
         "meta_share": 4.4,
-        "matchup_score": -0.63,
-        "impact_score": -0.21,
-        "identity_score": 4.83,
+        "matchup_score": -0.68,
+        "impact_score": -0.23,
+        "identity_score": 4.71,
         "standing": "slightly_pressured"
       },
       {
         "mode": "snow_tailwind",
         "tournament_weight": 0.31,
         "meta_share": 4.0,
-        "matchup_score": 1.52,
-        "impact_score": 0.47,
+        "matchup_score": 1.57,
+        "impact_score": 0.49,
         "identity_score": 1.63,
         "standing": "favored"
       },
@@ -2181,26 +4270,26 @@
         "mode": "sun_room",
         "tournament_weight": 0.28,
         "meta_share": 3.6,
-        "matchup_score": -0.57,
-        "impact_score": -0.16,
+        "matchup_score": -0.14,
+        "impact_score": -0.04,
         "identity_score": -1.17,
-        "standing": "slightly_pressured"
+        "standing": "even"
       },
       {
         "mode": "semiroom",
         "tournament_weight": 0.26,
         "meta_share": 3.3,
-        "matchup_score": -2.21,
+        "matchup_score": -2.18,
         "impact_score": -0.57,
-        "identity_score": 0.7,
+        "identity_score": 0.51,
         "standing": "pressured"
       },
       {
         "mode": "sun_tailwind",
         "tournament_weight": 0.24,
         "meta_share": 3.1,
-        "matchup_score": 2.06,
-        "impact_score": 0.49,
+        "matchup_score": 2.08,
+        "impact_score": 0.5,
         "identity_score": 2.09,
         "standing": "favored"
       },
@@ -2208,26 +4297,26 @@
         "mode": "sand_tailwind",
         "tournament_weight": 0.22,
         "meta_share": 2.8,
-        "matchup_score": 2.17,
-        "impact_score": 0.48,
-        "identity_score": 2.15,
+        "matchup_score": 2.21,
+        "impact_score": 0.49,
+        "identity_score": 2.09,
         "standing": "favored"
       },
       {
         "mode": "sun_tailroom",
         "tournament_weight": 0.22,
         "meta_share": 2.8,
-        "matchup_score": 0.29,
-        "impact_score": 0.06,
-        "identity_score": 0.48,
+        "matchup_score": 0.44,
+        "impact_score": 0.1,
+        "identity_score": 0.43,
         "standing": "slightly_favored"
       },
       {
         "mode": "psychic_terrain",
         "tournament_weight": 0.18,
         "meta_share": 2.3,
-        "matchup_score": -0.96,
-        "impact_score": -0.17,
+        "matchup_score": -0.91,
+        "impact_score": -0.16,
         "identity_score": -0.62,
         "standing": "pressured"
       },
@@ -2235,26 +4324,26 @@
         "mode": "sand_room",
         "tournament_weight": 0.18,
         "meta_share": 2.3,
-        "matchup_score": -0.96,
-        "impact_score": -0.17,
-        "identity_score": -0.9,
+        "matchup_score": -0.89,
+        "impact_score": -0.16,
+        "identity_score": -0.98,
         "standing": "pressured"
       },
       {
         "mode": "snow",
         "tournament_weight": 0.18,
         "meta_share": 2.3,
-        "matchup_score": -0.21,
-        "impact_score": -0.04,
-        "identity_score": -0.52,
+        "matchup_score": -0.54,
+        "impact_score": -0.1,
+        "identity_score": -0.6,
         "standing": "slightly_pressured"
       },
       {
         "mode": "sun",
         "tournament_weight": 0.16,
         "meta_share": 2.0,
-        "matchup_score": 0.62,
-        "impact_score": 0.1,
+        "matchup_score": 0.44,
+        "impact_score": 0.07,
         "identity_score": -0.45,
         "standing": "slightly_favored"
       },
@@ -2262,51 +4351,329 @@
         "mode": "snow_room",
         "tournament_weight": 0.14,
         "meta_share": 1.8,
-        "matchup_score": -1.87,
+        "matchup_score": -1.85,
         "impact_score": -0.26,
-        "identity_score": -1.1,
+        "identity_score": -1.18,
         "standing": "pressured"
       },
       {
         "mode": "electric_terrain",
         "tournament_weight": 0.12,
         "meta_share": 1.5,
-        "matchup_score": -0.09,
-        "impact_score": -0.01,
+        "matchup_score": -0.17,
+        "impact_score": -0.02,
         "identity_score": -0.31,
-        "standing": "even"
+        "standing": "slightly_pressured"
       },
       {
         "mode": "grassy_terrain",
         "tournament_weight": 0.11,
         "meta_share": 1.4,
-        "matchup_score": -0.78,
-        "impact_score": -0.09,
-        "identity_score": 0.32,
+        "matchup_score": -1.6,
+        "impact_score": -0.18,
+        "identity_score": 0.24,
         "standing": "pressured"
       },
       {
         "mode": "misty_terrain",
         "tournament_weight": 0.09,
         "meta_share": 1.2,
-        "matchup_score": -1.37,
-        "impact_score": -0.12,
-        "identity_score": -0.58,
+        "matchup_score": -2.32,
+        "impact_score": -0.21,
+        "identity_score": -0.68,
         "standing": "pressured"
       }
     ],
+    "common_pokemon": [
+      {
+        "species": "Rillaboom",
+        "meta_share": 42.8,
+        "why_used": "Rillaboom runs on 43.1% of sampled Regulation M-C teams, turning up in shells like Rillaboom Basculegion Tailwind and Hisuian Arcanine Gholdengo Tailwind. That much usage across different team styles is what lands it on the meta board.",
+        "what_it_does": "Its spot here comes from broad usage across the sampled teams rather than one signature role; teams reach for it in both offensive and supportive builds.",
+        "featured_teams": [
+          "Rillaboom Basculegion Tailwind",
+          "Hisuian Arcanine Gholdengo Tailwind",
+          "Incineroar Politoed Rain"
+        ]
+      },
+      {
+        "species": "Sneasler",
+        "meta_share": 40.7,
+        "why_used": "Fast offense and dual-mega shells keep reaching for it because Unburden turns a single consumed item into a speed tier almost nothing outruns, letting it close games before slower control teams stabilize.",
+        "what_it_does": "It opens with Fake Out, then snowballs with fast Fighting and Poison pressure and Dire Claw status, cleaning chipped boards and punishing teams that fall behind on speed.",
+        "featured_teams": [
+          "Kingambit Sneasler Tailwind",
+          "Rillaboom Basculegion Tailwind",
+          "Archaludon Pelipper Rain"
+        ]
+      },
+      {
+        "species": "Incineroar",
+        "meta_share": 38.6,
+        "why_used": "It remains one of the safest glue pieces because Intimidate and positioning utility patch physical pressure without forcing teams to give up tempo.",
+        "what_it_does": "It slows openings with Fake Out and pivot pressure, softens setup attempts, and buys cleaner entry turns for the field's main sweepers and weather payoffs.",
+        "featured_teams": [
+          "Rillaboom Basculegion Tailwind",
+          "Farigiraf Sylveon Trick Room",
+          "Incineroar Politoed Rain"
+        ]
+      },
+      {
+        "species": "Kingambit",
+        "meta_share": 33.1,
+        "why_used": "Balance and offense teams both value it because it keeps priority endgames honest and punishes passive or overly defensive lines.",
+        "what_it_does": "It acts as a cleaner and trade punisher, usually closing games with strong Dark or Steel pressure and priority once its partners have chipped the field.",
+        "featured_teams": [
+          "Kingambit Sneasler Tailwind",
+          "Kingambit Sneasler Dual Mode",
+          "Farigiraf Kingambit Sun Room"
+        ]
+      },
+      {
+        "species": "Garchomp",
+        "meta_share": 30.9,
+        "why_used": "It fits into several current shells because it threatens offense immediately while still scaling well with Tailwind, sun, or bulky positioning support.",
+        "what_it_does": "It applies broad physical pressure with strong Ground coverage and spread damage, forcing awkward switches and punishing teams that fall behind on speed control.",
+        "featured_teams": [
+          "Kingambit Sneasler Tailwind",
+          "Farigiraf Sylveon Trick Room",
+          "Archaludon Grimmsnarl Rain"
+        ]
+      },
+      {
+        "species": "Raichu",
+        "meta_share": 25.6,
+        "why_used": "Raichu runs on 24.5% of sampled Regulation M-C teams, turning up in shells like Archaludon Pelipper Rain and Blaziken Kingambit Dual Mode. That much usage across different team styles is what lands it on the meta board.",
+        "what_it_does": "Its spot here comes from broad usage across the sampled teams rather than one signature role; teams reach for it in both offensive and supportive builds.",
+        "featured_teams": [
+          "Archaludon Pelipper Rain",
+          "Blaziken Kingambit Dual Mode",
+          "Basculegion Garchomp Tailwind"
+        ]
+      },
+      {
+        "species": "Basculegion",
+        "meta_share": 24.7,
+        "why_used": "Rain and fast-offense shells keep it around because it converts speed control into immediate KOs better than most physical cleaners in the format.",
+        "what_it_does": "It acts as the rain-enabled cleaner that cashes in on chipped boards and forces endgames once Pelipper, Tailwind, or support positioning has opened the field.",
+        "featured_teams": [
+          "Kingambit Sneasler Tailwind",
+          "Rillaboom Basculegion Tailwind",
+          "Basculegion Garchomp Tailwind"
+        ]
+      },
+      {
+        "species": "Charizard",
+        "meta_share": 24.6,
+        "why_used": "Sun and fast-offense shells lean on it because its Mega forms fold a self-contained weather engine and one of the format's best nukes into a single, flexible slot.",
+        "what_it_does": "As Mega Charizard Y it sets harsh sunlight and fires off high-output special Fire damage; as Mega Charizard X it offers a physical Dragon/Fire alternative \u2014 either way it turns Tailwind and support turns straight into KO pressure.",
+        "featured_teams": [
+          "Kingambit Sneasler Tailwind",
+          "Farigiraf Sylveon Trick Room",
+          "Archaludon Grimmsnarl Rain"
+        ],
+        "form_breakdown": [
+          {
+            "form": "Mega Charizard Y",
+            "plan": "Sun special attacker \u2014 Drought powers Heat Wave / Solar Beam; check it with rain or sand and special bulk."
+          },
+          {
+            "form": "Mega Charizard X",
+            "plan": "Physical Dragon Dance setup attacker \u2014 Tough Claws Flare Blitz; check it with speed control or a physical wall."
+          }
+        ]
+      },
+      {
+        "species": "Floette Eternal",
+        "meta_share": 18.3,
+        "why_used": "Balance, Trick Room, and dual-mega shells lean on it because its Mega folds a top-tier Fairy special attacker and a durable support body into one flexible slot.",
+        "what_it_does": "It threatens high-output Fairy damage through Light of Ruin while Flower Veil and its bulk let it stay in to support partners, anchoring both slow Trick Room and fast dual-mode lines.",
+        "featured_teams": [
+          "Rillaboom Basculegion Tailwind",
+          "Kingambit Sneasler Dual Mode",
+          "Archaludon Basculegion Tailroom"
+        ]
+      },
+      {
+        "species": "Archaludon",
+        "meta_share": 16.3,
+        "why_used": "Rain and screens variants keep returning to it because it is both hard to remove and devastating once supported properly.",
+        "what_it_does": "It functions as the bulky special payoff that converts rain, screens, or healing turns into snowball pressure and awkward trades for the opponent.",
+        "featured_teams": [
+          "Archaludon Pelipper Rain",
+          "Archaludon Grimmsnarl Rain",
+          "Incineroar Politoed Rain"
+        ]
+      }
+    ],
     "notes": [
-      "Weighted against current Regulation M-A tournament-result teams, this team grades as strong at 0.62, with 63.4% of the tracked board scoring favorable and 14.2% scoring pressured.",
-      "The cleanest current team-level edges are into Rain Archaludon, Whimsicott Glimmora, and Venusaur Charizard Sun, which together represent about 44.5% of the tracked high-performing field.",
-      "The heaviest current team-level pressure comes from Farigiraf Torkoal Room and Mega Venusaur Kommo-o, which together account for about 27.2% of the tracked high-performing field.",
-      "Across the 8 current results-backed board teams, 5 are favorable, 2 land in the even band, and 1 are currently pressured by the board thresholds.",
-      "At the mode layer, the cleanest weighted edges are into Rain Tailwind, Tailwind, and Rain, which together make up about 28.7% of tracked mode share.",
+      "Weighted against the tournament teams on the displayed board, using mode, broad-style, and shell-context signals, this team grades as strong at 0.63, with 63.4% of the tracked board scoring favorable and 10.6% scoring pressured.",
+      "The cleanest current team-level edges are into Kingambit Sneasler Tailwind, Rillaboom Basculegion Tailwind, and Archaludon Grimmsnarl Rain, which together represent about 22.3% of the tracked high-performing field.",
+      "The heaviest current team-level pressure comes from Farigiraf Incineroar Trick Room and Incineroar Sinistcha Trick Room, which together account for about 10.6% of the tracked high-performing field.",
+      "Across the 24 current results-backed board teams, 14 are favorable, 7 land in the even band, and 3 are currently pressured by the board thresholds.",
+      "At the mode layer, the cleanest weighted edges are into Tailwind, Rain Tailwind, and Sun Tailwind, which together make up about 26.4% of tracked mode share.",
       "The most relevant mode-level checks come from Trick Room, Rain Room, and Semiroom, which together account for about 18.4% of tracked mode share.",
-      "The single best weighted mode edge is Rain Tailwind at matchup 3.15 over 10.5% of mode share.",
-      "The sharpest mode-level check is Trick Room at matchup -3.39 over 9.0% of mode share.",
-      "The biggest current board anchors are Rain Archaludon (17.4% share, +2.10 matchup) and Whimsicott Glimmora (14.3% share, +1.88 matchup), so those shells define a large share of the live-field positioning check by themselves.",
+      "The single best weighted mode edge is Tailwind at matchup 2.75 over 12.8% of mode share.",
+      "The sharpest mode-level check is Trick Room at matchup -2.69 over 9.0% of mode share.",
+      "The biggest current board anchors are Kingambit Sneasler Tailwind (9.9% share, +1.41 matchup) and Rillaboom Basculegion Tailwind (7.7% share, +1.15 matchup), so those shells define a large share of the live-field positioning check by themselves.",
       "The roster itself already overlaps with high-traffic M-A shells like Rain Tailwind, so it is not trying to win from a completely off-meta position."
-    ]
+    ],
+    "provenance": {
+      "as_of": "2026-12-02T00:28:07.212707Z",
+      "latest_tournament_date": "2026-12-01",
+      "source_label": "Pokemon Champions Analyzer automated Regulation M-C meta board",
+      "sources": [
+        {
+          "label": "Limitless VGC (official results)",
+          "url": "https://limitlessvgc.com/tournaments"
+        },
+        {
+          "label": "Pikalytics",
+          "url": "https://www.pikalytics.com/pokedex/gen9championsvgc2026regmc"
+        }
+      ],
+      "methodology": "Tournament usage measures how often a Pok\u00e9mon appeared on sampled teams, weighted by event tier and placement.",
+      "is_live": false,
+      "usage_based": true,
+      "sample_size": 3442
+    }
+  },
+  "plain_summary": [
+    "In plain terms, this is a Rain Tailwind team.",
+    "It plays as a mixed-speed team, leaning on a Tailwind mode.",
+    "It matches up well into Hyper Offense and Bulky Offense.",
+    "It struggles against Trick Room, Semi Stall, and Trick Room and is defensively soft to Ghost and Dark.",
+    "Pilot load is moderate (5.2/10)."
+  ],
+  "glossary": {
+    "hyper_offense": {
+      "term": "Hyper Offense",
+      "definition": "All-out aggression \u2014 fast attackers and chip support that try to win before the opponent stabilizes."
+    },
+    "bulky_offense": {
+      "term": "Bulky Offense",
+      "definition": "Offense with staying power: attackers bulky enough to trade and pivot rather than fold to one hit."
+    },
+    "balance": {
+      "term": "Balance",
+      "definition": "A mix of offense and defense that adapts game-to-game instead of forcing a single plan."
+    },
+    "semi_stall": {
+      "term": "Semi-Stall",
+      "definition": "Defensively tilted \u2014 bulky support and recovery grind the opponent down, with a light offensive finish."
+    },
+    "stall": {
+      "term": "Stall",
+      "definition": "Maximum defense: bulk, recovery, and disruption that aim to outlast rather than out-damage."
+    },
+    "trick_room": {
+      "term": "Trick Room",
+      "definition": "Built around Trick Room, which reverses Speed so the slowest Pokemon move first for five turns."
+    },
+    "tailwind": {
+      "term": "Tailwind",
+      "definition": "Doubles your team's Speed for a few turns \u2014 the main fast-mode speed-control tool."
+    },
+    "semiroom": {
+      "term": "Semiroom",
+      "definition": "A team that can play under either Tailwind or Trick Room, flexing its speed mode to the matchup."
+    },
+    "tailroom": {
+      "term": "Tailroom",
+      "definition": "A dual-mode team carrying both Tailwind and Trick Room so it can pick a speed mode each game."
+    },
+    "dual_mode": {
+      "term": "Dual Mode",
+      "definition": "Carries two distinct game plans (e.g. two megas or two speed modes) and commits based on team preview."
+    },
+    "rain": {
+      "term": "Rain",
+      "definition": "Sets rain to boost Water moves and Swift Swim speed while weakening Fire."
+    },
+    "sun": {
+      "term": "Sun",
+      "definition": "Sets harsh sunlight to boost Fire moves and Chlorophyll speed while weakening Water."
+    },
+    "sand": {
+      "term": "Sand",
+      "definition": "Sets a sandstorm that chips non-Rock/Ground/Steel Pokemon and powers up sand abusers."
+    },
+    "snow": {
+      "term": "Snow",
+      "definition": "Sets snow, which raises Ice-types' Defense and enables Slush Rush speed."
+    },
+    "electric_terrain": {
+      "term": "Electric Terrain",
+      "definition": "Boosts Electric moves and blocks sleep for grounded Pokemon."
+    },
+    "grassy_terrain": {
+      "term": "Grassy Terrain",
+      "definition": "Boosts Grass moves, heals grounded Pokemon, and softens Earthquake."
+    },
+    "misty_terrain": {
+      "term": "Misty Terrain",
+      "definition": "Halves Dragon damage and blocks status for grounded Pokemon."
+    },
+    "psychic_terrain": {
+      "term": "Psychic Terrain",
+      "definition": "Boosts Psychic moves and blocks priority against grounded Pokemon."
+    },
+    "screens_offense": {
+      "term": "Screens Offense",
+      "definition": "Sets Reflect/Light Screen to soak damage while setup sweepers snowball."
+    },
+    "psyspam": {
+      "term": "Psyspam",
+      "definition": "Spams strong Psychic spread moves, often under Psychic Terrain, to overwhelm the field."
+    },
+    "perish_trap": {
+      "term": "Perish Trap",
+      "definition": "Uses Perish Song plus trapping to force KOs by the song's countdown."
+    },
+    "pilot_load": {
+      "term": "Pilot Load",
+      "definition": "How demanding the team is to play well \u2014 higher means more reads, sequencing, and risk to manage."
+    },
+    "speed_tier": {
+      "term": "Speed Shape",
+      "definition": "Where the team sits on the Speed spectrum, which decides who moves first."
+    },
+    "style_shell": {
+      "term": "Style Shell",
+      "definition": "The team's broad offense/defense identity (hyper offense through stall)."
+    },
+    "mode_shell": {
+      "term": "Mode Shell",
+      "definition": "The speed/weather/terrain package the team commits to (Tailwind, Trick Room, rain, etc.)."
+    },
+    "broad_pressure": {
+      "term": "Broad Pressure",
+      "definition": "How the team scores against the six broad archetypes, from hyper offense to stall."
+    },
+    "package_identity": {
+      "term": "Package Identity",
+      "definition": "How strongly the team commits to a specific mode/weather package versus staying flexible."
+    },
+    "endgame_plan": {
+      "term": "Endgame Plan",
+      "definition": "The team's primary win condition \u2014 setup sweep, perish trap, screens offense, or psyspam."
+    },
+    "matchup_score": {
+      "term": "Matchup Score",
+      "definition": "A relative edge: positive favors you, negative favors them, and bigger magnitude means a clearer read."
+    },
+    "meta_share": {
+      "term": "Meta Share",
+      "definition": "Estimated share of the current tournament field this team or mode represents."
+    },
+    "impact_score": {
+      "term": "Impact Score",
+      "definition": "A matchup edge weighted by how common that team or mode is right now."
+    },
+    "utility_load": {
+      "term": "Utility Load",
+      "definition": "How many non-attacking support actions (screens, redirection, speed control, etc.) the team carries."
+    }
   },
   "vector_labels": [
     "typing_normal",
@@ -2529,7 +4896,7 @@
     2.0,
     1.0,
     1.0,
-    2.0,
+    1.0,
     0.0,
     0.0,
     1.0,
@@ -2547,28 +4914,28 @@
     0.0,
     1.0,
     9.8,
-    7.8,
+    6.6,
     7.95,
-    -2.3,
+    -2.9,
     -8.6,
-    0.7,
+    -0.0,
     6.5,
     -2.2,
-    0.4,
+    -0.3,
     -1.0,
     1.3,
-    -0.4,
+    -1.1,
     -2.4,
     0.2,
     11.8,
-    0.6,
+    -0.1,
     13.0,
     4.9,
-    5.4,
+    4.9,
     0.8,
-    1.1,
-    -5.1,
-    -3.1,
+    0.4,
+    -5.8,
+    -3.8,
     -5.0,
     5.45,
     2.2,
@@ -2576,6 +4943,6 @@
     10.35,
     -6.6,
     7.75,
-    -7.4
+    -11.4
   ]
 }

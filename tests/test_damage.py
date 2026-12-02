@@ -1,4 +1,5 @@
 import unittest
+from unittest.mock import patch
 
 from pokemon_team_analyzer.damage import (
     Combatant,
@@ -7,6 +8,7 @@ from pokemon_team_analyzer.damage import (
 )
 from pokemon_team_analyzer.damage_benchmarks import build_damage_matchups
 from pokemon_team_analyzer.models import MoveData, SpeciesData
+from pokemon_team_analyzer.service import build_damage_payload
 
 
 def _move(
@@ -113,6 +115,14 @@ class DamageFormulaTests(unittest.TestCase):
         self.assertEqual(result.min_damage, 56)
         self.assertEqual(result.max_damage, 67)
 
+    def test_air_balloon_blocks_ground_moves(self):
+        earthquake = _move("Earthquake", "ground", "physical", 100)
+        defender = _defender(types=("steel",), item="Air Balloon")
+        result = compute_damage(_attacker(), defender, earthquake)
+        self.assertEqual(result.max_damage, 0)
+        self.assertTrue(any("Air Balloon" in note for note in result.assumptions))
+        self.assertGreater(compute_damage(_attacker(), defender, self.NEUTRAL_MOVE).max_damage, 0)
+
     def test_life_orb_final_modifier(self):
         attacker = _attacker(types=("bug",), item="Life Orb")
         result = compute_damage(attacker, _defender(), self.NEUTRAL_MOVE)
@@ -175,6 +185,55 @@ class DamageFormulaTests(unittest.TestCase):
         assert result is not None
         self.assertTrue(result.guaranteed_ohko)
         self.assertEqual(result.summary, "Guaranteed OHKO")
+
+    def test_ko_probability_counts_actual_damage_rolls(self):
+        result = compute_damage(_attacker(), _defender(hp=122), self.NEUTRAL_MOVE)
+        self.assertEqual(sum(roll >= 122 for roll in result.rolls), 9)
+        self.assertEqual(result.summary, "Possible OHKO (56% of rolls)")
+
+    def test_doubles_screen_also_applies_to_single_target_moves(self):
+        attacker = _attacker(types=("bug",))
+        result = compute_damage(attacker, _defender(), self.NEUTRAL_MOVE, FieldConditions(reflect=True))
+        self.assertEqual(result.max_damage, 60)
+        crit = compute_damage(attacker, _defender(), self.NEUTRAL_MOVE, FieldConditions(reflect=True, crit=True))
+        self.assertEqual(crit.max_damage, 135)
+
+    def test_weather_ball_uses_effective_type_and_power_before_immunities(self):
+        move = _move("Weather Ball", "normal", "special", 50)
+        for weather, move_type in (("sun", "fire"), ("rain", "water"), ("sand", "rock"), ("snow", "ice")):
+            with self.subTest(weather=weather):
+                result = compute_damage(_attacker(types=(move_type,)), _defender(), move, FieldConditions(weather=weather))
+                self.assertEqual((result.move_type, result.base_power, result.stab), (move_type, 100, 1.5))
+        immune = compute_damage(_attacker(), _defender(ability="Water Absorb"), move, FieldConditions(weather="rain"))
+        self.assertEqual((immune.move_type, immune.max_damage), ("water", 0))
+
+    def test_burn_activates_guts_and_facade(self):
+        burn = FieldConditions(attacker_burned=True)
+        result = compute_damage(_attacker(types=("bug",), ability="Guts"), _defender(), self.NEUTRAL_MOVE, burn)
+        self.assertEqual((result.min_damage, result.max_damage), (113, 134))
+        self.assertEqual(result.unmodeled, ())
+        facade = compute_damage(_attacker(types=("bug",)), _defender(), _move("Facade", "normal", "physical", 70), burn)
+        self.assertEqual((facade.base_power, facade.max_damage), (140, 125))
+
+    def test_acrobatics_checks_held_item_before_technician(self):
+        move = _move("Acrobatics", "flying", "physical", 55)
+        unarmed = compute_damage(_attacker(ability="Technician"), _defender(), move)
+        armed = compute_damage(_attacker(ability="Technician", item="Leftovers"), _defender(), move)
+        self.assertEqual((unarmed.base_power, armed.base_power), (110, 82))
+
+    def test_interactive_damage_uses_the_stone_holders_mega_form_and_ability(self):
+        scizor = SpeciesData("Mega Scizor", "scizor-mega", ("bug", "steel"), 70, 150, 140, 65, 100, 75, ("technician",))
+        move = _move("Bullet Punch", "steel", "physical", 40)
+        with patch("pokemon_team_analyzer.service.CachedPokeApiClient") as client:
+            client.return_value.get_species.return_value = scizor
+            client.return_value.get_move.return_value = move
+            payload = build_damage_payload({
+                "attacker": {"species": "Scizor", "item": "Scizorite", "ability": "Swarm", "move": "Bullet Punch"},
+                "defender": {"species": "Mega Scizor"},
+            })
+            self.assertEqual([call.args[0] for call in client.return_value.get_species.call_args_list], ["Mega Scizor"] * 2)
+        self.assertEqual(payload["attacker"]["stats"]["attack"], 170)
+        self.assertEqual(payload["result"]["base_power"], 60)
 
 
 class SandSnowDefensiveBoostTests(unittest.TestCase):
@@ -377,10 +436,11 @@ class ChampionsMegaAbilityTests(unittest.TestCase):
         same = compute_damage(_attacker(ability="fire-mane"), _defender(), move)
         self.assertEqual(same.max_damage, base.max_damage)
 
-    def test_elevate_grants_ground_immunity(self) -> None:
-        eq = compute_damage(_attacker(), _defender(ability="elevate"), _move("Earthquake", "ground", "physical", 100))
-        self.assertEqual(eq.max_damage, 0)
-        self.assertIn("absorbs Ground", eq.summary)
+    def test_eelevate_grants_ground_immunity(self) -> None:
+        for spelling in ("eelevate", "elevate"):
+            eq = compute_damage(_attacker(), _defender(ability=spelling), _move("Earthquake", "ground", "physical", 100))
+            self.assertEqual(eq.max_damage, 0)
+            self.assertIn("absorbs Ground", eq.summary)
 
     def test_tough_claws_boosts_contact_but_not_listed_non_contact(self) -> None:
         contact = _move("Meteor Mash", "steel", "physical", 90)

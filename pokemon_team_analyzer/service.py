@@ -2,15 +2,16 @@ from __future__ import annotations
 
 from dataclasses import asdict
 
-from .analyzer import analyze_team_text, _normalized_member_stats
+from .analyzer import analyze_team_text, _normalized_member_stats, _resolve_members
 from .champions_m_a_moves import get_allowed_moves_for_species
 from .damage import (
+    Combatant,
     FieldConditions,
     combatant_from_stats,
     compute_damage,
 )
 from .data import CachedPokeApiClient, MetadataProvider
-from .models import MoveData, PokemonSet, SpeciesData, TeamMember
+from .models import MoveData, PokemonSet
 from .preview import analyze_preview
 from .slot_doctor import analyze_slots
 from .regulations import (
@@ -24,6 +25,7 @@ from .regulations import (
     resolve_builder_option_source_species_name,
     resolve_regulation_species_name,
 )
+from .stats import stat_point_errors
 
 
 _SPREAD_TARGET_NAMES = {"all-opponents", "all-other-pokemon", "entire-field"}
@@ -54,7 +56,7 @@ def build_builder_species_options_payload(species_name: str, regulation_id: str 
         "species": canonical_species,
         "types": list(species_data.types),
         "abilities": list(provider.get_species_abilities(canonical_species)),
-        "moves": list(get_allowed_moves_for_species(move_source_species)),
+        "moves": list(get_allowed_moves_for_species(move_source_species, regulation.id)),
         "base_stats": {
             "hp": species_data.base_hp,
             "attack": species_data.base_attack,
@@ -76,27 +78,29 @@ def _resolve_damage_side(
     side: dict[str, object],
     provider: MetadataProvider,
     regulation_id: str,
-) -> tuple[SpeciesData, dict[str, int], MoveData | None]:
+) -> tuple[Combatant, dict[str, int], MoveData | None]:
     raw_species = str(side.get("species") or "").strip()
     if not raw_species:
         raise KeyError("A species is required for both attacker and defender.")
-    canonical = resolve_regulation_species_name(raw_species, regulation_id=regulation_id) or raw_species
-    species = provider.get_species(canonical)
     evs = {str(k): int(v) for k, v in (side.get("evs") or {}).items()}
+    errors = stat_point_errors(evs)
+    if errors:
+        raise ValueError(" ".join(errors))
+    move_name = side.get("move")
     pokemon_set = PokemonSet(
-        species=canonical,
-        moves=[],
+        species=raw_species,
+        moves=[str(move_name)] if move_name else [],
         item=side.get("item") or None,
         ability=side.get("ability") or None,
         nature=side.get("nature") or None,
         evs=evs,
     )
-    stats = _normalized_member_stats(TeamMember(pokemon_set=pokemon_set, species_data=species, move_data=()))
-    move = None
-    move_name = side.get("move")
-    if move_name:
-        move = provider.get_move(str(move_name))
-    return species, stats, move
+    member, = _resolve_members([pokemon_set], provider, regulation_id)
+    stats = _normalized_member_stats(member)
+    combatant = combatant_from_stats(
+        member.species_data, stats, ability=member.pokemon_set.ability, item=member.pokemon_set.item
+    )
+    return combatant, stats, member.move_data[0] if member.move_data else None
 
 
 def build_damage_payload(payload: dict[str, object]) -> dict[str, object]:
@@ -108,24 +112,11 @@ def build_damage_payload(payload: dict[str, object]) -> dict[str, object]:
     field_input = dict(payload.get("field") or {})
 
     provider = CachedPokeApiClient()
-    attacker_species, attacker_stats, move = _resolve_damage_side(attacker_side, provider, regulation_id)
-    defender_species, defender_stats, _ = _resolve_damage_side(defender_side, provider, regulation_id)
+    attacker, attacker_stats, move = _resolve_damage_side(attacker_side, provider, regulation_id)
+    defender, defender_stats, _ = _resolve_damage_side(defender_side, provider, regulation_id)
 
     if move is None:
         raise LookupError("Select an attacking move to calculate damage.")
-
-    attacker = combatant_from_stats(
-        attacker_species,
-        attacker_stats,
-        ability=attacker_side.get("ability") or None,
-        item=attacker_side.get("item") or None,
-    )
-    defender = combatant_from_stats(
-        defender_species,
-        defender_stats,
-        ability=defender_side.get("ability") or None,
-        item=defender_side.get("item") or None,
-    )
 
     spread = field_input.get("spread")
     if spread is None:
@@ -161,7 +152,7 @@ def build_preview_payload(
 
 
 def build_slot_doctor_payload(team_text: str, regulation_id: str = DEFAULT_REGULATION_ID) -> dict[str, object]:
-    """Slot-doctor diagnosis + M-A-legal fixes for the /api/slot-doctor endpoint."""
+    """Slot-doctor diagnosis + legal fixes for the selected regulation for the /api/slot-doctor endpoint."""
     return analyze_slots(team_text, regulation_id=regulation_id)
 
 
@@ -174,6 +165,8 @@ def build_analysis_route_payload(team_text: str, regulation_id: str = DEFAULT_RE
             "message": str(error),
             "legality": error.legality.to_dict(),
         }, 400
+    except (ValueError, KeyError) as error:
+        return {"ok": False, "message": str(error)}, 400
 
     return {
         "ok": True,

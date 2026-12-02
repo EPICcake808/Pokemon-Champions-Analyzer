@@ -1279,6 +1279,10 @@ Ability: Illusion
         self.assertEqual(team[0].nickname, "Fox Ghost")
         self.assertEqual(team[0].species, "Zoroark (Hisuian Form)")
 
+    def test_parser_retains_gender_after_nicknamed_species(self) -> None:
+        member, = parse_showdown_team("Surfer (Basculegion) (F) @ Mystic Water\n- Wave Crash")
+        self.assertEqual((member.nickname, member.species, member.item), ("Surfer", "Basculegion (F)", "Mystic Water"))
+
     def test_analysis_builds_expected_summary_and_vector(self) -> None:
         analysis = analyze_team_text(SAMPLE_TEAM, metadata_provider=FakeMetadataProvider(), regulation_id=None)
         self.assertEqual(analysis.team_size, 6)

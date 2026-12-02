@@ -5,6 +5,7 @@ import re
 from typing import Iterable
 
 from . import champions_regulation_m_b_data as _m_b
+from . import champions_regulation_m_c_data as _m_c
 from .champions_m_a_data import (
     ALLOWED_HELD_ITEMS as _M_A_ALLOWED_HELD_ITEMS,
     ALLOWED_MEGA_EVOLUTIONS as _M_A_ALLOWED_MEGA_EVOLUTIONS,
@@ -16,6 +17,7 @@ from .champions_m_a_moves import get_allowed_moves_for_species
 from .data import MetadataProvider, normalize_showdown_name
 from .models import PokemonSet, SpeciesData, TeamAnalysis
 from .showdown import parse_showdown_team
+from .stats import stat_point_errors
 
 
 # The engine's fallback regulation: also the key that gates the live meta feed in
@@ -24,21 +26,26 @@ from .showdown import parse_showdown_team
 DEFAULT_REGULATION_ID = "champions_regulation_m_a"
 M_B_REGULATION_ID = "champions_regulation_m_b"
 
-# The regulation the web app loads first. This is the only "default" the UI consumes
-# (page.tsx reads regulationCatalog.default_regulation_id); keeping it separate from
-# DEFAULT_REGULATION_ID lets M-B be the front-page default without rerouting M-A's
-# meta feed onto the (not-yet-published) M-B board.
-CATALOG_DEFAULT_REGULATION_ID = M_B_REGULATION_ID
+M_C_REGULATION_ID = "champions_regulation_m_c"
 
-# Every species eligible in any known regulation. Name normalization (the alias tables and
-# _normalized_species_name) is regulation-agnostic -- it turns a Showdown name into a
-# canonical one -- so it is built from the union of all regulations' pools. Legality, which
-# decides whether that canonical name is *allowed*, is per-regulation (see _regulation_lookups).
-ALL_ELIGIBLE_SPECIES: tuple[str, ...] = tuple(
-    dict.fromkeys((*_M_A_ELIGIBLE_SPECIES, *_m_b.ELIGIBLE_SPECIES))
-)
+# Keep omitted Python arguments backwards compatible. The catalog drives web selection.
+CATALOG_DEFAULT_REGULATION_ID = M_C_REGULATION_ID
+
+# The newest ruleset includes the full pool of its predecessors.
+ALL_ELIGIBLE_SPECIES = _m_c.ELIGIBLE_SPECIES
 
 SHOWDOWN_SPECIES_ALIASES = {
+    "farfetchd": "farfetch'd",
+    "sirfetchd": "sirfetch'd",
+    "mr-mime": "mr. mime",
+    "toxtricity": "toxtricity (amped form)",
+    "toxtricity-amped": "toxtricity (amped form)",
+    "toxtricity-low-key": "toxtricity (low key form)",
+    "squawkabilly": "squawkabilly (green plumage)",
+    "squawkabilly-green": "squawkabilly (green plumage)",
+    "squawkabilly-blue": "squawkabilly (blue plumage)",
+    "squawkabilly-yellow": "squawkabilly (yellow plumage)",
+    "squawkabilly-white": "squawkabilly (white plumage)",
     "arcanine-hisui": "arcanine (hisuian form)",
     "avalugg-hisui": "avalugg (hisuian form)",
     "basculegion (f)": "basculegion (female)",
@@ -115,7 +122,8 @@ def _build_generated_species_aliases() -> dict[str, str]:
     )
 
     for species_name in ALL_ELIGIBLE_SPECIES:
-        canonical_name = species_name.lower()
+        canonical_name = species_name.lower().replace("’", "'")
+        aliases[normalize_showdown_name(species_name, convert_gender_suffix=True)] = canonical_name
 
         gender_match = gender_form_pattern.match(species_name)
         if gender_match is not None:
@@ -183,7 +191,7 @@ def _strip_trailing_gender_suffix_text(species_name: str) -> str:
 
 
 def _normalized_species_name(species_name: str) -> str:
-    lowered = species_name.strip().lower()
+    lowered = species_name.strip().lower().replace("’", "'")
     if lowered in SHOWDOWN_SPECIES_ALIASES:
         return SHOWDOWN_SPECIES_ALIASES[lowered]
     normalized = normalize_showdown_name(species_name, convert_gender_suffix=True)
@@ -193,7 +201,7 @@ def _normalized_species_name(species_name: str) -> str:
         return GENERATED_SPECIES_ALIASES[normalized]
     base_species_name = _base_species_from_gender_suffix(normalized)
     if base_species_name:
-        return base_species_name
+        return SHOWDOWN_SPECIES_ALIASES.get(base_species_name) or GENERATED_SPECIES_ALIASES.get(base_species_name, base_species_name)
     return lowered
 
 
@@ -215,7 +223,7 @@ def _base_species_from_mega_species(species_name: str) -> str | None:
     lowered = stripped.lower()
     if lowered.startswith("mega "):
         base_name = stripped[5:].strip()
-        if base_name.lower().endswith(" x") or base_name.lower().endswith(" y"):
+        if base_name.lower().endswith((" x", " y", " z")):
             return base_name[:-2].strip()
         return base_name
     if "-mega-" in lowered:
@@ -437,7 +445,7 @@ _BUILTIN_REGULATIONS = (
         champions_status="official",
         is_official_champions_regulation=True,
         notes=(
-            "Current official Pokemon Champions regulation. Teams must use only the official M-A eligible Pokemon, "
+            "Official Pokemon Champions Regulation M-A. Teams must use only the official M-A eligible Pokemon, "
             "must use only allowed held items, may not duplicate Pokemon that share the same Pokedex number, and may "
             "not duplicate held items. Mega Evolution is allowed once per battle for the listed Mega Evolutions when "
             "the matching Mega Stone is held."
@@ -456,18 +464,15 @@ _BUILTIN_REGULATIONS = (
         battle_type="double",
         team_size=6,
         source_ruleset_name="Pokemon Champions Regulation Set M-B",
-        source_ruleset_url="https://www.pokemon.com/us/pokemon-news/regulation-set-m-b-kicks-off-a-new-ranked-battles-season-and-battle-pass-in-pokemon-champions",
-        source_eligible_pokemon_url="https://www.serebii.net/pokemonchampions/rankedbattle/regulationm-b.shtml",
+        source_ruleset_url="https://news.pokemon-home.com/en/page/776.html",
+        source_eligible_pokemon_url="https://web-view.app.pokemonchampions.jp/battle/pages/events/rs178066986988lmoqpm/en/pokemon.html",
         source_held_items_url="https://www.serebii.net/pokemonchampions/items.shtml",
         champions_status="official",
         is_official_champions_regulation=True,
         notes=(
-            "Current official Pokemon Champions regulation (active 17 June 2026 - 2 September 2026, "
-            "used at the 2026 World Championships). M-B is additive over M-A: it keeps the entire M-A "
-            "pool and adds new eligible Pokemon, Mega Evolutions, and held items, with a few base-stat "
-            "rebalances. The same clauses apply -- only eligible Pokemon and allowed held items, no "
-            "duplicate Pokedex numbers, no duplicate held items, and one Mega Evolution per battle when "
-            "the matching Mega Stone is held."
+            "Ranked Battles used M-B from 17 June to 9 September 2026. The 2026 World "
+            "Championships also used M-B. It extends M-A with additional species, items and "
+            "Mega Evolutions. The duplicate species and item clauses still apply."
         ),
         eligible_species=_m_b.ELIGIBLE_SPECIES,
         allowed_held_items=_m_b.ALLOWED_HELD_ITEMS,
@@ -477,6 +482,30 @@ _BUILTIN_REGULATIONS = (
         mega_stone_to_base_species=_m_b.MEGA_STONE_TO_BASE_SPECIES,
         mega_stone_to_mega_name=_m_b.MEGA_STONE_TO_MEGA_NAME,
         stat_overrides=_m_b.STAT_OVERRIDES,
+    ),
+    RegulationEntry(
+        id=M_C_REGULATION_ID,
+        display_name="Pokemon Champions Regulation M-C",
+        battle_type="double",
+        team_size=6,
+        source_ruleset_name="Pokemon Champions Regulation Set M-C",
+        source_ruleset_url="https://news.pokemon-home.com/en/page/816.html",
+        source_eligible_pokemon_url="https://web-view.app.pokemonchampions.jp/battle/pages/events/rs178713870219xeaaio/en/pokemon.html",
+        source_held_items_url="https://www.serebii.net/pokemonchampions/rankedbattle/regulationm-c.shtml",
+        champions_status="official",
+        is_official_champions_regulation=True,
+        notes=(
+            "Ranked Battles use M-C from 9 September 2026 at 02:00 UTC through 2 December "
+            "2026 at 01:59 UTC. Teams may use one Mega Evolution per battle, including the "
+            "new Z forms. Each Pokédex number and held item may appear only once on a team."
+        ),
+        eligible_species=_m_c.ELIGIBLE_SPECIES,
+        allowed_held_items=_m_c.ALLOWED_HELD_ITEMS,
+        allowed_mega_evolutions=_m_c.ALLOWED_MEGA_EVOLUTIONS,
+        duplicate_species_disallowed=True,
+        duplicate_held_items_disallowed=True,
+        mega_stone_to_base_species=_m_c.MEGA_STONE_TO_BASE_SPECIES,
+        mega_stone_to_mega_name=_m_c.MEGA_STONE_TO_MEGA_NAME,
     ),
 )
 
@@ -587,7 +616,7 @@ def apply_regulation_stat_overrides(
     """Apply a regulation's base-stat rebalances on top of the Champions baseline.
 
     The metadata provider serves the Champions baseline (equal to M-A). Regulations that
-    rebalance a species (e.g. M-B nerfs) carry a per-regulation ``stat_overrides`` delta,
+    rebalance a species carry a per-regulation ``stat_overrides`` delta,
     applied here at the regulation-aware boundary so the same provider cache serves every
     regulation. A regulation with no override for the species (the common case) is a no-op.
     """
@@ -676,6 +705,20 @@ def validate_team_legality(
 
     for index, pokemon_set in enumerate(team_sets, start=1):
         member_name = pokemon_set.display_name
+        for message in stat_point_errors(pokemon_set.evs):
+            issues.append(TeamLegalityIssue("invalid_stat_points", message, member_name, index))
+        if not 1 <= len(pokemon_set.moves) <= 4:
+            issues.append(TeamLegalityIssue(
+                "invalid_move_count", f"{member_name} must have between one and four moves.", member_name, index
+            ))
+        seen_moves: set[str] = set()
+        for move_name in pokemon_set.moves:
+            move_key = normalize_showdown_name(move_name)
+            if move_key in seen_moves:
+                issues.append(TeamLegalityIssue(
+                    "duplicate_move", f"{member_name} lists {move_name} more than once.", member_name, index, move_name
+                ))
+            seen_moves.add(move_key)
         normalized_species = _normalized_species_name(pokemon_set.species)
         normalized_item = _normalized_item_name(pokemon_set.item)
         declared_mega = _canonical_mega_name(pokemon_set.species)
@@ -771,7 +814,7 @@ def validate_team_legality(
         if move_validation_species_name is not None:
             allowed_moves = allowed_moves_cache.get(move_validation_species_name)
             if allowed_moves is None:
-                allowed_moves = frozenset(get_allowed_moves_for_species(move_validation_species_name))
+                allowed_moves = frozenset(get_allowed_moves_for_species(move_validation_species_name, regulation.id))
                 allowed_moves_cache[move_validation_species_name] = allowed_moves
 
             for move_name in pokemon_set.moves:

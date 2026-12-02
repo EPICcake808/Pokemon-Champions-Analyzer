@@ -39,7 +39,7 @@ _ONLINE_SIZE_REF = 1024
 _OFFICIAL_SIZE_BONUS = 2.0
 _OFFICIAL_SIZE_REF = 2000
 
-_MEGA_SUFFIX = re.compile(r"-mega(?:-[xy])?$")
+_MEGA_SUFFIX = re.compile(r"-mega(?:-[xyz])?$")
 # Variant tokens that must collapse to a single canonical base across sources.
 _BASE_ALIASES = {"floette-mega": "floette-eternal", "floette": "floette-eternal"}
 

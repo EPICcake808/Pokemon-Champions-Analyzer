@@ -2,11 +2,11 @@ from __future__ import annotations
 
 import json
 import unittest
-from datetime import UTC, datetime
+from datetime import datetime, timezone
 from pathlib import Path
 from unittest.mock import patch
 
-from pokemon_team_analyzer.meta_ingest import build, discover, reconcile, schema, usage
+from pokemon_team_analyzer.meta_ingest import active_formats, build, discover, reconcile, schema, usage
 from pokemon_team_analyzer.meta_ingest.sources import SourceUsage
 from pokemon_team_analyzer.meta_ingest.sources import limitless, limitlessvgc, pikalytics, pokemon_zone
 from pokemon_team_analyzer.meta_ingest.sources.limitless import Roster, Tournament
@@ -19,7 +19,26 @@ _LVGC_LISTING_HTML = (_FIXTURES / "limitlessvgc_listing.html").read_text()
 _LVGC_STANDINGS_HTML = (_FIXTURES / "limitlessvgc_standings.html").read_text()
 
 # A fixed "now" so the date-window filter in list_tournaments is deterministic.
-_NOW = datetime(2026, 6, 13, tzinfo=UTC)
+_NOW = datetime(2026, 6, 13, tzinfo=timezone.utc)
+
+
+class ActiveFormatsTests(unittest.TestCase):
+    def test_discovers_overlapping_formats_from_both_sources(self):
+        rows = [
+            {"id": str(i), "name": "Weekly", "date": date, "format": code, "players": 32}
+            for i, (code, date) in enumerate([
+                ("M-C", "2026-06-12"), ("M-D", "2026-06-12"), ("Reg I", "2026-06-12"),
+                ("M-E", "2026-06-15"), ("M-B", "2026-05-17"),
+            ])
+        ]
+        with patch.object(limitless, "get_json", side_effect=[rows, []]):
+            recent = limitless.list_tournaments(since_days=7, format_code=None, now=_NOW)
+        self.assertEqual([t.format for t in recent], ["M-C", "M-D"])
+        official = Tournament("1", "Regional", "2026-06-12", "m-e", 500)
+        with patch.object(limitless, "list_tournaments", return_value=recent), patch.object(
+            limitlessvgc, "list_official_tournaments", return_value=[official],
+        ):
+            self.assertEqual(active_formats.active_formats(16), ["M-E", "M-D", "M-C"])
 
 
 def _fake_get_json(url, **_kwargs):
@@ -78,6 +97,12 @@ class LimitlessListingTests(unittest.TestCase):
         ids = [t.id for t in tournaments]
         self.assertEqual(ids, ["aaa111", "bbb222"])  # M-A, >=8 players, within window
         # ccc333 (wrong format), ddd444 (too small), eee555 (out of window) excluded.
+
+    def test_mega_only_event_is_excluded_before_sample_limit(self):
+        rows = [{**_TOURNAMENTS[0], "name": "Mega Evolutions ONLY Cup"}, _TOURNAMENTS[1]]
+        with patch.object(limitless, "get_json", return_value=rows):
+            events = limitless.list_tournaments(max_tournaments=1, now=_NOW)
+        self.assertEqual([event.name for event in events], [_TOURNAMENTS[1]["name"]])
 
     def test_fetch_rosters_parses_tokens_and_skips_empty_decklists(self):
         tournament = Tournament(id="aaa111", name="CROWN", date="2026-06-12T16:20:00Z", format="M-A", players=47)
@@ -207,6 +232,17 @@ class DiscoverClusteringTests(unittest.TestCase):
         self.assertEqual(snapshot["result_label"], "winner")  # grassroots winner
         self.assertFalse(snapshot["is_official"])
 
+    def test_cluster_finish_uses_the_tier_where_that_placing_was_earned(self):
+        international = Tournament("intl", "International", "", "M-C", 900, "international", "limitlessvgc")
+        regional = Tournament("reg", "Regional", "", "M-C", 400, "regional", "limitlessvgc")
+        common = ["kingambit", "incineroar", "garchomp", "sneasler", "rillaboom"]
+        # Three heavier international rosters represent a lower finish than the regional winner.
+        teams = [_make_roster([*common, "raichu"], 8, international) for _ in range(3)]
+        teams.append(_make_roster([*common, "salazzle"], 1, regional))
+        snapshot = discover.discover_shells(teams).snapshots[0]
+        self.assertEqual(snapshot["result_label"], "Regional winner")
+        self.assertTrue(snapshot["source"].startswith("Official results (4 teams)"))
+
     def test_dual_mega_team_anchors_each_mega_in_its_own_core(self):
         tour = Tournament(id="dm1", name="CROWN", date="2026-06-12T16:20:00Z", format="M-A", players=47)
         species = ("charizard-mega-y", "floette-mega", "garchomp", "basculegion", "kingambit", "whimsicott")
@@ -243,6 +279,7 @@ class DiscoverClusteringTests(unittest.TestCase):
         top = result.snapshots[0]
         # The Regional-winning team is the top shell and is labeled as an official result.
         self.assertTrue(top["is_official"])
+        self.assertIn("Official results (1 team)", top["source"])
         self.assertIn("Regional", str(top["result_label"]))
         self.assertIn("kingambit", top["key_pokemon"])
         self.assertGreater(top["field_relevance"], result.snapshots[-1]["field_relevance"])
@@ -278,6 +315,11 @@ class ReconcileTests(unittest.TestCase):
         base_map = reconcile._base_normalized_token_pct(pika)
         self.assertIn("charizard", base_map)
         self.assertNotIn("charizard-mega-y", base_map)
+
+    def test_agreement_compares_only_the_top_ten_on_each_side(self):
+        other_top = {f"higher-{rank}": 80 - rank for rank in range(10)}
+        secondary = SourceUsage("Pikalytics", "u", True, {**other_top, "basculegion": 2})
+        self.assertEqual(reconcile.reconcile(self._usage_report(), [secondary]).top10_overlap, 0)
 
     def test_no_secondary_sources_is_handled(self):
         result = reconcile.reconcile(self._usage_report(), [])
@@ -391,6 +433,8 @@ class BuildFeedTests(unittest.TestCase):
         # The official event was counted and recorded in provenance.
         self.assertEqual(result.usage.official_count, 1)
         self.assertEqual(document["provenance"]["officialEventCount"], 1)
+        self.assertEqual(document["provenance"]["latestTournamentDate"], "2026-06-12")
+        self.assertEqual(document["provenance"]["officialEvents"][0]["date"], official_tour.date)
         self.assertTrue(document["provenance"]["officialEvents"])
 
     def test_main_skip_if_empty_exits_zero_when_no_data(self):
@@ -399,12 +443,22 @@ class BuildFeedTests(unittest.TestCase):
         from contextlib import redirect_stderr
 
         mb_args = ["--format-code", "M-B", "--regulation", "champions_regulation_m_b"]
-        with patch.object(build, "build_feed", side_effect=RuntimeError("No rosters were collected")):
+        with patch.object(build, "build_feed", side_effect=build.NoTournamentData("No rosters were collected")):
             with redirect_stderr(io.StringIO()):
                 # Without the flag a no-data build is a hard error...
                 self.assertEqual(build.main(mb_args), 1)
                 # ...with it, the daily build is a clean no-op.
                 self.assertEqual(build.main([*mb_args, "--skip-if-empty"]), 0)
+
+    def test_skip_if_empty_does_not_hide_source_failure(self):
+        with patch.object(build, "build_feed", side_effect=RuntimeError("standings unavailable")):
+            self.assertEqual(build.main(["--skip-if-empty"]), 1)
+
+    def test_z_megas_retain_form_for_shells_and_share_base_usage(self):
+        token = limitless.species_token({"id": "lucario", "item": "Lucarionite Z"})
+        self.assertEqual(token, "lucario-mega-z")
+        self.assertEqual(usage.base_species_token(token), "lucario")
+        self.assertTrue(discover._is_mega_token(token))
 
 
 class LimitlessVgcOfficialSourceTests(unittest.TestCase):
@@ -436,6 +490,19 @@ class LimitlessVgcOfficialSourceTests(unittest.TestCase):
         self.assertIn("floette-eternal", rosters[0].species_tokens)
         self.assertIn("gengar", rosters[0].species_tokens)  # base species (no mega in official data)
         self.assertEqual(rosters[0].showdown_text, "")  # usage-only, no decklist for discovery
+
+    def test_current_format_keeps_top_finisher_without_team_detail(self):
+        html = _LVGC_LISTING_HTML.replace('data-format="m-a"', 'data-format="m-c"', 1)
+        tournaments = limitlessvgc.parse_listing(html, since_days=60, format_code="M-C", now=_NOW)
+        self.assertEqual(len(tournaments), 1)
+        rosters = limitlessvgc.parse_standings(tournaments[0], _LVGC_STANDINGS_HTML)
+        for roster in rosters:
+            roster.team_id = None
+        with patch.object(limitlessvgc, "list_official_tournaments", return_value=tournaments) as listing, \
+             patch.object(limitlessvgc, "fetch_official_rosters", return_value=rosters):
+            collected, _, _ = limitlessvgc.collect_official_rosters(format_code="M-C", now=_NOW)
+        self.assertEqual(listing.call_args.kwargs["format_code"], "M-C")
+        self.assertEqual(collected, rosters)
 
     def test_collect_official_rosters_degrades_when_listing_unavailable(self):
         from pokemon_team_analyzer.meta_ingest.http import HttpError

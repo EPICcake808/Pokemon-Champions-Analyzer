@@ -123,7 +123,7 @@ def analyze_team(payload: AnalyzeRequest) -> JSONResponse:
 def calculate_damage(payload: DamageRequest) -> dict[str, object]:
     try:
         return build_damage_payload(payload.model_dump())
-    except (KeyError, LookupError) as error:
+    except (ValueError, LookupError) as error:
         raise HTTPException(status_code=400, detail=str(error)) from error
 
 

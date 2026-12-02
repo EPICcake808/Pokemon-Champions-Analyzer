@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77.0.3"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,7 +7,7 @@ name = "pokemon-team-analyzer"
 dynamic = ["version"]
 description = "Analyze Pokemon Showdown teams and export fixed-length feature vectors."
 readme = "README.md"
-license = { text = "MIT" }
+license = "MIT"
 requires-python = ">=3.10"
 dependencies = ["beautifulsoup4>=4.12.3", "certifi>=2024.2.2", "fastapi>=0.117.1", "uvicorn>=0.35.0"]
 
@@ -19,6 +19,9 @@ pokemon-team-analyzer = "pokemon_team_analyzer.cli:main"
 
 [tool.setuptools.packages.find]
 include = ["pokemon_team_analyzer*"]
+
+[tool.setuptools.package-data]
+pokemon_team_analyzer = ["champions_m_c_learnsets.json", "POKEMON_SHOWDOWN_LICENSE.txt"]
 
 [tool.setuptools.dynamic]
 version = { attr = "pokemon_team_analyzer.version.__version__" }

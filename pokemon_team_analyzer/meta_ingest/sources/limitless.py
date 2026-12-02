@@ -20,8 +20,9 @@ applies the mega transform using the analyzer's own
 from __future__ import annotations
 
 import os
+import re
 from dataclasses import dataclass, field
-from datetime import UTC, datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from typing import Any
 
 from ...data import normalize_showdown_name
@@ -112,10 +113,8 @@ def species_token(entry: dict[str, Any]) -> str:
     stone_bases = _STONE_BASE_TOKENS.get(item)
     if stone_bases and base_id in stone_bases:
         lowered_item = item.lower()
-        if lowered_item.endswith(" x"):
-            return f"{base_id}-mega-x"
-        if lowered_item.endswith(" y"):
-            return f"{base_id}-mega-y"
+        if lowered_item.endswith((" x", " y", " z")):
+            return f"{base_id}-mega-{lowered_item[-1]}"
         return f"{base_id}-mega"
     return base_id
 
@@ -156,14 +155,15 @@ def render_showdown_text(decklist: list[dict[str, Any]]) -> str:
     return "\n\n".join(blocks)
 
 
-def _is_target_format(format_code: str, wanted: str) -> bool:
-    return format_code.strip().upper() == wanted.strip().upper()
+def _is_target_format(format_code: str, wanted: str | None) -> bool:
+    code = format_code.strip().upper()
+    return bool(re.fullmatch(r"M-[A-Z]", code)) if wanted is None else code == wanted.strip().upper()
 
 
 def list_tournaments(
     *,
     since_days: int = 30,
-    format_code: str = DEFAULT_FORMAT_CODE,
+    format_code: str | None = DEFAULT_FORMAT_CODE,
     min_players: int = 8,
     max_tournaments: int = 60,
     page_size: int = 50,
@@ -178,7 +178,7 @@ def list_tournaments(
     done client-side to be robust regardless of server-side format filtering.
     """
 
-    current_time = (now or datetime.now(UTC)).astimezone(UTC)
+    current_time = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)
     cutoff = current_time - timedelta(days=since_days)
     headers = _auth_headers()
     collected: list[Tournament] = []
@@ -189,7 +189,9 @@ def list_tournaments(
         if sleep is not None:
             kwargs["sleep"] = sleep
         rows = get_json(url, **kwargs)
-        if not isinstance(rows, list) or not rows:
+        if not isinstance(rows, list):
+            raise ValueError("Unexpected Limitless tournament listing response.")
+        if not rows:
             break
 
         crossed_window = False
@@ -198,10 +200,16 @@ def list_tournaments(
                 continue
             raw_date = str(row.get("date") or "")
             parsed_date = _parse_iso(raw_date)
-            if parsed_date is not None and parsed_date < cutoff:
+            if parsed_date is None or parsed_date > current_time:
+                continue
+            if parsed_date < cutoff:
                 crossed_window = True
                 continue
             if not _is_target_format(str(row.get("format") or ""), format_code):
+                continue
+            name = str(row.get("name") or "")
+            # Organizers can tag a restricted species pool with the standard regulation.
+            if re.search(r"\bmega(?: evolutions?)?[- ]only\b", name, re.IGNORECASE):
                 continue
             players = int(row.get("players") or 0)
             if players < min_players:
@@ -212,7 +220,7 @@ def list_tournaments(
             collected.append(
                 Tournament(
                     id=tournament_id,
-                    name=str(row.get("name") or tournament_id),
+                    name=name or tournament_id,
                     date=raw_date,
                     format=str(row.get("format") or ""),
                     players=players,
@@ -336,5 +344,5 @@ def _parse_iso(value: str) -> datetime | None:
     except ValueError:
         return None
     if parsed.tzinfo is None:
-        parsed = parsed.replace(tzinfo=UTC)
-    return parsed.astimezone(UTC)
+        parsed = parsed.replace(tzinfo=timezone.utc)
+    return parsed.astimezone(timezone.utc)

@@ -1,11 +1,11 @@
-"""Slot doctor: turn a diagnosed gap into concrete, Regulation M-A-legal fixes.
+"""Slot doctor: turn a diagnosed gap into concrete, fixes legal in the selected regulation.
 
 For each detected weakness (Trick Room exposure, no speed control vs Tailwind, no
 anti-setup tools, or a heavy defensive type hole) the doctor proposes:
 
-* **move swaps** — a move an existing member can *legally* learn (drawn from its M-A move
+* **move swaps** — a move an existing member can *legally* learn (drawn from its regulation move
   pool) to patch the gap, and
-* **replacements** — curated specialist species, always filtered through ``ELIGIBLE_SPECIES``
+* **replacements** — curated specialist species, filtered through the selected regulation
   so a suggestion can never be illegal.
 
 This runs on demand (its own endpoint), not on the analysis hot path, because the move-pool
@@ -16,19 +16,18 @@ stat formula, and the type chart so its reads match the rest of the app.
 from __future__ import annotations
 
 from .analyzer import _normalized_member_stats, _resolve_members
-from .champions_m_a_data import ELIGIBLE_SPECIES
 from .champions_m_a_moves import get_allowed_moves_for_species
 from .data import CachedPokeApiClient, MetadataProvider
 from .models import TYPE_ORDER, TeamMember
 from .regulations import (
     DEFAULT_REGULATION_ID,
+    get_regulation,
     resolve_builder_option_source_species_name,
+    resolve_regulation_species_name,
 )
 from .showdown import parse_showdown_team
 from .typechart import defensive_multiplier
 
-
-_ELIGIBLE = set(ELIGIBLE_SPECIES)
 
 _TR_COUNTER_MOVES = {"taunt", "encore", "imprison", "trick-room", "fake-out", "wide-guard", "quash"}
 _SPEED_CONTROL_MOVES = {"tailwind", "trick-room", "thunder-wave", "icy-wind", "electroweb", "sticky-web", "nuzzle", "glare"}
@@ -58,15 +57,16 @@ def _display_move(api_name: str) -> str:
     return api_name.replace("-", " ").title()
 
 
-def _legal_pool(species: str, cache: dict[str, dict[str, str]]) -> dict[str, str]:
-    """Normalized api-name -> display-name of a species' legal M-A move pool (cached)."""
+def _legal_pool(species: str, regulation_id: str, cache: dict[str, dict[str, str]]) -> dict[str, str]:
+    """Normalized api-name -> display-name of a species' legal move pool (cached)."""
     if species in cache:
         return cache[species]
     pool: dict[str, str] = {}
     try:
-        source = resolve_builder_option_source_species_name(species)
-        pool = {_norm(move): move for move in get_allowed_moves_for_species(source)}
-    except Exception:  # pragma: no cover - defensive: skip unresolvable pools
+        canonical = resolve_regulation_species_name(species, regulation_id) or species
+        source = resolve_builder_option_source_species_name(canonical)
+        pool = {_norm(move): move for move in get_allowed_moves_for_species(source, regulation_id)}
+    except (ConnectionError, LookupError):
         pool = {}
     cache[species] = pool
     return pool
@@ -77,6 +77,7 @@ def _build_move_swaps(
     patch_moves: tuple[str, ...],
     speeds: dict[str, int],
     pool_cache: dict[str, dict[str, str]],
+    regulation_id: str,
     limit: int = 2,
 ) -> list[dict[str, str]]:
     swaps: list[dict[str, str]] = []
@@ -89,7 +90,7 @@ def _build_move_swaps(
                 continue
             if any(move.api_name == patch for move in member.move_data):
                 continue
-            pool = _legal_pool(member.pokemon_set.species, pool_cache)
+            pool = _legal_pool(member.pokemon_set.species, regulation_id, pool_cache)
             if patch in pool:
                 candidates.append((name, _display_move(patch)))
         if not candidates:
@@ -110,10 +111,10 @@ def _build_move_swaps(
     return swaps
 
 
-def _curated_replacements(gap_id: str, team_species_lower: set[str], reason: str) -> list[dict[str, object]]:
+def _curated_replacements(gap_id: str, team_species_lower: set[str], eligible_species: tuple[str, ...], reason: str) -> list[dict[str, object]]:
     out: list[dict[str, object]] = []
     for species in _GAP_SPECIALISTS.get(gap_id, ()):  # already eligible base names
-        if species not in _ELIGIBLE:
+        if species not in eligible_species:
             continue
         if species.lower() in team_species_lower:
             continue
@@ -128,6 +129,7 @@ def analyze_slots(
     metadata_provider: MetadataProvider | None = None,
     regulation_id: str | None = DEFAULT_REGULATION_ID,
 ) -> dict[str, object]:
+    regulation = get_regulation(regulation_id or DEFAULT_REGULATION_ID)
     provider = metadata_provider or CachedPokeApiClient()
     team_sets = parse_showdown_team(team_text)
     if not team_sets:
@@ -186,9 +188,9 @@ def analyze_slots(
                     f"{fast_count} fast members with no Taunt, Fake Out, priority, or Trick Room of your own — "
                     "you get flipped under Trick Room."
                 ),
-                "move_swaps": _build_move_swaps(members, _TR_PATCH, speeds, pool_cache),
+                "move_swaps": _build_move_swaps(members, _TR_PATCH, speeds, pool_cache, regulation.id),
                 "replacements": _curated_replacements(
-                    "trick_room", team_species_lower, "Brings fast Taunt / Fake Out disruption versus Trick Room."
+                    "trick_room", team_species_lower, regulation.eligible_species, "Brings fast Taunt / Fake Out disruption versus Trick Room."
                 ),
             }
         )
@@ -204,9 +206,9 @@ def analyze_slots(
                 "id": "tailwind",
                 "label": "No answer to Tailwind",
                 "problem": "No speed control or priority, and few fast members — opposing Tailwind simply outruns you.",
-                "move_swaps": _build_move_swaps(members, _TAILWIND_PATCH, speeds, pool_cache),
+                "move_swaps": _build_move_swaps(members, _TAILWIND_PATCH, speeds, pool_cache, regulation.id),
                 "replacements": _curated_replacements(
-                    "tailwind", team_species_lower, "Adds your own Tailwind or speed control."
+                    "tailwind", team_species_lower, regulation.eligible_species, "Adds your own Tailwind or speed control."
                 ),
             }
         )
@@ -218,18 +220,15 @@ def analyze_slots(
                 "id": "setup",
                 "label": "Vulnerable to setup",
                 "problem": "No Taunt, Haze, Clear Smog, Encore, or phazing — opposing setup sweepers can snowball.",
-                "move_swaps": _build_move_swaps(members, _SETUP_PATCH, speeds, pool_cache),
+                "move_swaps": _build_move_swaps(members, _SETUP_PATCH, speeds, pool_cache, regulation.id),
                 "replacements": _curated_replacements(
-                    "setup", team_species_lower, "Brings Taunt / Intimidate to deny setup."
+                    "setup", team_species_lower, regulation.eligible_species, "Brings Taunt / Intimidate to deny setup."
                 ),
             }
         )
 
     gaps = gaps[:3]
-    note = (
-        "Every suggested move is drawn from the member's legal Regulation M-A pool and every "
-        "replacement is an eligible species, so all fixes are legal."
-    )
+    note = f"Suggested moves and replacement species are eligible in {regulation.display_name}."
     return {
         "ok": True,
         "team": [m.pokemon_set.display_name for m in members],

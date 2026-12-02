@@ -2,7 +2,9 @@
 
 This project parses Pokemon Showdown team imports and summarizes a team's structure as both a readable report and a fixed-length numeric vector.
 
-It is scoped to Pokemon Champions and ships with an official, data-first regulation catalog that is toggleable across rulesets. Two official regulations are supported — Regulation Set M-A and Regulation Set M-B (M-B is additive over M-A and is the current default) — and teams are validated against the selected ruleset before analysis begins, including Champions-specific species, items, Mega Evolution constraints, and reduced move lists. Adding a future regulation is a self-contained data drop (see [Adding a regulation](#adding-a-regulation)).
+The analyzer supports Pokémon Champions doubles under Regulation Sets M-A, M-B and M-C. The web app opens M-C and checks species, items, Mega Stones and moves against the selected regulation.
+
+**Ranked Battles on December 1, 2026.** M-C runs through December 2 at 01:59 UTC. M-D begins one minute later, at 4 p.m. on December 1 in Hawaiʻi. Pokémon has announced Heatran, Dondozo, Tatsugiri and two new Mega Evolutions for M-D. Its full eligibility list is pending, so M-C is the latest selectable ruleset. [Official M-C rules](https://news.pokemon-home.com/en/page/816.html) · [Official M-D announcement](https://news.pokemon-home.com/en/page/878.html)
 
 ## Release Status
 
@@ -83,7 +85,7 @@ It is scoped to Pokemon Champions and ships with an official, data-first regulat
 - A separate team-package view that breaks identity into broad style, mode packages, and win-condition packages so the dashboard can show both the primary archetype and the shell pieces driving it
 - Matchup predictions showing which broad team styles the current team is likely favored into or uncomfortable into, calibrated with Champions M-A pressure patterns such as Tailwind offense, rain or sand pressure, and hybrid Tailroom shells, with contextual reasons split into "why you have play" and "why this is dangerous" (a clearly-negative matchup always states the danger, not just the mitigation), plus a per-section confidence label so heuristic scores are not mistaken for precise win-rate predictions
 - Regulation M-A mode labels and a second, tournament-calibrated mode matchup layer covering the analyzer's full current mode-shell set: Tailwind, Trick Room, Semiroom, Tailroom, Dual Mode, weather shells, terrain shells, and the main weather-speed / weather-room hybrids
-- A separate weighted meta-analysis layer that reweights those mode matchups by current Regulation M-A tournament results, then reports the team's overall standing plus a board of concrete high-performing teams with their defining cores, repeated key Pokemon, contextual row reasons, and optional hosted runtime refreshes from a curated meta snapshot feed
+- A separate weighted meta-analysis layer that reweights those mode matchups by tournament results for the displayed board, then reports the team's overall standing plus a board of concrete high-performing teams with their defining cores, repeated key Pokemon, contextual row reasons, and optional hosted runtime refreshes from a curated meta snapshot feed
 - Each board row now also carries a dual-type target-answer summary plus lightweight interaction tags, so the meta board can distinguish between generic type pressure and broader answers like redirection counterplay, setup denial, spread control, or ability-aware lines
 - A pilot-difficulty estimate with a score and beginner-readable heuristics that explain both what raises the execution load and what makes the team more forgiving
 - A dedicated builder-guidance layer that flags obvious structural issues for newer players, such as support overload, Choice-item move conflicts, missing speed control, or other common support holes
@@ -110,10 +112,10 @@ JSON output:
 python -m pokemon_team_analyzer examples/sample_team.txt --json
 ```
 
-You can also choose a regulation explicitly:
+To analyze a team under Regulation M-C, pass its catalog ID.
 
 ```bash
-python -m pokemon_team_analyzer examples/sample_team.txt --regulation champions_regulation_m_a
+python -m pokemon_team_analyzer examples/sample_team.txt --regulation champions_regulation_m_c
 ```
 
 Additional legal Champions M-A example teams are included under `examples/realistic_sand_team.txt`, `examples/realistic_hyper_offense_team.txt`, `examples/realistic_trick_room_team.txt`, `examples/realistic_perish_trap_team.txt`, `examples/realistic_grassy_terrain_team.txt`, `examples/realistic_misty_terrain_team.txt`, `examples/realistic_sand_room_team.txt`, `examples/realistic_snow_room_team.txt`, `examples/realistic_sun_tailroom_team.txt`, `examples/championsmeta_master_ball_ready_team.txt`, `examples/championsmeta_mega_scizor_team.txt`, and `examples/incoherent_stress_test_team.txt`.
@@ -252,17 +254,17 @@ Local development and deployment notes:
 
 The meta board is refreshed by a **scheduled GitHub Action**, not by an in-request Vercel cron. The heavy work (scraping/ingesting, usage stats, discovery, reconciliation, validation) runs in a full Python runtime with real retries and readable logs; Vercel just serves the result.
 
-How it flows (`.github/workflows/meta-refresh.yml`, daily + manual `workflow_dispatch`):
+How it flows (`.github/workflows/meta-refresh.yml`, daily at 09:07 UTC, on pipeline changes and by manual dispatch):
 
-1. Runs `python -m pokemon_team_analyzer.meta_ingest --since 30 --write`, building and validating the board from real tournament data (see "Meta ingestion" below).
-2. **Commits** the refreshed `web/public/meta-snapshots.json` to the repo (git-history provenance; no secret needed beyond the workflow's `GITHUB_TOKEN`).
+1. Discovers Champions formats with grassroots or official tournaments in the past seven days. It builds a separate board for each, including a new regulation when tournament results appear. Manual runs can target a single format. Tournament-board ingestion is independent of support for team legality in the builder.
+2. Updates the selected board in `web/public/meta-snapshots.json` and commits the change. Archived boards retain their original contents and dates.
 3. **POSTs** the validated feed to the secured `POST /api/meta-snapshot/publish` route, which authorizes (`Authorization: Bearer <secret>`), re-validates against `metaSnapshotFeedSchema`, and upserts it into the published board.
-4. `GET /api/meta-snapshot` then serves the latest published snapshot, and the analyzer reads it when `POKEMON_ANALYZER_META_SNAPSHOT_URL` points at that route.
+4. `GET /api/meta-snapshot?regulationId=champions_regulation_m_c` serves the board for the requested regulation. The frontend serves the freshest available board for the requested format from the database or the bundled snapshot. The Python service can read this route via `POKEMON_ANALYZER_META_SNAPSHOT_URL`. Source checkouts can read newer formats directly from the bundled snapshot.
 
-Required GitHub repository secrets (the Action degrades gracefully without them — the repo-commit half always runs; the DB-publish half activates only when both are set):
+GitHub repository secrets for optional database publishing:
 
 - `META_SNAPSHOT_PUBLISH_URL` — e.g. `https://your-frontend-domain/api/meta-snapshot/publish`
-- `META_SNAPSHOT_REFRESH_SECRET` (or `CRON_SECRET`) — must match the value the frontend project uses for `isMetaSnapshotRefreshAuthorized`
+- `META_SNAPSHOT_REFRESH_SECRET` — must match the publish secret configured on the frontend
 - `LIMITLESS_API_KEY` — optional; raises Limitless rate limits
 
 > The legacy in-request `/api/meta-snapshot/refresh` and `/api/meta-snapshot/deep-refresh` routes — and the ~2,100-line request-path scraping module (`live-meta-ingestion.ts`) that backed them — have been **removed**. All ingestion now happens in the scheduled Action; Vercel only serves (`GET /api/meta-snapshot`) and stores (`POST /api/meta-snapshot/publish`).
@@ -272,17 +274,17 @@ Required GitHub repository secrets (the Action degrades gracefully without them 
 `pokemon_team_analyzer.meta_ingest` builds the meta board from **real tournament data** instead of the curated in-repo shells. It runs outside the Vercel request path (locally, and in the scheduled GitHub Action above) so it gets full Python, real retries, and readable logs.
 
 ```bash
-python -m pokemon_team_analyzer.meta_ingest --since 30 --report
+python -m pokemon_team_analyzer.meta_ingest --format-code M-C --regulation champions_regulation_m_c --since 30 --report
 # or, equivalently:
-python scripts/build_meta_snapshot.py --since 30 --report
+python scripts/build_meta_snapshot.py --format-code M-C --regulation champions_regulation_m_c --since 30 --report
 ```
 
 What it does:
 
-- **Two roster sources.** *Official results* come from **limitlessvgc.com** (Regionals, Internationals, Special Events, Players Cup, Worlds — filtered to `data-format="m-a"`, tier read from the event name, top-finisher team lists parsed from each standings page). *Grassroots/online* events come from the **Limitless tournament API** (`play.limitlesstcg.com/api`, `format == "M-A"`, full structured decklists per player; set `LIMITLESS_API_KEY` to raise rate limits). Official events are *not* on the grassroots platform, hence the dedicated source.
+- **Two roster sources.** *Official results* come from **limitlessvgc.com** (Regionals, Internationals, Special Events, Players Cup, Worlds — filtered to the requested `data-format`, tier read from the event name, top-finisher team lists parsed from each standings page). *Grassroots/online* events come from the **Limitless tournament API** (`play.limitlesstcg.com/api`, filtered by format code, full structured decklists per player; set `LIMITLESS_API_KEY` to raise rate limits). Official events are *not* on the grassroots platform, hence the dedicated source.
 - **Usage weighted toward the biggest events and deepest runs.** The headline `commonMetaPokemon[].metaShare` is a **weighted** usage: each team contributes `tier_weight(tournament) × placement_weight(placing)`, so official events dominate online ones (even a mid-size Regional outweighs the 6,000-player online Grand Champions Festival) and top-cut runs count more than early exits. The raw share-of-teams is retained alongside as `usagePercent` (and used for reconciliation). Because the authoritative official source reports **base species only** (no items, so no observable mega form), all tokens are collapsed to a base species — e.g. `charizard-mega-y` → `charizard` — which is honest and prevents a Pokémon splitting across two tokens.
 - **Automatic shell discovery, weighted by official top-cut teams.** Teams are clustered into representative `tournamentTeamSnapshots` using modes/archetypes inferred from each decklist (weather abilities, Trick Room / Tailwind, the offensive-support move mix). The deepest finishers at official events are pulled in with full decklists from their `limitlessvgc.com/teams/{id}` pages, and every team is weighted by the same `tier × placement` factor — so the teams list is dominated by the shells that actually win Regionals/Specials and get netdecked to ladder and smaller events, not by whatever was spammed at a small online weekly. Each shell records its best official result (e.g. "Regional winner", "Special Event top-4 finish"), with official events leading its provenance. Shells carrying two or more mega stones are tagged `dual_mode` (only one mega is legal per battle) and have their `key_cores` rebuilt so each mega anchors its own core with its top support.
-- **Multi-source reconciliation** — raw usage is cross-checked (base-normalized) against Pikalytics and Pokémon Zone (best-effort; bot-protected, often 403s). Disagreements and unavailable sources are flagged in the run report and the published `notes`; the run never aborts because a secondary source is down.
+- **Multi-source reconciliation** — raw usage is cross-checked (base-normalized) against the matching Pikalytics format and, for M-A, Pokémon Zone. Disagreements and unavailable sources are flagged in the run report and the published `notes`; the run never aborts because a secondary source is down.
 - **Schema-gated** — the assembled feed is validated against the same contract the web app enforces (`web/src/lib/meta-snapshots.ts`) before anything is written. Provenance records the official events weighted in (name/tier/players/url) and the per-tier team breakdown.
 
 Useful flags: `--since DAYS` (grassroots window), `--officials-since DAYS` (official-event window, default 60), `--min-players N`, `--max-tournaments N`, `--no-officials`, `--no-secondary`, `--report`, `--write` (write `web/public/meta-snapshots.json` instead of the scratch `build/meta-snapshots.json`), `--publish-url URL` (POST the validated feed to a `/api/meta-snapshot/publish` route; auth via `META_SNAPSHOT_REFRESH_SECRET`/`CRON_SECRET`).
@@ -565,12 +567,12 @@ The analyzer is intentionally deterministic. It does not use machine learning or
 
 - Regulation legality data is built from official Champions regulation materials.
 - Species and move metadata come from PokeAPI and are cached locally.
-- Champions-specific reduced movelists are fetched from Serebii's Champions Pokedex pages and cached locally.
+- M-C move legality uses a bundled snapshot of the Champions learnsets for all 264 eligible species and forms. [Pokémon Showdown data revision](https://github.com/smogon/pokemon-showdown/blob/d3de52a17868aa22e6f5af251a68b86f573b75b1/data/mods/champions/learnsets.ts)
 - Tournament mode calibration data is curated statically in-repo so analysis does not depend on live scraping at runtime.
 
 If a team is illegal for the selected Champions regulation, analysis stops early and the CLI returns the legality issues instead of attempting metadata lookups.
 
-Move legality uses the reduced Champions movepools rather than the full mainline learnsets. On first use, the analyzer fetches the relevant Champions move tables from the Champions Pokedex pages on Serebii and stores a local cache under `~/.cache/pokemon_team_analyzer/champions_m_a_moves_cache.json`.
+M-C move checks work offline. For M-A and M-B, the analyzer reads the Champions move tables from Serebii and stores its local cache under `~/.cache/pokemon_team_analyzer/champions_m_a_moves_cache.json`.
 
 ## Built-in Regulations
 
@@ -579,20 +581,21 @@ Use the regulation catalog from Python when you want regulation metadata or a le
 ```python
 from pokemon_team_analyzer import get_regulation, regulation_catalog_as_dict, validate_team_legality_text
 
-catalog = regulation_catalog_as_dict(include_team_text=False)
-regulation = get_regulation("champions_regulation_m_a")
-legality = validate_team_legality_text(open("examples/sample_team.txt", "r", encoding="utf-8").read())
+catalog = regulation_catalog_as_dict(include_rules=True)
+regulation = get_regulation("champions_regulation_m_c")
+with open("examples/sample_team.txt", encoding="utf-8") as team_file:
+    legality = validate_team_legality_text(team_file.read(), regulation_id=regulation.id)
 ```
 
-Two built-in regulations ship today: `champions_regulation_m_a` and `champions_regulation_m_b`. Each models the official Pokemon Champions rules surfaced by the official regulation announcement, the official eligible-Pokemon page, and the published held-item list. M-B is additive over M-A (the full M-A pool plus the M-B species, Mega Evolutions, and held items). The built-in catalog exposes each regulation's eligible species list, allowed held items, allowed Mega Evolutions, required Mega stones, and the duplicate clauses in a JSON-friendly shape. The catalog's `default_regulation_id` (the regulation the web app loads first) is `champions_regulation_m_b`, while `DEFAULT_REGULATION_ID` — the engine's fallback used when a call omits a regulation — stays `champions_regulation_m_a`.
+Pass `include_rules=True` to include the eligible species and forms, items, Mega Evolutions and required stones. The CLI and HTTP catalog payloads also expose `default_regulation_id`, currently `champions_regulation_m_c`. The Python and CLI fallback for calls that omit the regulation remains `champions_regulation_m_a` for compatibility.
 
 ### Adding a regulation
 
-Legality, Mega/stone resolution, and the catalog are compiled per regulation from each `RegulationEntry`, so a new regulation is a self-contained data drop:
+Each `RegulationEntry` defines the rules used by the legality checker and catalog.
 
 1. Add a data module (e.g. `pokemon_team_analyzer/champions_regulation_m_c_data.py`) defining the regulation's eligible species, allowed held items, allowed Mega Evolutions, and the `MEGA_STONE_TO_BASE_SPECIES` / `MEGA_STONE_TO_MEGA_NAME` maps. Model it as a prior regulation plus a delta to avoid duplication, as `champions_regulation_m_b_data.py` does.
 2. Append one `RegulationEntry` to `_BUILTIN_REGULATIONS` in `pokemon_team_analyzer/regulations.py`, passing those maps plus an optional `stat_overrides` table if the regulation rebalances any species' base stats.
 3. To make it the default the UI loads, point `CATALOG_DEFAULT_REGULATION_ID` at it. The web regulation toggle, builder, and analysis panels populate from the catalog automatically; regenerate `web/src/lib/fallback-regulation-catalog.json` with `python -m pokemon_team_analyzer --catalog-json --include-rules`.
-4. The meta board is optional and self-healing. A brand-new regulation with no tournament data can borrow the board of the regulation it extends by adding it to `_META_BOARD_FALLBACK_REGULATION_ID` in `pokemon_team_analyzer/meta_snapshots.py` — it then shows that field as a disclosed proxy while teams are still evaluated under the new regulation's legality (this is how M-B shows the M-A field today). Add a build step to `.github/workflows/meta-refresh.yml` (`python -m pokemon_team_analyzer.meta_ingest --format-code <LIMITLESS_CODE> --regulation <regulation_id> --publish-url … --skip-if-empty`) to ingest the regulation's own results as they appear; `--skip-if-empty` keeps that a no-op until they do. The runtime hand-off is automatic: once the regulation's published board reaches the sample-size cutoff (default 30 sampled teams, tune with `POKEMON_ANALYZER_META_BOARD_MIN_SAMPLE`), the analyzer serves its own board and the proxy disclosure drops — no code change or fallback-entry removal needed.
+4. Add the new format to the manual refresh choices. The schedule discovers Champions formats from tournament listings in the past seven days and keeps separate boards for overlapping formats. Configure a predecessor in `_META_BOARD_FALLBACK_REGULATION_ID` if needed. Below the default threshold of 30 sampled teams, the analyzer identifies the earlier board it uses. `POKEMON_ANALYZER_META_BOARD_MIN_SAMPLE` controls the threshold.
 
 The analyzer fetches Pokemon and move metadata from PokeAPI on first use and stores a trimmed local cache in `~/.cache/pokemon_team_analyzer/pokeapi_cache.json`.

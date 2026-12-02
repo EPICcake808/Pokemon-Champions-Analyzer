@@ -4,6 +4,8 @@ import json
 import re
 import ssl
 import unicodedata
+from functools import lru_cache
+from importlib.resources import files
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
@@ -12,9 +14,6 @@ import certifi
 from bs4 import BeautifulSoup
 
 from .cache_paths import resolve_cache_path
-# M-B's eligible-species tuple is the union of every regulation's pool (M-A + the M-B
-# additions), so form expansion / page caching covers newer species too. The data module
-# depends only on M-A data, so this import introduces no cycle.
 from .champions_regulation_m_b_data import ELIGIBLE_SPECIES as _ALL_ELIGIBLE_SPECIES
 
 
@@ -102,7 +101,18 @@ class CachedChampionsMoveListProvider:
 _DEFAULT_MOVE_PROVIDER = CachedChampionsMoveListProvider()
 
 
-def get_allowed_moves_for_species(species_name: str) -> tuple[str, ...]:
+@lru_cache(maxsize=1)
+def _m_c_learnsets() -> dict[str, tuple[str, ...]]:
+    resource = files("pokemon_team_analyzer").joinpath("champions_m_c_learnsets.json")
+    return {species: tuple(moves) for species, moves in json.loads(resource.read_text(encoding="utf-8")).items()}
+
+
+def get_allowed_moves_for_species(species_name: str, regulation_id: str | None = None) -> tuple[str, ...]:
+    if regulation_id == "champions_regulation_m_c":
+        try:
+            return _m_c_learnsets()[species_name]
+        except KeyError as error:
+            raise LookupError(f"No Regulation M-C learnset for '{species_name}'.") from error
     return _DEFAULT_MOVE_PROVIDER.get_allowed_moves(species_name)
 
 

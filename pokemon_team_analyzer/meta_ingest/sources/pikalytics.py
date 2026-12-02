@@ -15,11 +15,10 @@ import re
 
 from bs4 import BeautifulSoup
 
+from .. import DEFAULT_FORMAT_CODE
 from ..http import HttpError, get_text
 from . import SourceUsage
 
-FORMAT_SLUG = "gen9championsvgc2026regma"
-PROVENANCE_URL = f"https://www.pikalytics.com/pokedex/{FORMAT_SLUG}"
 _PERCENT_PATTERN = re.compile(r"(\d+(?:\.\d+)?)\s*%")
 
 
@@ -52,14 +51,16 @@ def parse_usage_html(html: str) -> dict[str, float]:
     return token_pct
 
 
-def fetch_usage(*, sleep=None) -> SourceUsage:
+def fetch_usage(*, format_code: str = DEFAULT_FORMAT_CODE, sleep=None) -> SourceUsage:
+    format_slug = "gen9championsvgc2026reg" + format_code.lower().replace("-", "")
+    url = f"https://www.pikalytics.com/pokedex/{format_slug}"
     kwargs = {} if sleep is None else {"sleep": sleep}
     try:
-        html = get_text(PROVENANCE_URL, **kwargs)
+        html = get_text(url, **kwargs)
     except HttpError as error:
         return SourceUsage(
             name="Pikalytics",
-            provenance_url=PROVENANCE_URL,
+            provenance_url=url,
             available=False,
             note=f"fetch failed: {error.reason}",
         )
@@ -68,14 +69,14 @@ def fetch_usage(*, sleep=None) -> SourceUsage:
     if not token_pct:
         return SourceUsage(
             name="Pikalytics",
-            provenance_url=PROVENANCE_URL,
+            provenance_url=url,
             available=False,
             note="no usage rows found in page markup",
         )
 
     return SourceUsage(
         name="Pikalytics",
-        provenance_url=PROVENANCE_URL,
+        provenance_url=url,
         available=True,
         token_pct=token_pct,
         note=f"parsed {len(token_pct)} leaderboard rows",

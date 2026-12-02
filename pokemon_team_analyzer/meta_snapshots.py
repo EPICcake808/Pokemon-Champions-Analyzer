@@ -4,7 +4,8 @@ import json
 import os
 import re
 import time
-from datetime import UTC, datetime
+from datetime import datetime, timezone
+from pathlib import Path
 from typing import Any, cast
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 from urllib.request import Request, urlopen
@@ -19,6 +20,8 @@ from .regulations import DEFAULT_REGULATION_ID, get_regulation
 
 
 _SNAPSHOT_CACHE: dict[str, dict[str, object]] = {}
+_REPO_BOARD_PATH = Path(os.getenv("POKEMON_ANALYZER_REPO_ROOT") or Path(__file__).resolve().parents[1]) / "web/public/meta-snapshots.json"
+
 
 BUILT_IN_META_SNAPSHOT_SOURCE_LABEL = "Pokemon Champions Analyzer built-in Regulation M-A meta board"
 BUILT_IN_META_SNAPSHOT_NOTES = (
@@ -28,8 +31,8 @@ BUILT_IN_META_SNAPSHOT_NOTES = (
 
 
 RUNTIME_USAGE_METHODOLOGY = (
-    "Live overall usage from real tournament team lists: each Pokemon's share is the "
-    "percentage of sampled Regulation M-A teams running it, cross-checked across sources."
+    "Tournament usage measures how often a Pokémon appeared on sampled teams, "
+    "weighted by event tier and placement."
 )
 
 
@@ -40,6 +43,7 @@ RUNTIME_USAGE_METHODOLOGY = (
 # an entry to force a regulation onto its own board regardless of sample size.
 _META_BOARD_FALLBACK_REGULATION_ID: dict[str, str] = {
     "champions_regulation_m_b": DEFAULT_REGULATION_ID,
+    "champions_regulation_m_c": "champions_regulation_m_b",
 }
 
 # Minimum sampled-team count before a regulation switches from its proxy to its own board.
@@ -60,10 +64,7 @@ def _meta_board_proxy_min_sample_size() -> int:
 
 def _own_board_sample_size(regulation_id: str) -> int:
     """Sampled-team count of a regulation's *own* published board (0 if it has none)."""
-    base_url = os.getenv("POKEMON_ANALYZER_META_SNAPSHOT_URL", "").strip()
-    if not base_url:
-        return 0
-    entry = _runtime_board_cache_entry(regulation_id, base_url)
+    entry = _board_entry(regulation_id)
     if not entry:
         return 0
     provenance = entry.get("provenance")
@@ -81,9 +82,9 @@ def resolve_board_regulation_id(regulation_id: str | None) -> str:
     fallback = _META_BOARD_FALLBACK_REGULATION_ID.get(resolved)
     if fallback is None:
         return resolved
-    if _own_board_sample_size(resolved) >= _meta_board_proxy_min_sample_size():
+    if _own_board_sample_size(resolved) >= max(1, _meta_board_proxy_min_sample_size()):
         return resolved
-    return fallback
+    return resolve_board_regulation_id(fallback)
 
 
 def _regulation_label(regulation_id: str) -> str:
@@ -169,12 +170,8 @@ def get_tournament_meta_provenance(
 
     resolved_regulation_id = regulation_id or DEFAULT_REGULATION_ID
     board_regulation_id = resolve_board_regulation_id(resolved_regulation_id)
-    base_url = os.getenv("POKEMON_ANALYZER_META_SNAPSHOT_URL", "").strip()
-    provenance: dict[str, object] | None = None
-    if base_url:
-        entry = _runtime_board_cache_entry(board_regulation_id, base_url)
-        if entry and entry.get("provenance"):
-            provenance = dict(cast(dict[str, object], entry["provenance"]))
+    entry = _board_entry(board_regulation_id)
+    provenance = dict(cast(dict[str, object], entry["provenance"])) if entry else None
     if provenance is None:
         provenance = _built_in_meta_provenance()
     if board_regulation_id != resolved_regulation_id:
@@ -185,14 +182,14 @@ def get_tournament_meta_provenance(
         provenance["proxy_source_regulation_id"] = board_regulation_id
         provenance["methodology"] = (
             f"{provenance.get('methodology', '')} Shown as the current proxy field for "
-            f"{target_label}: no dedicated board exists for it yet, so the latest {source_label} "
+            f"{target_label}: its own board has too few sampled teams, so the available {source_label} "
             f"results are displayed and your team is evaluated under {target_label}'s expanded legality."
         ).strip()
     return provenance
 
 
 def _isoformat_utc(moment: datetime | None = None) -> str:
-    resolved_moment = (moment or datetime.now(UTC)).astimezone(UTC)
+    resolved_moment = (moment or datetime.now(timezone.utc)).astimezone(timezone.utc)
     return resolved_moment.isoformat().replace("+00:00", "Z")
 
 
@@ -212,7 +209,7 @@ def build_built_in_meta_snapshot_document(
     updated_at: datetime | None = None,
 ) -> dict[str, object]:
     resolved_regulation_id = regulation_id or DEFAULT_REGULATION_ID
-    timestamp = _isoformat_utc(updated_at)
+    timestamp = _isoformat_utc(updated_at or datetime.fromisoformat(BUILT_IN_TOURNAMENT_META_AS_OF).replace(tzinfo=timezone.utc))
     return {
         "regulationId": resolved_regulation_id,
         "updatedAt": timestamp,
@@ -227,14 +224,13 @@ def build_built_in_meta_snapshot_feed(
     *,
     generated_at: datetime | None = None,
 ) -> dict[str, object]:
-    timestamp = generated_at or datetime.now(UTC)
+    timestamp = generated_at or datetime.now(timezone.utc)
     return {
         "version": 1,
         "generatedAt": _isoformat_utc(timestamp),
         "regulations": [
             build_built_in_meta_snapshot_document(
                 regulation_id,
-                updated_at=timestamp,
             )
         ],
     }
@@ -251,7 +247,7 @@ def _runtime_meta_snapshot_ttl_seconds() -> float:
 def _build_meta_snapshot_url(base_url: str, regulation_id: str) -> str:
     split_url = urlsplit(base_url)
     query_items = dict(parse_qsl(split_url.query, keep_blank_values=True))
-    query_items.setdefault("regulationId", regulation_id)
+    query_items["regulationId"] = regulation_id
     return urlunsplit(
         (
             split_url.scheme,
@@ -375,6 +371,10 @@ def _runtime_sample_size(payload: dict[str, Any]) -> int | None:
         sample_size = feed_provenance.get("sampleSize")
         if isinstance(sample_size, int) and not isinstance(sample_size, bool):
             return sample_size
+    for row in payload.get("commonMetaPokemon") or []:
+        sample_size = row.get("sampleSize") if isinstance(row, dict) else None
+        if isinstance(sample_size, int) and not isinstance(sample_size, bool):
+            return sample_size
     return None
 
 
@@ -382,19 +382,23 @@ def _fetch_runtime_tournament_team_snapshots(
     base_url: str,
     regulation_id: str,
 ) -> tuple[tuple[dict[str, object], ...], dict[str, object], tuple[dict[str, object], ...]]:
-    request = Request(
-        _build_meta_snapshot_url(base_url, regulation_id),
-        headers={
-            "Accept": "application/json",
-            "User-Agent": "pokemon-champions-analyzer/0.1",
-        },
-    )
-
-    with urlopen(request, timeout=5) as response:
-        payload = json.loads(response.read().decode("utf-8"))
+    from_file = base_url == str(_REPO_BOARD_PATH)
+    if from_file:
+        feed = json.loads(_REPO_BOARD_PATH.read_text(encoding="utf-8"))
+        payload = next((doc for doc in feed["regulations"] if doc["regulationId"] == regulation_id), None)
+    else:
+        request = Request(
+            _build_meta_snapshot_url(base_url, regulation_id),
+            headers={"Accept": "application/json", "User-Agent": "pokemon-champions-analyzer"},
+        )
+        with urlopen(request, timeout=5) as response:
+            payload = json.loads(response.read().decode("utf-8"))
 
     if not isinstance(payload, dict):
         raise ValueError("The runtime meta snapshot response must be a JSON object.")
+
+    if payload.get("regulationId", regulation_id) != regulation_id:
+        raise ValueError("The runtime meta snapshot belongs to a different regulation.")
 
     raw_snapshots = payload.get("tournamentTeamSnapshots")
     if not isinstance(raw_snapshots, list) or not raw_snapshots:
@@ -411,13 +415,16 @@ def _fetch_runtime_tournament_team_snapshots(
     sample_size = _runtime_sample_size(payload)
 
     updated_at = payload.get("updatedAt")
+    feed_provenance = payload.get("provenance")
+    latest_event = feed_provenance.get("latestTournamentDate") if isinstance(feed_provenance, dict) else None
     source_label = payload.get("sourceLabel")
     provenance: dict[str, object] = {
-        "as_of": str(updated_at) if isinstance(updated_at, str) and updated_at else BUILT_IN_TOURNAMENT_META_AS_OF,
+        "as_of": str(updated_at) if isinstance(updated_at, str) and updated_at else "",
+        "latest_tournament_date": latest_event if isinstance(latest_event, str) else None,
         "source_label": str(source_label) if isinstance(source_label, str) and source_label else "Live published meta snapshot",
         "sources": _runtime_provenance_sources(payload),
         "methodology": RUNTIME_USAGE_METHODOLOGY if usage_based else BUILT_IN_TOURNAMENT_META_METHODOLOGY,
-        "is_live": True,
+        "is_live": not from_file,
         "usage_based": usage_based,
         "sample_size": sample_size,
     }
@@ -445,7 +452,8 @@ def _runtime_board_cache_entry(regulation_id: str, base_url: str) -> dict[str, o
         )
     except Exception:
         if cached_entry and not cached_entry.get("failed"):
-            return cached_entry  # serve the last good board stale rather than dropping it
+            cached_entry["expires_at"] = now + _runtime_meta_snapshot_ttl_seconds()
+            return cached_entry
         _SNAPSHOT_CACHE[cache_key] = {
             "expires_at": now + _runtime_meta_snapshot_ttl_seconds(),
             "failed": True,
@@ -462,17 +470,40 @@ def _runtime_board_cache_entry(regulation_id: str, base_url: str) -> dict[str, o
     return entry
 
 
+def _board_entry(regulation_id: str) -> dict[str, object] | None:
+    url = os.getenv("POKEMON_ANALYZER_META_SNAPSHOT_URL", "").strip()
+    remote = _runtime_board_cache_entry(regulation_id, url) if url else None
+    if regulation_id == DEFAULT_REGULATION_ID or not _REPO_BOARD_PATH.is_file():
+        return remote
+    bundled = _runtime_board_cache_entry(regulation_id, str(_REPO_BOARD_PATH))
+    if not bundled or not remote:
+        return remote or bundled
+    # Prefer more recent tournament coverage. For equal coverage and legacy feeds
+    # without an event date, compare the document generation times.
+    local_date = cast(dict[str, object], bundled["provenance"]).get("latest_tournament_date")
+    remote_date = cast(dict[str, object], remote["provenance"]).get("latest_tournament_date")
+    if isinstance(local_date, str) and isinstance(remote_date, str) and local_date != remote_date:
+        return bundled if local_date > remote_date else remote
+
+    def timestamp(entry: dict[str, object]) -> float:
+        raw = cast(dict[str, object], entry["provenance"]).get("as_of")
+        try:
+            return datetime.fromisoformat(str(raw).replace("Z", "+00:00")).timestamp()
+        except (ValueError, OverflowError, OSError):
+            return float("-inf")
+
+    return bundled if timestamp(bundled) > timestamp(remote) else remote
+
+
 def get_tournament_team_snapshots(
     regulation_id: str | None = DEFAULT_REGULATION_ID,
 ) -> tuple[dict[str, object], ...]:
     # Serve the effective board for this regulation: its own once it has enough data, else the
     # board of the regulation it extends (proxy), else the built-in M-A board / empty.
     board_regulation_id = resolve_board_regulation_id(regulation_id)
-    base_url = os.getenv("POKEMON_ANALYZER_META_SNAPSHOT_URL", "").strip()
-    if base_url:
-        entry = _runtime_board_cache_entry(board_regulation_id, base_url)
-        if entry:
-            return cast(tuple[dict[str, object], ...], entry["snapshots"])
+    entry = _board_entry(board_regulation_id)
+    if entry:
+        return cast(tuple[dict[str, object], ...], entry["snapshots"])
     # No live feed (or it failed): only M-A has a built-in board to fall back to.
     if board_regulation_id == DEFAULT_REGULATION_ID:
         return BUILT_IN_TOURNAMENT_TEAM_SNAPSHOTS
@@ -491,11 +522,7 @@ def get_runtime_common_meta_pokemon(
     """
 
     board_regulation_id = resolve_board_regulation_id(regulation_id)
-    base_url = os.getenv("POKEMON_ANALYZER_META_SNAPSHOT_URL", "").strip()
-    if not base_url:
-        return ()
-
-    entry = _runtime_board_cache_entry(board_regulation_id, base_url)
+    entry = _board_entry(board_regulation_id)
     if not entry:
         return ()
     return cast(tuple[dict[str, object], ...], entry.get("common_meta", ()))

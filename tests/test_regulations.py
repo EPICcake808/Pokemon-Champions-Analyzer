@@ -17,6 +17,7 @@ from pokemon_team_analyzer.regulations import (
     DEFAULT_REGULATION_ID,
     IllegalTeamError,
     M_B_REGULATION_ID,
+    M_C_REGULATION_ID,
     get_regulation,
     regulation_catalog_as_dict,
     resolve_regulation_pokemon_set,
@@ -457,7 +458,7 @@ MOCK_ALLOWED_MOVES_BY_SPECIES = {
 }
 
 
-def fake_get_allowed_moves_for_species(species_name: str) -> tuple[str, ...]:
+def fake_get_allowed_moves_for_species(species_name: str, regulation_id: str | None = None) -> tuple[str, ...]:
     return MOCK_ALLOWED_MOVES_BY_SPECIES[species_name]
 
 
@@ -645,6 +646,40 @@ class ExplodingMetadataProvider:
 
 
 class RegulationTests(unittest.TestCase):
+    @patch("pokemon_team_analyzer.champions_m_a_moves._DEFAULT_MOVE_PROVIDER.get_allowed_moves",
+           side_effect=AssertionError("M-C should use its bundled learnset"))
+    def test_m_c_move_checks_cover_every_form_offline(self, _legacy_provider):
+        for species in get_regulation(M_C_REGULATION_ID).eligible_species:
+            with self.subTest(species=species):
+                self.assertTrue(get_allowed_moves_for_species(species, M_C_REGULATION_ID))
+
+        def legal(species):
+            return get_allowed_moves_for_species(species, M_C_REGULATION_ID)
+
+        self.assertIn("follow-me", legal("Indeedee (Female)"))
+        self.assertNotIn("follow-me", legal("Indeedee (Male)"))
+        self.assertIn("shift-gear", legal("Toxtricity (Amped Form)"))
+        self.assertNotIn("shift-gear", legal("Toxtricity (Low Key Form)"))
+        self.assertIn("slash", legal("Archaludon"))
+        self.assertNotIn("metal-burst", legal("Archaludon"))
+        self.assertNotIn("mirror-coat", legal("Archaludon"))
+        self.assertNotIn("pound", legal("Politoed"))
+        legality = validate_team_legality_text("Indeedee-F\n- Follow Me\n\nArchaludon\n- Mirror Coat", M_C_REGULATION_ID)
+        self.assertEqual([issue.value for issue in legality.issues if issue.code == "illegal_move"], ["Mirror Coat"])
+
+    @patch("pokemon_team_analyzer.regulations.get_allowed_moves_for_species", side_effect=fake_get_allowed_moves_for_species)
+    def test_stat_point_and_move_limits(self, _mock_moves: object) -> None:
+        member_text = "Incineroar @ Sitrus Berry"
+        for allocation in ("33 HP", "32 HP / 32 Atk / 3 Spe", "-1 Def", "12 Speed"):
+            with self.subTest(allocation=allocation):
+                text = LEGAL_MA_TEAM.replace(member_text, f"{member_text}\nEVs: {allocation}")
+                issues = validate_team_legality_text(text).issues
+                self.assertEqual([(issue.code, issue.team_slot) for issue in issues], [("invalid_stat_points", 1)])
+        legal_text = LEGAL_MA_TEAM.replace(member_text, f"{member_text}\nEVs: 32 HP / 32 Atk / 2 Spe")
+        self.assertTrue(validate_team_legality_text(legal_text).is_legal)
+        issues = validate_team_legality_text(legal_text.replace("- Fake Out", "- Fake Out\n- Fake Out", 1)).issues
+        self.assertEqual({issue.code for issue in issues}, {"invalid_move_count", "duplicate_move"})
+
     @patch("pokemon_team_analyzer.regulations.get_allowed_moves_for_species", side_effect=fake_get_allowed_moves_for_species)
     def test_regulation_catalog_is_web_serializable(self, _mock_get_allowed_moves: object) -> None:
         payload = regulation_catalog_as_dict(include_team_text=False)
@@ -666,12 +701,36 @@ class RegulationTests(unittest.TestCase):
         payload = json.loads(stdout.getvalue())
 
         self.assertEqual(exit_code, 0)
-        # The UI loads the catalog default (M-B), while the engine fallback stays M-A.
+        # The UI loads the catalog default (M-C), while the engine fallback stays M-A.
         self.assertEqual(payload["default_regulation_id"], CATALOG_DEFAULT_REGULATION_ID)
         catalog_ids = [regulation["id"] for regulation in payload["regulations"]]
         self.assertIn(DEFAULT_REGULATION_ID, catalog_ids)
         self.assertIn(M_B_REGULATION_ID, catalog_ids)
         self.assertIn("display_name", payload["regulations"][0])
+
+    def test_m_c_catalog_and_showdown_forms(self) -> None:
+        current = get_regulation(M_C_REGULATION_ID)
+        previous = get_regulation(M_B_REGULATION_ID)
+        self.assertEqual(CATALOG_DEFAULT_REGULATION_ID, current.id)
+        self.assertTrue(set(previous.eligible_species).issubset(current.eligible_species))
+        self.assertEqual(set(current.allowed_mega_evolutions) - set(previous.allowed_mega_evolutions), {
+            "Mega Absol Z", "Mega Salamence", "Mega Garchomp Z",
+            "Mega Lucario Z", "Mega Golisopod", "Mega Baxcalibur",
+        })
+        for alias, name in {
+            "Toxtricity": "Toxtricity (Amped Form)", "Toxtricity-Low-Key": "Toxtricity (Low Key Form)",
+            "Squawkabilly-White": "Squawkabilly (White Plumage)", "Indeedee-F": "Indeedee (Female)",
+            "Persian-Alola": "Persian (Alolan Form)", "Lucario-Mega-Z": "Mega Lucario Z",
+        }.items():
+            with self.subTest(alias=alias):
+                self.assertEqual(resolve_regulation_species_name(alias, current.id), name)
+                self.assertIsNone(resolve_regulation_species_name(alias, previous.id))
+                self.assertEqual(parse_showdown_team(f"{name}\n- Protect")[0].species, name)
+        imported = parse_showdown_team("Cat (Persian-Alola) (F)\n- Protect")[0]
+        self.assertEqual(resolve_regulation_species_name(imported.species, current.id), "Persian (Alolan Form)")
+        member = parse_showdown_team("Garchomp @ Garchompite Z\n- Protect")[0]
+        self.assertEqual(resolve_regulation_pokemon_set(member, current.id).species, "Mega Garchomp Z")
+        self.assertEqual(pokemon_name_candidates("Mega Garchomp Z")[0], "garchomp-mega-z")
 
     def test_regulation_m_b_is_a_superset_of_m_a(self) -> None:
         m_a = get_regulation(DEFAULT_REGULATION_ID)
@@ -685,16 +744,16 @@ class RegulationTests(unittest.TestCase):
         self.assertEqual(len(m_b.allowed_mega_evolutions) - len(m_a.allowed_mega_evolutions), 16)
         self.assertEqual(len(m_b.allowed_held_items) - len(m_a.allowed_held_items), 15 + 16)
 
-    @patch("pokemon_team_analyzer.regulations.get_allowed_moves_for_species", side_effect=lambda name: ())
+    @patch("pokemon_team_analyzer.regulations.get_allowed_moves_for_species", return_value=("protect",))
     def test_new_m_b_species_legal_in_m_b_only(self, _mock_moves: object) -> None:
         # Gholdengo is eligible in M-B but not M-A.
         team = [
-            PokemonSet(species="Gholdengo", moves=[]),
-            PokemonSet(species="Incineroar", moves=[]),
-            PokemonSet(species="Garchomp", moves=[]),
-            PokemonSet(species="Rotom-Wash", moves=[]),
-            PokemonSet(species="Tinkaton", moves=[]),
-            PokemonSet(species="Kingambit", moves=[]),
+            PokemonSet(species="Gholdengo", moves=["Protect"]),
+            PokemonSet(species="Incineroar", moves=["Protect"]),
+            PokemonSet(species="Garchomp", moves=["Protect"]),
+            PokemonSet(species="Rotom-Wash", moves=["Protect"]),
+            PokemonSet(species="Tinkaton", moves=["Protect"]),
+            PokemonSet(species="Kingambit", moves=["Protect"]),
         ]
 
         m_a = validate_team_legality(team, regulation_id=DEFAULT_REGULATION_ID)
@@ -706,16 +765,16 @@ class RegulationTests(unittest.TestCase):
         m_b = validate_team_legality(team, regulation_id=M_B_REGULATION_ID)
         self.assertTrue(m_b.is_legal, msg=[issue.message for issue in m_b.issues])
 
-    @patch("pokemon_team_analyzer.regulations.get_allowed_moves_for_species", side_effect=lambda name: ())
+    @patch("pokemon_team_analyzer.regulations.get_allowed_moves_for_species", return_value=("protect",))
     def test_new_m_b_mega_and_stone_legal_in_m_b_only(self, _mock_moves: object) -> None:
         # Mega Staraptor + its verified Champions-original stone is legal only in M-B.
         team = [
-            PokemonSet(species="Mega Staraptor", item="Staraptite", moves=[]),
-            PokemonSet(species="Garchomp", moves=[]),
-            PokemonSet(species="Rotom-Wash", moves=[]),
-            PokemonSet(species="Tinkaton", moves=[]),
-            PokemonSet(species="Kingambit", moves=[]),
-            PokemonSet(species="Incineroar", moves=[]),
+            PokemonSet(species="Mega Staraptor", item="Staraptite", moves=["Protect"]),
+            PokemonSet(species="Garchomp", moves=["Protect"]),
+            PokemonSet(species="Rotom-Wash", moves=["Protect"]),
+            PokemonSet(species="Tinkaton", moves=["Protect"]),
+            PokemonSet(species="Kingambit", moves=["Protect"]),
+            PokemonSet(species="Incineroar", moves=["Protect"]),
         ]
 
         m_a = validate_team_legality(team, regulation_id=DEFAULT_REGULATION_ID)
@@ -784,7 +843,7 @@ class RegulationTests(unittest.TestCase):
 
         with patch(
             "pokemon_team_analyzer.cli.get_allowed_moves_for_species",
-            side_effect=lambda species_name: ("heal-bell", "protect") if species_name == "Chimecho" else (),
+            side_effect=lambda species_name, regulation_id: ("heal-bell", "protect") if species_name == "Chimecho" else (),
         ):
             with redirect_stdout(stdout):
                 exit_code = cli_main(["--builder-species-json", "Mega Chimecho", "--regulation", DEFAULT_REGULATION_ID])

@@ -304,6 +304,7 @@ export interface MetaProvenanceSource {
 
 export interface MetaProvenance {
   as_of: string;
+  latest_tournament_date?: string | null;
   source_label: string;
   sources: MetaProvenanceSource[];
   methodology: string;

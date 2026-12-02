@@ -6,7 +6,7 @@ from .models import PokemonSet
 
 
 FORM_DESCRIPTOR_PATTERN = re.compile(
-    r"^(?:M|F|Male|Female|Rotom|[A-Za-z-]+ Form|[A-Za-z-]+ Variety|[A-Za-z-]+ Rotom|Paldean Form \((?:Combat|Blaze|Aqua) Breed\)|(?:Combat|Blaze|Aqua) Breed)$"
+    r"^(?:M|F|Male|Female|Rotom|Low Key Form|(?:Green|Blue|Yellow|White) Plumage|[A-Za-z-]+ Form|[A-Za-z-]+ Variety|[A-Za-z-]+ Rotom|Paldean Form \((?:Combat|Blaze|Aqua) Breed\)|(?:Combat|Blaze|Aqua) Breed)$"
 )
 
 
@@ -72,14 +72,12 @@ def _parse_header(header: str) -> tuple[str, str | None]:
 
 def _parse_species(species_text: str) -> tuple[str | None, str]:
     stripped = species_text.strip()
-    if stripped.endswith(" (M)") or stripped.endswith(" (F)"):
-        return None, stripped
-
-    split = _split_nickname_and_species(stripped)
+    gender_suffix = stripped[-4:] if stripped.endswith((" (M)", " (F)")) else ""
+    split = _split_nickname_and_species(stripped.removesuffix(gender_suffix))
     if split is not None:
         nickname, species = split
         if not _looks_like_form_descriptor(species):
-            return nickname, species
+            return nickname, species + gender_suffix
 
     return None, stripped
 
@@ -117,6 +115,11 @@ def _parse_evs(ev_text: str) -> dict[str, int]:
         cleaned = part.strip()
         if not cleaned:
             continue
-        amount_text, stat = cleaned.split(" ", 1)
-        evs[stat.strip()] = int(amount_text)
+        match = re.fullmatch(r"(-?\d+)\s+([A-Za-z]+)", cleaned)
+        if not match:
+            raise ValueError(f"Invalid Stat Point allocation '{cleaned}'. Expected a number and a stat, such as 32 HP.")
+        amount, stat = match.groups()
+        if stat in evs:
+            raise ValueError(f"Stat Point allocation lists {stat} more than once.")
+        evs[stat] = int(amount)
     return evs
