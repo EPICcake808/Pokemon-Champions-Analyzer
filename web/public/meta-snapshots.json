@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-04T09:17:04.768756Z",
+  "generatedAt": "2026-12-05T09:15:21.521785Z",
   "regulations": [
     {
       "regulationId": "champions_regulation_m_a",
@@ -1197,31 +1197,30 @@
     },
     {
       "regulationId": "champions_regulation_m_c",
-      "updatedAt": "2026-12-04T09:17:04.768756Z",
+      "updatedAt": "2026-12-05T09:15:21.521785Z",
       "sourceLabel": "Pokemon Champions Analyzer automated Regulation M-C meta board",
       "notes": [
-        "Automated multi-source ingest: 3528 teams across 66 tournaments (grassroots last 30d + officials last 60d).",
+        "Automated multi-source ingest: 3442 teams across 66 tournaments (grassroots last 30d + officials last 60d).",
         "The meta list is ranked by USAGE WEIGHTED toward the biggest, most official events (Regionals/Internationals/Special Events/Worlds) and the deepest top-cut runs; raw share-of-teams is retained for transparency.",
         "Official events weighted in: Regional Stuttgart (regional, 982), LAIC 2026–27, São Paulo (international, 652), Regional Gdańsk (regional, 758), Regional Puebla (regional, 333).",
         "Discovered 24 representative shells from 150 analyzed tournament rosters (40 clusters).",
-        "Reconciliation: Pikalytics (20 rows)",
-        "Top-10 usage agreement with cross-checks: 70%."
+        "Reconciliation: no secondary sources available; unavailable: Pikalytics — no usage rows found in page markup"
       ],
       "commonMetaPokemon": [
         {
           "species": "Rillaboom",
-          "metaShare": 43.0,
-          "whyUsed": "Rillaboom runs on 43.5% of sampled Regulation M-C teams, turning up in shells like Rillaboom Basculegion Tailwind and Hisuian Arcanine Gholdengo Tailwind. That much usage across different team styles is what lands it on the meta board.",
+          "metaShare": 43.2,
+          "whyUsed": "Rillaboom runs on 43.9% of sampled Regulation M-C teams, turning up in shells like Rillaboom Basculegion Tailwind and Hisuian Arcanine Gholdengo Tailwind. That much usage across different team styles is what lands it on the meta board.",
           "whatItDoes": "Its spot here comes from broad usage across the sampled teams rather than one signature role; teams reach for it in both offensive and supportive builds.",
           "featuredTeams": [
             "Rillaboom Basculegion Tailwind",
             "Hisuian Arcanine Gholdengo Tailwind",
             "Incineroar Politoed Rain"
           ],
-          "weightedUsagePercent": 43.0,
-          "usagePercent": 43.5,
-          "teamCount": 1534,
-          "sampleSize": 3528
+          "weightedUsagePercent": 43.2,
+          "usagePercent": 43.9,
+          "teamCount": 1511,
+          "sampleSize": 3442
         },
         {
           "species": "Sneasler",
@@ -1234,9 +1233,9 @@
             "Archaludon Pelipper Rain"
           ],
           "weightedUsagePercent": 40.0,
-          "usagePercent": 37.0,
-          "teamCount": 1307,
-          "sampleSize": 3528
+          "usagePercent": 36.9,
+          "teamCount": 1271,
+          "sampleSize": 3442
         },
         {
           "species": "Incineroar",
@@ -1249,9 +1248,9 @@
             "Incineroar Politoed Rain"
           ],
           "weightedUsagePercent": 38.0,
-          "usagePercent": 34.1,
-          "teamCount": 1203,
-          "sampleSize": 3528
+          "usagePercent": 33.9,
+          "teamCount": 1167,
+          "sampleSize": 3442
         },
         {
           "species": "Kingambit",
@@ -1265,12 +1264,12 @@
           ],
           "weightedUsagePercent": 32.2,
           "usagePercent": 27.3,
-          "teamCount": 963,
-          "sampleSize": 3528
+          "teamCount": 938,
+          "sampleSize": 3442
         },
         {
           "species": "Garchomp",
-          "metaShare": 30.1,
+          "metaShare": 30.2,
           "whyUsed": "It fits into several current shells because it threatens offense immediately while still scaling well with Tailwind, sun, or bulky positioning support.",
           "whatItDoes": "It applies broad physical pressure with strong Ground coverage and spread damage, forcing awkward switches and punishing teams that fall behind on speed control.",
           "featuredTeams": [
@@ -1278,29 +1277,29 @@
             "Farigiraf Sylveon Trick Room",
             "Archaludon Grimmsnarl Rain"
           ],
-          "weightedUsagePercent": 30.1,
-          "usagePercent": 24.4,
-          "teamCount": 860,
-          "sampleSize": 3528
+          "weightedUsagePercent": 30.2,
+          "usagePercent": 24.3,
+          "teamCount": 836,
+          "sampleSize": 3442
         },
         {
           "species": "Raichu",
           "metaShare": 25.2,
-          "whyUsed": "Raichu runs on 23.5% of sampled Regulation M-C teams, turning up in shells like Hisuian Arcanine Gholdengo Tailwind and Archaludon Pelipper Rain. That much usage across different team styles is what lands it on the meta board.",
+          "whyUsed": "Raichu runs on 23.6% of sampled Regulation M-C teams, turning up in shells like Archaludon Pelipper Rain and Hisuian Arcanine Gholdengo Tailwind. That much usage across different team styles is what lands it on the meta board.",
           "whatItDoes": "Its spot here comes from broad usage across the sampled teams rather than one signature role; teams reach for it in both offensive and supportive builds.",
           "featuredTeams": [
-            "Hisuian Arcanine Gholdengo Tailwind",
             "Archaludon Pelipper Rain",
+            "Hisuian Arcanine Gholdengo Tailwind",
             "Blaziken Kingambit Dual Mode"
           ],
           "weightedUsagePercent": 25.2,
-          "usagePercent": 23.5,
-          "teamCount": 830,
-          "sampleSize": 3528
+          "usagePercent": 23.6,
+          "teamCount": 811,
+          "sampleSize": 3442
         },
         {
           "species": "Basculegion",
-          "metaShare": 24.8,
+          "metaShare": 24.9,
           "whyUsed": "Rain and fast-offense shells keep it around because it converts speed control into immediate KOs better than most physical cleaners in the format.",
           "whatItDoes": "It acts as the rain-enabled cleaner that cashes in on chipped boards and forces endgames once Pelipper, Tailwind, or support positioning has opened the field.",
           "featuredTeams": [
@@ -1308,14 +1307,14 @@
             "Rillaboom Basculegion Tailwind",
             "Basculegion Garchomp Tailwind"
           ],
-          "weightedUsagePercent": 24.8,
-          "usagePercent": 22.4,
-          "teamCount": 792,
-          "sampleSize": 3528
+          "weightedUsagePercent": 24.9,
+          "usagePercent": 22.5,
+          "teamCount": 773,
+          "sampleSize": 3442
         },
         {
           "species": "Charizard",
-          "metaShare": 24.2,
+          "metaShare": 24.3,
           "whyUsed": "Sun and fast-offense shells lean on it because its Mega forms fold a self-contained weather engine and one of the format's best nukes into a single, flexible slot.",
           "whatItDoes": "As Mega Charizard Y it sets harsh sunlight and fires off high-output special Fire damage; as Mega Charizard X it offers a physical Dragon/Fire alternative — either way it turns Tailwind and support turns straight into KO pressure.",
           "featuredTeams": [
@@ -1323,10 +1322,10 @@
             "Farigiraf Sylveon Trick Room",
             "Archaludon Grimmsnarl Rain"
           ],
-          "weightedUsagePercent": 24.2,
+          "weightedUsagePercent": 24.3,
           "usagePercent": 19.9,
-          "teamCount": 702,
-          "sampleSize": 3528
+          "teamCount": 685,
+          "sampleSize": 3442
         },
         {
           "species": "Floette Eternal",
@@ -1340,12 +1339,12 @@
           ],
           "weightedUsagePercent": 18.4,
           "usagePercent": 15.7,
-          "teamCount": 554,
-          "sampleSize": 3528
+          "teamCount": 539,
+          "sampleSize": 3442
         },
         {
           "species": "Archaludon",
-          "metaShare": 16.0,
+          "metaShare": 15.9,
           "whyUsed": "Rain and screens variants keep returning to it because it is both hard to remove and devastating once supported properly.",
           "whatItDoes": "It functions as the bulky special payoff that converts rain, screens, or healing turns into snowball pressure and awkward trades for the opponent.",
           "featuredTeams": [
@@ -1353,17 +1352,17 @@
             "Archaludon Grimmsnarl Rain",
             "Incineroar Politoed Rain"
           ],
-          "weightedUsagePercent": 16.0,
-          "usagePercent": 14.1,
-          "teamCount": 496,
-          "sampleSize": 3528
+          "weightedUsagePercent": 15.9,
+          "usagePercent": 13.9,
+          "teamCount": 480,
+          "sampleSize": 3442
         }
       ],
       "tournamentTeamSnapshots": [
         {
           "slug": "live-kingambit-sneasler-tailwind",
           "label": "Kingambit Sneasler Tailwind",
-          "source": "Official + grassroots results (280 teams): Regional Gdańsk, Regional Puebla",
+          "source": "Official + grassroots results (272 teams): Regional Gdańsk, Regional Puebla",
           "result_label": "Regional winner",
           "field_relevance": 1.3,
           "popularity_weight": 1.0,
@@ -1402,24 +1401,24 @@
             "https://limitlessvgc.com/tournaments/447",
             "https://limitlessvgc.com/tournaments/446"
           ],
-          "team_count": 280,
+          "team_count": 272,
           "is_official": true
         },
         {
           "slug": "live-rillaboom-basculegion-tailwind",
           "label": "Rillaboom Basculegion Tailwind",
-          "source": "Official + grassroots results (189 teams): Regional Stuttgart, LAIC 2026–27, São Paulo",
+          "source": "Official + grassroots results (175 teams): Regional Stuttgart, LAIC 2026–27, São Paulo",
           "result_label": "Regional winner",
           "field_relevance": 1.18,
-          "popularity_weight": 0.82,
+          "popularity_weight": 0.81,
           "result_weight": 1.0,
           "modes": [
             "tailwind",
             "dual_mode"
           ],
           "mode_weights": {
-            "tailwind": 0.67,
-            "dual_mode": 0.33
+            "tailwind": 0.68,
+            "dual_mode": 0.32
           },
           "broad_mix": {
             "hyper_offense": 0.45,
@@ -1443,16 +1442,16 @@
             "https://limitlessvgc.com/tournaments/450",
             "https://limitlessvgc.com/tournaments/448"
           ],
-          "team_count": 189,
+          "team_count": 175,
           "is_official": true
         },
         {
           "slug": "live-excadrill-milotic-sand-tailwind",
           "label": "Excadrill Milotic Sand Tailwind",
-          "source": "Official + grassroots results (131 teams): LAIC 2026–27, São Paulo, Regional Gdańsk",
+          "source": "Official + grassroots results (125 teams): LAIC 2026–27, São Paulo, Regional Gdańsk",
           "result_label": "Regional winner",
           "field_relevance": 1.02,
-          "popularity_weight": 0.57,
+          "popularity_weight": 0.56,
           "result_weight": 1.0,
           "modes": [
             "sand_tailwind",
@@ -1476,8 +1475,8 @@
             "milotic",
             "sinistcha",
             "gholdengo",
-            "tyranitar-mega",
-            "tyranitar"
+            "tyranitar",
+            "tyranitar-mega"
           ],
           "key_cores": [
             "Excadrill + Milotic",
@@ -1488,16 +1487,16 @@
             "https://limitlessvgc.com/tournaments/448",
             "https://limitlessvgc.com/tournaments/447"
           ],
-          "team_count": 131,
+          "team_count": 125,
           "is_official": true
         },
         {
           "slug": "live-farigiraf-sylveon-trick-room",
           "label": "Farigiraf Sylveon Trick Room",
-          "source": "Official + grassroots results (70 teams): Regional Stuttgart, LAIC 2026–27, São Paulo",
+          "source": "Official + grassroots results (69 teams): Regional Stuttgart, LAIC 2026–27, São Paulo",
           "result_label": "Regional winner",
-          "field_relevance": 1.01,
-          "popularity_weight": 0.55,
+          "field_relevance": 1.02,
+          "popularity_weight": 0.56,
           "result_weight": 1.0,
           "modes": [
             "trick_room",
@@ -1533,56 +1532,15 @@
             "https://limitlessvgc.com/tournaments/450",
             "https://limitlessvgc.com/tournaments/448"
           ],
-          "team_count": 70,
-          "is_official": true
-        },
-        {
-          "slug": "live-hisuian-arcanine-gholdengo-tailwind",
-          "label": "Hisuian Arcanine Gholdengo Tailwind",
-          "source": "Official + grassroots results (110 teams): Regional Stuttgart, LAIC 2026–27, São Paulo",
-          "result_label": "Regional top-4 finish",
-          "field_relevance": 0.99,
-          "popularity_weight": 0.53,
-          "result_weight": 0.97,
-          "modes": [
-            "tailwind",
-            "dual_mode"
-          ],
-          "mode_weights": {
-            "tailwind": 0.8,
-            "dual_mode": 0.2
-          },
-          "broad_mix": {
-            "hyper_offense": 0.55,
-            "bulky_offense": 0.3,
-            "balance": 0.15
-          },
-          "key_pokemon": [
-            "arcanine-hisui",
-            "gholdengo",
-            "rillaboom",
-            "raichu-mega-y",
-            "milotic",
-            "raichu"
-          ],
-          "key_cores": [
-            "Hisuian Arcanine + Gholdengo",
-            "Rillaboom + Mega Raichu Y"
-          ],
-          "provenance_urls": [
-            "https://limitlessvgc.com/tournaments/451",
-            "https://limitlessvgc.com/tournaments/450",
-            "https://limitlessvgc.com/tournaments/448"
-          ],
-          "team_count": 110,
+          "team_count": 69,
           "is_official": true
         },
         {
           "slug": "live-archaludon-pelipper-rain",
           "label": "Archaludon Pelipper Rain",
-          "source": "Official + grassroots results (70 teams): Regional Stuttgart, LAIC 2026–27, São Paulo",
+          "source": "Official + grassroots results (69 teams): Regional Stuttgart, LAIC 2026–27, São Paulo",
           "result_label": "Regional winner",
-          "field_relevance": 0.98,
+          "field_relevance": 0.99,
           "popularity_weight": 0.51,
           "result_weight": 1.0,
           "modes": [
@@ -1594,7 +1552,7 @@
           "mode_weights": {
             "rain": 0.7,
             "dual_mode": 0.12,
-            "rain_tailwind": 0.1,
+            "rain_tailwind": 0.09,
             "tailwind": 0.08
           },
           "broad_mix": {
@@ -1619,13 +1577,54 @@
             "https://limitlessvgc.com/tournaments/450",
             "https://limitlessvgc.com/tournaments/447"
           ],
-          "team_count": 70,
+          "team_count": 69,
+          "is_official": true
+        },
+        {
+          "slug": "live-hisuian-arcanine-gholdengo-tailwind",
+          "label": "Hisuian Arcanine Gholdengo Tailwind",
+          "source": "Official + grassroots results (105 teams): Regional Stuttgart, LAIC 2026–27, São Paulo",
+          "result_label": "Regional top-4 finish",
+          "field_relevance": 0.99,
+          "popularity_weight": 0.52,
+          "result_weight": 0.97,
+          "modes": [
+            "tailwind",
+            "dual_mode"
+          ],
+          "mode_weights": {
+            "tailwind": 0.8,
+            "dual_mode": 0.2
+          },
+          "broad_mix": {
+            "hyper_offense": 0.55,
+            "bulky_offense": 0.3,
+            "balance": 0.15
+          },
+          "key_pokemon": [
+            "arcanine-hisui",
+            "gholdengo",
+            "rillaboom",
+            "milotic",
+            "raichu-mega-y",
+            "raichu"
+          ],
+          "key_cores": [
+            "Hisuian Arcanine + Gholdengo",
+            "Rillaboom + Milotic"
+          ],
+          "provenance_urls": [
+            "https://limitlessvgc.com/tournaments/451",
+            "https://limitlessvgc.com/tournaments/450",
+            "https://limitlessvgc.com/tournaments/448"
+          ],
+          "team_count": 105,
           "is_official": true
         },
         {
           "slug": "live-archaludon-grimmsnarl-rain",
           "label": "Archaludon Grimmsnarl Rain",
-          "source": "Official + grassroots results (54 teams): Regional Puebla, Regional Nice",
+          "source": "Official + grassroots results (53 teams): Regional Puebla, Regional Nice",
           "result_label": "Regional top-4 finish",
           "field_relevance": 0.96,
           "popularity_weight": 0.49,
@@ -1644,7 +1643,7 @@
           },
           "broad_mix": {
             "hyper_offense": 0.43,
-            "bulky_offense": 0.35,
+            "bulky_offense": 0.36,
             "balance": 0.21
           },
           "key_pokemon": [
@@ -1664,13 +1663,13 @@
             "https://limitlessvgc.com/tournaments/446",
             "https://limitlessvgc.com/tournaments/445"
           ],
-          "team_count": 54,
+          "team_count": 53,
           "is_official": true
         },
         {
           "slug": "live-incineroar-politoed-rain",
           "label": "Incineroar Politoed Rain",
-          "source": "Official + grassroots results (64 teams): Regional Stuttgart, LAIC 2026–27, São Paulo",
+          "source": "Official + grassroots results (63 teams): Regional Stuttgart, LAIC 2026–27, São Paulo",
           "result_label": "International winner",
           "field_relevance": 0.94,
           "popularity_weight": 0.44,
@@ -1685,8 +1684,8 @@
           },
           "broad_mix": {
             "bulky_offense": 0.45,
-            "balance": 0.36,
-            "hyper_offense": 0.19
+            "balance": 0.37,
+            "hyper_offense": 0.18
           },
           "key_pokemon": [
             "incineroar",
@@ -1705,13 +1704,13 @@
             "https://limitlessvgc.com/tournaments/450",
             "https://limitlessvgc.com/tournaments/448"
           ],
-          "team_count": 64,
+          "team_count": 63,
           "is_official": true
         },
         {
           "slug": "live-farigiraf-incineroar-trick-room",
           "label": "Farigiraf Incineroar Trick Room",
-          "source": "Official + grassroots results (99 teams): LAIC 2026–27, São Paulo, Regional Nice",
+          "source": "Official + grassroots results (96 teams): LAIC 2026–27, São Paulo, Regional Nice",
           "result_label": "Regional top-8 finish",
           "field_relevance": 0.91,
           "popularity_weight": 0.44,
@@ -1747,7 +1746,7 @@
             "https://limitlessvgc.com/tournaments/446",
             "https://play.limitlesstcg.com/tournament/6b102398e0b5cca158bc21ff/standings"
           ],
-          "team_count": 99,
+          "team_count": 96,
           "is_official": true
         },
         {
@@ -1835,47 +1834,6 @@
           "is_official": true
         },
         {
-          "slug": "live-incineroar-sinistcha-trick-room",
-          "label": "Incineroar Sinistcha Trick Room",
-          "source": "Official + grassroots results (44 teams): LAIC 2026–27, São Paulo, Regional Gdańsk",
-          "result_label": "Regional top-8 finish",
-          "field_relevance": 0.88,
-          "popularity_weight": 0.39,
-          "result_weight": 0.88,
-          "modes": [
-            "trick_room",
-            "dual_mode"
-          ],
-          "mode_weights": {
-            "trick_room": 0.8,
-            "dual_mode": 0.2
-          },
-          "broad_mix": {
-            "trick_room": 0.6,
-            "bulky_offense": 0.25,
-            "balance": 0.15
-          },
-          "key_pokemon": [
-            "incineroar",
-            "sinistcha",
-            "sneasler",
-            "kingambit",
-            "delphox",
-            "delphox-mega"
-          ],
-          "key_cores": [
-            "Incineroar + Sinistcha",
-            "Sneasler + Kingambit"
-          ],
-          "provenance_urls": [
-            "https://limitlessvgc.com/tournaments/450",
-            "https://limitlessvgc.com/tournaments/448",
-            "https://limitlessvgc.com/tournaments/447"
-          ],
-          "team_count": 44,
-          "is_official": true
-        },
-        {
           "slug": "live-gengar-incineroar-dual-mode",
           "label": "Gengar Incineroar Dual Mode",
           "source": "Official results (3 teams): Regional Gdańsk, Regional Nice",
@@ -1911,6 +1869,47 @@
             "https://limitlessvgc.com/tournaments/446"
           ],
           "team_count": 3,
+          "is_official": true
+        },
+        {
+          "slug": "live-incineroar-sinistcha-trick-room",
+          "label": "Incineroar Sinistcha Trick Room",
+          "source": "Official + grassroots results (41 teams): LAIC 2026–27, São Paulo, Regional Gdańsk",
+          "result_label": "Regional top-8 finish",
+          "field_relevance": 0.87,
+          "popularity_weight": 0.38,
+          "result_weight": 0.88,
+          "modes": [
+            "trick_room",
+            "dual_mode"
+          ],
+          "mode_weights": {
+            "trick_room": 0.81,
+            "dual_mode": 0.19
+          },
+          "broad_mix": {
+            "trick_room": 0.6,
+            "bulky_offense": 0.25,
+            "balance": 0.15
+          },
+          "key_pokemon": [
+            "incineroar",
+            "sinistcha",
+            "sneasler",
+            "kingambit",
+            "delphox",
+            "delphox-mega"
+          ],
+          "key_cores": [
+            "Incineroar + Sinistcha",
+            "Sneasler + Kingambit"
+          ],
+          "provenance_urls": [
+            "https://limitlessvgc.com/tournaments/450",
+            "https://limitlessvgc.com/tournaments/448",
+            "https://limitlessvgc.com/tournaments/447"
+          ],
+          "team_count": 41,
           "is_official": true
         },
         {
@@ -2238,6 +2237,47 @@
           "is_official": true
         },
         {
+          "slug": "live-hisuian-arcanine-indeedee-f-trick-room",
+          "label": "Hisuian Arcanine Indeedee F Trick Room",
+          "source": "Official + grassroots results (6 teams): Regional Nice, Friday Fight Night 83! $50 Prize & Team Report",
+          "result_label": "Regional top-16 finish",
+          "field_relevance": 0.81,
+          "popularity_weight": 0.32,
+          "result_weight": 0.79,
+          "modes": [
+            "trick_room",
+            "dual_mode"
+          ],
+          "mode_weights": {
+            "trick_room": 0.83,
+            "dual_mode": 0.17
+          },
+          "broad_mix": {
+            "trick_room": 0.6,
+            "bulky_offense": 0.25,
+            "balance": 0.15
+          },
+          "key_pokemon": [
+            "arcanine-hisui",
+            "indeedee-f",
+            "milotic",
+            "sneasler",
+            "gardevoir",
+            "gengar"
+          ],
+          "key_cores": [
+            "Hisuian Arcanine + Indeedee F",
+            "Milotic + Sneasler"
+          ],
+          "provenance_urls": [
+            "https://limitlessvgc.com/tournaments/446",
+            "https://play.limitlesstcg.com/tournament/6b013e66e0b5cca158bba495/standings",
+            "https://play.limitlesstcg.com/tournament/6af5b1c900d53a11f5b91f07/standings"
+          ],
+          "team_count": 6,
+          "is_official": true
+        },
+        {
           "slug": "live-armarouge-blastoise-tailroom",
           "label": "Armarouge Blastoise Tailroom",
           "source": "Official results (1 team): Regional Stuttgart",
@@ -2314,55 +2354,18 @@
           ],
           "team_count": 1,
           "is_official": true
-        },
-        {
-          "slug": "live-hisuian-arcanine-gardevoir-trick-room",
-          "label": "Hisuian Arcanine Gardevoir Trick Room",
-          "source": "Official results (1 team): Regional Nice",
-          "result_label": "Regional top-16 finish",
-          "field_relevance": 0.8,
-          "popularity_weight": 0.31,
-          "result_weight": 0.79,
-          "modes": [
-            "trick_room"
-          ],
-          "mode_weights": {
-            "trick_room": 1.0
-          },
-          "broad_mix": {
-            "trick_room": 0.6,
-            "bulky_offense": 0.25,
-            "balance": 0.15
-          },
-          "key_pokemon": [
-            "arcanine-hisui",
-            "gardevoir",
-            "gengar",
-            "indeedee-f",
-            "milotic",
-            "sneasler"
-          ],
-          "key_cores": [
-            "Hisuian Arcanine + Gardevoir",
-            "Gengar + Indeedee F"
-          ],
-          "provenance_urls": [
-            "https://limitlessvgc.com/tournaments/446"
-          ],
-          "team_count": 1,
-          "is_official": true
         }
       ],
       "provenance": {
-        "generatedAt": "2026-12-04T09:17:04.768756Z",
+        "generatedAt": "2026-12-05T09:15:21.521785Z",
         "latestTournamentDate": "2026-12-04",
         "windowDays": 30,
         "officialsWindowDays": 60,
-        "sampleSize": 3528,
+        "sampleSize": 3442,
         "tournamentCount": 66,
         "officialEventCount": 6,
         "tierBreakdown": {
-          "online": 2866,
+          "online": 2780,
           "regional": 569,
           "international": 93
         },
@@ -2413,9 +2416,9 @@
         "sources": [
           {
             "name": "Pikalytics",
-            "available": true,
-            "rows": 20,
-            "note": "parsed 20 leaderboard rows",
+            "available": false,
+            "rows": 0,
+            "note": "no usage rows found in page markup",
             "url": "https://www.pikalytics.com/pokedex/gen9championsvgc2026regmc"
           }
         ],
