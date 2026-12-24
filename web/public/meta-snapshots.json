@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-23T09:14:59.305381Z",
+  "generatedAt": "2026-12-24T09:15:27.288817Z",
   "regulations": [
     {
       "regulationId": "champions_regulation_m_a",
@@ -1197,10 +1197,10 @@
     },
     {
       "regulationId": "champions_regulation_m_c",
-      "updatedAt": "2026-12-23T09:14:57.650219Z",
+      "updatedAt": "2026-12-24T09:15:27.288817Z",
       "sourceLabel": "Pokemon Champions Analyzer automated Regulation M-C meta board",
       "notes": [
-        "Automated multi-source ingest: 3840 teams across 63 tournaments (grassroots last 30d + officials last 60d).",
+        "Automated multi-source ingest: 3824 teams across 63 tournaments (grassroots last 30d + officials last 60d).",
         "The meta list is ranked by USAGE WEIGHTED toward the biggest, most official events (Regionals/Internationals/Special Events/Worlds) and the deepest top-cut runs; raw share-of-teams is retained for transparency.",
         "Official events weighted in: Regional Las Vegas, NV (regional, 984), Regional Stuttgart (regional, 982), LAIC 2026–27, São Paulo (international, 652), Regional Gdańsk (regional, 758).",
         "Discovered 24 representative shells from 150 analyzed tournament rosters (48 clusters).",
@@ -1209,22 +1209,22 @@
       "commonMetaPokemon": [
         {
           "species": "Rillaboom",
-          "metaShare": 47.2,
-          "whyUsed": "Rillaboom runs on 49.3% of sampled Regulation M-C teams, turning up in shells like Sneasler Rillaboom Tailwind and Hisuian Arcanine Gholdengo Tailwind. That much usage across different team styles is what lands it on the meta board.",
+          "metaShare": 47.1,
+          "whyUsed": "Rillaboom runs on 49.2% of sampled Regulation M-C teams, turning up in shells like Sneasler Rillaboom Tailwind and Hisuian Arcanine Gholdengo Tailwind. That much usage across different team styles is what lands it on the meta board.",
           "whatItDoes": "Its spot here comes from broad usage across the sampled teams rather than one signature role; teams reach for it in both offensive and supportive builds.",
           "featuredTeams": [
             "Sneasler Rillaboom Tailwind",
             "Hisuian Arcanine Gholdengo Tailwind",
             "Incineroar Politoed Rain"
           ],
-          "weightedUsagePercent": 47.2,
-          "usagePercent": 49.3,
-          "teamCount": 1893,
-          "sampleSize": 3840
+          "weightedUsagePercent": 47.1,
+          "usagePercent": 49.2,
+          "teamCount": 1881,
+          "sampleSize": 3824
         },
         {
           "species": "Sneasler",
-          "metaShare": 42.5,
+          "metaShare": 42.6,
           "whyUsed": "Fast offense and dual-mega shells keep reaching for it because Unburden turns a single consumed item into a speed tier almost nothing outruns, letting it close games before slower control teams stabilize.",
           "whatItDoes": "It opens with Fake Out, then snowballs with fast Fighting and Poison pressure and Dire Claw status, cleaning chipped boards and punishing teams that fall behind on speed.",
           "featuredTeams": [
@@ -1232,10 +1232,10 @@
             "Whimsicott Kingambit Tailwind",
             "Rillaboom Sneasler Dual Mode"
           ],
-          "weightedUsagePercent": 42.5,
-          "usagePercent": 39.2,
-          "teamCount": 1505,
-          "sampleSize": 3840
+          "weightedUsagePercent": 42.6,
+          "usagePercent": 39.5,
+          "teamCount": 1509,
+          "sampleSize": 3824
         },
         {
           "species": "Incineroar",
@@ -1249,8 +1249,8 @@
           ],
           "weightedUsagePercent": 31.6,
           "usagePercent": 26.3,
-          "teamCount": 1011,
-          "sampleSize": 3840
+          "teamCount": 1004,
+          "sampleSize": 3824
         },
         {
           "species": "Kingambit",
@@ -1263,9 +1263,9 @@
             "Rillaboom Sneasler Dual Mode"
           ],
           "weightedUsagePercent": 30.0,
-          "usagePercent": 21.7,
+          "usagePercent": 21.8,
           "teamCount": 833,
-          "sampleSize": 3840
+          "sampleSize": 3824
         },
         {
           "species": "Basculegion",
@@ -1278,28 +1278,28 @@
             "Incineroar Rillaboom Dual Mode"
           ],
           "weightedUsagePercent": 26.7,
-          "usagePercent": 22.7,
+          "usagePercent": 22.8,
           "teamCount": 870,
-          "sampleSize": 3840
+          "sampleSize": 3824
         },
         {
           "species": "Raichu",
-          "metaShare": 24.3,
-          "whyUsed": "Raichu runs on 22.2% of sampled Regulation M-C teams, turning up in shells like Hisuian Arcanine Gholdengo Tailwind and Archaludon Pelipper Rain. That much usage across different team styles is what lands it on the meta board.",
+          "metaShare": 24.4,
+          "whyUsed": "Raichu runs on 22.3% of sampled Regulation M-C teams, turning up in shells like Hisuian Arcanine Gholdengo Tailwind and Archaludon Pelipper Rain. That much usage across different team styles is what lands it on the meta board.",
           "whatItDoes": "Its spot here comes from broad usage across the sampled teams rather than one signature role; teams reach for it in both offensive and supportive builds.",
           "featuredTeams": [
             "Hisuian Arcanine Gholdengo Tailwind",
             "Archaludon Pelipper Rain",
             "Basculegion Garchomp Tailwind"
           ],
-          "weightedUsagePercent": 24.3,
-          "usagePercent": 22.2,
-          "teamCount": 854,
-          "sampleSize": 3840
+          "weightedUsagePercent": 24.4,
+          "usagePercent": 22.3,
+          "teamCount": 851,
+          "sampleSize": 3824
         },
         {
           "species": "Garchomp",
-          "metaShare": 21.9,
+          "metaShare": 22.0,
           "whyUsed": "It fits into several current shells because it threatens offense immediately while still scaling well with Tailwind, sun, or bulky positioning support.",
           "whatItDoes": "It applies broad physical pressure with strong Ground coverage and spread damage, forcing awkward switches and punishing teams that fall behind on speed control.",
           "featuredTeams": [
@@ -1307,10 +1307,10 @@
             "Farigiraf Sylveon Trick Room",
             "Rillaboom Sneasler Dual Mode"
           ],
-          "weightedUsagePercent": 21.9,
-          "usagePercent": 19.5,
-          "teamCount": 749,
-          "sampleSize": 3840
+          "weightedUsagePercent": 22.0,
+          "usagePercent": 19.6,
+          "teamCount": 750,
+          "sampleSize": 3824
         },
         {
           "species": "Charizard",
@@ -1323,9 +1323,9 @@
             "Annihilape Charizard Trick Room"
           ],
           "weightedUsagePercent": 20.6,
-          "usagePercent": 17.2,
-          "teamCount": 662,
-          "sampleSize": 3840
+          "usagePercent": 17.4,
+          "teamCount": 664,
+          "sampleSize": 3824
         },
         {
           "species": "Floette Eternal",
@@ -1338,21 +1338,21 @@
           ],
           "weightedUsagePercent": 18.1,
           "usagePercent": 15.1,
-          "teamCount": 579,
-          "sampleSize": 3840
+          "teamCount": 576,
+          "sampleSize": 3824
         },
         {
           "species": "Salamence",
-          "metaShare": 17.0,
+          "metaShare": 16.9,
           "whyUsed": "Salamence runs on 13.7% of sampled Regulation M-C teams, turning up in shells like Sneasler Rillaboom Tailwind. That much usage across different team styles is what lands it on the meta board.",
           "whatItDoes": "Its spot here comes from broad usage across the sampled teams rather than one signature role; teams reach for it in both offensive and supportive builds.",
           "featuredTeams": [
             "Sneasler Rillaboom Tailwind"
           ],
-          "weightedUsagePercent": 17.0,
+          "weightedUsagePercent": 16.9,
           "usagePercent": 13.7,
-          "teamCount": 527,
-          "sampleSize": 3840
+          "teamCount": 523,
+          "sampleSize": 3824
         }
       ],
       "tournamentTeamSnapshots": [
@@ -1449,7 +1449,7 @@
         {
           "slug": "live-excadrill-milotic-sand-tailwind",
           "label": "Excadrill Milotic Sand Tailwind",
-          "source": "Official + grassroots results (114 teams): LAIC 2026–27, São Paulo, Regional Gdańsk",
+          "source": "Official + grassroots results (113 teams): LAIC 2026–27, São Paulo, Regional Gdańsk",
           "result_label": "Regional winner",
           "field_relevance": 1.01,
           "popularity_weight": 0.54,
@@ -1489,7 +1489,7 @@
             "https://limitlessvgc.com/tournaments/448",
             "https://play.limitlesstcg.com/tournament/6ac16eeb245696afb351590c/standings"
           ],
-          "team_count": 114,
+          "team_count": 113,
           "is_official": true
         },
         {
@@ -1915,7 +1915,7 @@
         {
           "slug": "live-archaludon-pelipper-rain",
           "label": "Archaludon Pelipper Rain",
-          "source": "Official + grassroots results (39 teams): Regional Las Vegas, NV, Regional Stuttgart",
+          "source": "Official + grassroots results (38 teams): Regional Las Vegas, NV, Regional Stuttgart",
           "result_label": "Regional top-16 finish",
           "field_relevance": 0.86,
           "popularity_weight": 0.39,
@@ -1927,9 +1927,9 @@
             "tailwind"
           ],
           "mode_weights": {
-            "rain": 0.5,
+            "rain": 0.51,
             "rain_tailwind": 0.21,
-            "dual_mode": 0.17,
+            "dual_mode": 0.16,
             "tailwind": 0.12
           },
           "broad_mix": {
@@ -1954,7 +1954,7 @@
             "https://limitlessvgc.com/tournaments/451",
             "https://limitlessvgc.com/tournaments/450"
           ],
-          "team_count": 39,
+          "team_count": 38,
           "is_official": true
         },
         {
@@ -2081,7 +2081,7 @@
         {
           "slug": "live-mega-charizard-y-regidrago-tailwind",
           "label": "Mega Charizard Y Regidrago Tailwind",
-          "source": "Limitless grassroots results (93 teams): RookideeVGC Qualifier| Prize Shiny Incineroar, ⛩️Chadweezy95-Reg M-D $30|SHINY REGIS|TM 47!⛩️",
+          "source": "Limitless grassroots results (94 teams): Off Meta Fight Club #16, RookideeVGC Qualifier| Prize Shiny Incineroar",
           "result_label": "winner",
           "field_relevance": 0.68,
           "popularity_weight": 0.42,
@@ -2113,11 +2113,11 @@
             "Whimsicott + Indeedee F"
           ],
           "provenance_urls": [
+            "https://play.limitlesstcg.com/tournament/6b2868dd688eccc4e903e960/standings",
             "https://play.limitlesstcg.com/tournament/6ac16eeb245696afb351590c/standings",
-            "https://play.limitlesstcg.com/tournament/6b276a26d5f70d6bd1a1cce5/standings",
-            "https://play.limitlesstcg.com/tournament/6b1ff595d3a8bbad63669793/standings"
+            "https://play.limitlesstcg.com/tournament/6b276a26d5f70d6bd1a1cce5/standings"
           ],
-          "team_count": 93,
+          "team_count": 94,
           "is_official": false
         },
         {
@@ -2368,15 +2368,15 @@
         }
       ],
       "provenance": {
-        "generatedAt": "2026-12-23T09:14:57.650219Z",
-        "latestTournamentDate": "2026-12-21",
+        "generatedAt": "2026-12-24T09:15:27.288817Z",
+        "latestTournamentDate": "2026-12-24",
         "windowDays": 30,
         "officialsWindowDays": 60,
-        "sampleSize": 3840,
+        "sampleSize": 3824,
         "tournamentCount": 63,
         "officialEventCount": 4,
         "tierBreakdown": {
-          "online": 3355,
+          "online": 3339,
           "regional": 392,
           "international": 93
         },
@@ -3121,240 +3121,238 @@
     },
     {
       "regulationId": "champions_regulation_m_d",
-      "updatedAt": "2026-12-23T09:14:37.897366Z",
+      "updatedAt": "2026-12-24T09:14:53.993002Z",
       "sourceLabel": "Pokemon Champions Analyzer automated Regulation M-D meta board",
       "notes": [
-        "Automated multi-source ingest: 97 teams across 2 tournaments (grassroots last 30d + officials last 60d).",
+        "Automated multi-source ingest: 258 teams across 5 tournaments (grassroots last 30d + officials last 60d).",
         "The meta list is ranked by USAGE WEIGHTED toward the biggest, most official events (Regionals/Internationals/Special Events/Worlds) and the deepest top-cut runs; raw share-of-teams is retained for transparency.",
         "Official events weighted in: none in window.",
-        "Discovered 24 representative shells from 89 analyzed tournament rosters (50 clusters).",
+        "Discovered 24 representative shells from 150 analyzed tournament rosters (73 clusters).",
         "Reconciliation: no secondary sources available; unavailable: Pikalytics — no usage rows found in page markup"
       ],
       "commonMetaPokemon": [
         {
-          "species": "Rillaboom",
-          "metaShare": 50.9,
-          "whyUsed": "Rillaboom runs on 53.6% of sampled Regulation M-D teams, turning up in shells like Rillaboom Sneasler Dual Mode and Mega Camerupt Farigiraf Trick Room. That much usage across different team styles is what lands it on the meta board.",
-          "whatItDoes": "Its spot here comes from broad usage across the sampled teams rather than one signature role; teams reach for it in both offensive and supportive builds.",
-          "featuredTeams": [
-            "Rillaboom Sneasler Dual Mode",
-            "Mega Camerupt Farigiraf Trick Room",
-            "Mega Froslass Rillaboom Dual Mode"
-          ],
-          "weightedUsagePercent": 50.9,
-          "usagePercent": 53.6,
-          "teamCount": 52,
-          "sampleSize": 97
-        },
-        {
           "species": "Sneasler",
-          "metaShare": 45.0,
+          "metaShare": 48.7,
           "whyUsed": "Fast offense and dual-mega shells keep reaching for it because Unburden turns a single consumed item into a speed tier almost nothing outruns, letting it close games before slower control teams stabilize.",
           "whatItDoes": "It opens with Fake Out, then snowballs with fast Fighting and Poison pressure and Dire Claw status, cleaning chipped boards and punishing teams that fall behind on speed.",
           "featuredTeams": [
-            "Rillaboom Sneasler Dual Mode",
+            "Rillaboom Basculegion Dual Mode",
             "Sneasler Whimsicott Tailwind",
-            "Mega Camerupt Farigiraf Trick Room"
+            "Sneasler Primarina Tailwind"
           ],
-          "weightedUsagePercent": 45.0,
-          "usagePercent": 43.3,
-          "teamCount": 42,
-          "sampleSize": 97
+          "weightedUsagePercent": 48.7,
+          "usagePercent": 46.9,
+          "teamCount": 121,
+          "sampleSize": 258
         },
         {
-          "species": "Heatran",
-          "metaShare": 26.0,
-          "whyUsed": "Heatran runs on 25.8% of sampled Regulation M-D teams, turning up in shells like Rillaboom Sneasler Dual Mode and Mega Floette Heatran Tailroom. That much usage across different team styles is what lands it on the meta board.",
+          "species": "Rillaboom",
+          "metaShare": 48.4,
+          "whyUsed": "Rillaboom runs on 50.4% of sampled Regulation M-D teams, turning up in shells like Rillaboom Basculegion Dual Mode and Sneasler Primarina Tailwind. That much usage across different team styles is what lands it on the meta board.",
           "whatItDoes": "Its spot here comes from broad usage across the sampled teams rather than one signature role; teams reach for it in both offensive and supportive builds.",
           "featuredTeams": [
-            "Rillaboom Sneasler Dual Mode",
-            "Mega Floette Heatran Tailroom",
-            "Mega Froslass Rillaboom Dual Mode"
+            "Rillaboom Basculegion Dual Mode",
+            "Sneasler Primarina Tailwind",
+            "Farigiraf Rillaboom Trick Room"
           ],
-          "weightedUsagePercent": 26.0,
-          "usagePercent": 25.8,
-          "teamCount": 25,
-          "sampleSize": 97
-        },
-        {
-          "species": "Primarina",
-          "metaShare": 25.2,
-          "whyUsed": "Primarina runs on 25.8% of sampled Regulation M-D teams, turning up in shells like Rillaboom Sneasler Dual Mode and Mega Camerupt Farigiraf Trick Room. That much usage across different team styles is what lands it on the meta board.",
-          "whatItDoes": "Its spot here comes from broad usage across the sampled teams rather than one signature role; teams reach for it in both offensive and supportive builds.",
-          "featuredTeams": [
-            "Rillaboom Sneasler Dual Mode",
-            "Mega Camerupt Farigiraf Trick Room",
-            "Armarouge Indeedee F Tailwind"
-          ],
-          "weightedUsagePercent": 25.2,
-          "usagePercent": 25.8,
-          "teamCount": 25,
-          "sampleSize": 97
+          "weightedUsagePercent": 48.4,
+          "usagePercent": 50.4,
+          "teamCount": 130,
+          "sampleSize": 258
         },
         {
           "species": "Basculegion",
-          "metaShare": 24.2,
+          "metaShare": 28.6,
           "whyUsed": "Rain and fast-offense shells keep it around because it converts speed control into immediate KOs better than most physical cleaners in the format.",
           "whatItDoes": "It acts as the rain-enabled cleaner that cashes in on chipped boards and forces endgames once Pelipper, Tailwind, or support positioning has opened the field.",
           "featuredTeams": [
-            "Basculegion Incineroar Dual Mode",
-            "Mega Aerodactyl Archaludon Rain Tailwind",
-            "Archaludon Mega Golisopod Rain"
+            "Rillaboom Basculegion Dual Mode",
+            "Basculegion Mega Charizard Y Tailwind",
+            "Basculegion Kingambit Dual Mode"
           ],
-          "weightedUsagePercent": 24.2,
-          "usagePercent": 26.8,
-          "teamCount": 26,
-          "sampleSize": 97
-        },
-        {
-          "species": "Raichu",
-          "metaShare": 21.5,
-          "whyUsed": "Raichu runs on 23.7% of sampled Regulation M-D teams, spread across a range of team styles rather than tied to one shell — enough usage to land it on the meta board.",
-          "whatItDoes": "Its spot here comes from broad usage across the sampled teams rather than one signature role; teams reach for it in both offensive and supportive builds.",
-          "featuredTeams": [],
-          "weightedUsagePercent": 21.5,
-          "usagePercent": 23.7,
-          "teamCount": 23,
-          "sampleSize": 97
-        },
-        {
-          "species": "Incineroar",
-          "metaShare": 19.3,
-          "whyUsed": "It remains one of the safest glue pieces because Intimidate and positioning utility patch physical pressure without forcing teams to give up tempo.",
-          "whatItDoes": "It slows openings with Fake Out and pivot pressure, softens setup attempts, and buys cleaner entry turns for the field's main sweepers and weather payoffs.",
-          "featuredTeams": [
-            "Basculegion Incineroar Dual Mode",
-            "Mega Gengar Incineroar Dual Mode",
-            "Mega Charizard Y Garchomp Dual Mode"
-          ],
-          "weightedUsagePercent": 19.3,
-          "usagePercent": 20.6,
-          "teamCount": 20,
-          "sampleSize": 97
-        },
-        {
-          "species": "Regidrago",
-          "metaShare": 18.9,
-          "whyUsed": "Regidrago runs on 18.6% of sampled Regulation M-D teams, turning up in shells like Sneasler Whimsicott Tailwind and Armarouge Indeedee F Tailwind. That much usage across different team styles is what lands it on the meta board.",
-          "whatItDoes": "Its spot here comes from broad usage across the sampled teams rather than one signature role; teams reach for it in both offensive and supportive builds.",
-          "featuredTeams": [
-            "Sneasler Whimsicott Tailwind",
-            "Armarouge Indeedee F Tailwind",
-            "Mega Glimmora Primarina Tailwind"
-          ],
-          "weightedUsagePercent": 18.9,
-          "usagePercent": 18.6,
-          "teamCount": 18,
-          "sampleSize": 97
+          "weightedUsagePercent": 28.6,
+          "usagePercent": 28.3,
+          "teamCount": 73,
+          "sampleSize": 258
         },
         {
           "species": "Kingambit",
-          "metaShare": 18.1,
+          "metaShare": 26.4,
           "whyUsed": "Balance and offense teams both value it because it keeps priority endgames honest and punishes passive or overly defensive lines.",
           "whatItDoes": "It acts as a cleaner and trade punisher, usually closing games with strong Dark or Steel pressure and priority once its partners have chipped the field.",
           "featuredTeams": [
-            "Mega Delphox Kingambit Dual Mode",
-            "Dondozo Mega Gardevoir Sun Room",
-            "Dragapult Heatran Tailwind"
+            "Sneasler Primarina Tailwind",
+            "Basculegion Mega Charizard Y Tailwind",
+            "Kingambit Sneasler Dual Mode"
           ],
-          "weightedUsagePercent": 18.1,
-          "usagePercent": 18.6,
-          "teamCount": 18,
-          "sampleSize": 97
+          "weightedUsagePercent": 26.4,
+          "usagePercent": 24.8,
+          "teamCount": 64,
+          "sampleSize": 258
+        },
+        {
+          "species": "Primarina",
+          "metaShare": 24.3,
+          "whyUsed": "Primarina runs on 24.4% of sampled Regulation M-D teams, turning up in shells like Sneasler Primarina Tailwind and Farigiraf Rillaboom Trick Room. That much usage across different team styles is what lands it on the meta board.",
+          "whatItDoes": "Its spot here comes from broad usage across the sampled teams rather than one signature role; teams reach for it in both offensive and supportive builds.",
+          "featuredTeams": [
+            "Sneasler Primarina Tailwind",
+            "Farigiraf Rillaboom Trick Room",
+            "Heatran Primarina Dual Mode"
+          ],
+          "weightedUsagePercent": 24.3,
+          "usagePercent": 24.4,
+          "teamCount": 63,
+          "sampleSize": 258
+        },
+        {
+          "species": "Incineroar",
+          "metaShare": 24.0,
+          "whyUsed": "It remains one of the safest glue pieces because Intimidate and positioning utility patch physical pressure without forcing teams to give up tempo.",
+          "whatItDoes": "It slows openings with Fake Out and pivot pressure, softens setup attempts, and buys cleaner entry turns for the field's main sweepers and weather payoffs.",
+          "featuredTeams": [
+            "Rillaboom Basculegion Dual Mode",
+            "Farigiraf Mega Feraligatr Rain Room",
+            "Mega Charizard Y Farigiraf Trick Room"
+          ],
+          "weightedUsagePercent": 24.0,
+          "usagePercent": 24.4,
+          "teamCount": 63,
+          "sampleSize": 258
+        },
+        {
+          "species": "Heatran",
+          "metaShare": 21.3,
+          "whyUsed": "Heatran runs on 22.1% of sampled Regulation M-D teams, turning up in shells like Sneasler Primarina Tailwind and Mega Floette Heatran Tailroom. That much usage across different team styles is what lands it on the meta board.",
+          "whatItDoes": "Its spot here comes from broad usage across the sampled teams rather than one signature role; teams reach for it in both offensive and supportive builds.",
+          "featuredTeams": [
+            "Sneasler Primarina Tailwind",
+            "Mega Floette Heatran Tailroom",
+            "Heatran Primarina Dual Mode"
+          ],
+          "weightedUsagePercent": 21.3,
+          "usagePercent": 22.1,
+          "teamCount": 57,
+          "sampleSize": 258
+        },
+        {
+          "species": "Raichu",
+          "metaShare": 20.6,
+          "whyUsed": "Raichu runs on 22.1% of sampled Regulation M-D teams, spread across a range of team styles rather than tied to one shell — enough usage to land it on the meta board.",
+          "whatItDoes": "Its spot here comes from broad usage across the sampled teams rather than one signature role; teams reach for it in both offensive and supportive builds.",
+          "featuredTeams": [],
+          "weightedUsagePercent": 20.6,
+          "usagePercent": 22.1,
+          "teamCount": 57,
+          "sampleSize": 258
+        },
+        {
+          "species": "Garchomp",
+          "metaShare": 18.6,
+          "whyUsed": "It fits into several current shells because it threatens offense immediately while still scaling well with Tailwind, sun, or bulky positioning support.",
+          "whatItDoes": "It applies broad physical pressure with strong Ground coverage and spread damage, forcing awkward switches and punishing teams that fall behind on speed control.",
+          "featuredTeams": [
+            "Basculegion Mega Charizard Y Tailwind",
+            "Mega Charizard Y Farigiraf Trick Room"
+          ],
+          "weightedUsagePercent": 18.6,
+          "usagePercent": 18.2,
+          "teamCount": 47,
+          "sampleSize": 258
         },
         {
           "species": "Whimsicott",
-          "metaShare": 15.8,
+          "metaShare": 17.5,
           "whyUsed": "Prankster speed control and disruption are still premium, so fast offenses keep reaching for it when they want immediate tempo without spending their mega slot on support.",
           "whatItDoes": "It gets Tailwind online quickly, threatens Encore-style disruption, and creates fast openings for attackers like Garchomp, Mega Charizard Y, and Kingambit.",
           "featuredTeams": [
             "Sneasler Whimsicott Tailwind",
-            "Mega Glimmora Primarina Tailwind"
+            "Basculegion Mega Charizard Y Tailwind"
           ],
-          "weightedUsagePercent": 15.8,
-          "usagePercent": 15.5,
-          "teamCount": 15,
-          "sampleSize": 97
+          "weightedUsagePercent": 17.5,
+          "usagePercent": 17.4,
+          "teamCount": 45,
+          "sampleSize": 258
         }
       ],
       "tournamentTeamSnapshots": [
         {
-          "slug": "live-rillaboom-sneasler-dual-mode",
-          "label": "Rillaboom Sneasler Dual Mode",
-          "source": "Limitless grassroots results (22 teams): 𝗡𝗲𝗺𝗲 𝗪𝗲𝗲𝗸𝗹𝘆 𝗠-𝐃 𝗧𝗼𝘂𝗿 🏆 #𝟕𝟵, VGC UmbreNews 22.12.2026 #45 - Champion",
-          "result_label": "top-8 finish",
-          "field_relevance": 1.01,
+          "slug": "live-rillaboom-basculegion-dual-mode",
+          "label": "Rillaboom Basculegion Dual Mode",
+          "source": "Limitless grassroots results (38 teams): Alpensee Tour (Reg M-D) #89, 𝗡𝗲𝗺𝗲 𝗪𝗲𝗲𝗸𝗹𝘆 𝗠-𝐃 𝗧𝗼𝘂𝗿 🏆 #𝟕𝟵",
+          "result_label": "winner",
+          "field_relevance": 1.05,
           "popularity_weight": 1.0,
-          "result_weight": 0.82,
+          "result_weight": 1.0,
           "modes": [
             "dual_mode",
             "tailwind",
-            "sand",
             "trick_room"
           ],
           "mode_weights": {
-            "dual_mode": 0.46,
-            "tailwind": 0.44,
-            "sand": 0.07,
-            "trick_room": 0.04
+            "dual_mode": 0.71,
+            "tailwind": 0.22,
+            "trick_room": 0.07
           },
           "broad_mix": {
-            "hyper_offense": 0.39,
+            "balance": 0.4,
             "bulky_offense": 0.32,
-            "balance": 0.29
+            "hyper_offense": 0.28
           },
           "key_pokemon": [
             "rillaboom",
+            "basculegion",
             "sneasler",
-            "raichu-mega-y",
-            "salamence-mega",
-            "primarina",
-            "heatran"
+            "floette-mega",
+            "incineroar",
+            "garchomp-mega-z"
           ],
           "key_cores": [
-            "Mega Raichu Y + Rillaboom",
-            "Mega Salamence + Sneasler",
-            "Primarina + Heatran"
+            "Mega Floette + Rillaboom",
+            "Mega Garchomp Z + Basculegion",
+            "Sneasler + Incineroar"
           ],
           "provenance_urls": [
+            "https://play.limitlesstcg.com/tournament/6afff40aada8eea1c94ce8cc/standings",
             "https://play.limitlesstcg.com/tournament/6b212e910b0fde77631dea2f/standings",
-            "https://play.limitlesstcg.com/tournament/6b21b651d3a8bbad6366aa95/standings"
+            "https://play.limitlesstcg.com/tournament/6b1d9ccc0b0fde77631dc7e8/standings"
           ],
-          "team_count": 22,
+          "team_count": 38,
           "is_official": false
         },
         {
           "slug": "live-sneasler-whimsicott-tailwind",
           "label": "Sneasler Whimsicott Tailwind",
-          "source": "Limitless grassroots results (10 teams): 𝗡𝗲𝗺𝗲 𝗪𝗲𝗲𝗸𝗹𝘆 𝗠-𝐃 𝗧𝗼𝘂𝗿 🏆 #𝟕𝟵, VGC UmbreNews 22.12.2026 #45 - Champion",
+          "source": "Limitless grassroots results (25 teams): Alpensee Tour (Reg M-D) #89, 𝗡𝗲𝗺𝗲 𝗪𝗲𝗲𝗸𝗹𝘆 𝗠-𝐃 𝗧𝗼𝘂𝗿 🏆 #𝟕𝟵",
           "result_label": "top-4 finish",
-          "field_relevance": 0.82,
-          "popularity_weight": 0.67,
+          "field_relevance": 0.87,
+          "popularity_weight": 0.75,
           "result_weight": 0.91,
           "modes": [
             "tailwind",
-            "dual_mode",
             "tailroom",
+            "dual_mode",
             "trick_room"
           ],
           "mode_weights": {
-            "tailwind": 0.63,
-            "dual_mode": 0.23,
-            "tailroom": 0.09,
-            "trick_room": 0.05
+            "tailwind": 0.34,
+            "tailroom": 0.26,
+            "dual_mode": 0.24,
+            "trick_room": 0.16
           },
           "broad_mix": {
-            "bulky_offense": 0.42,
-            "balance": 0.32,
-            "hyper_offense": 0.25
+            "trick_room": 0.49,
+            "bulky_offense": 0.31,
+            "hyper_offense": 0.19
           },
           "key_pokemon": [
             "sneasler",
             "whimsicott",
-            "regidrago",
             "charizard-mega-y",
-            "metagross-mega",
-            "indeedee-f"
+            "regidrago",
+            "indeedee-f",
+            "metagross-mega"
           ],
           "key_cores": [
             "Mega Charizard Y + Sneasler",
@@ -3362,19 +3360,65 @@
             "Regidrago + Indeedee F"
           ],
           "provenance_urls": [
+            "https://play.limitlesstcg.com/tournament/6afff40aada8eea1c94ce8cc/standings",
             "https://play.limitlesstcg.com/tournament/6b212e910b0fde77631dea2f/standings",
             "https://play.limitlesstcg.com/tournament/6b21b651d3a8bbad6366aa95/standings"
           ],
-          "team_count": 10,
+          "team_count": 25,
           "is_official": false
         },
         {
-          "slug": "live-excadrill-gholdengo-sand-tailwind",
-          "label": "Excadrill Gholdengo Sand Tailwind",
-          "source": "Limitless grassroots results (2 teams): VGC UmbreNews 22.12.2026 #45 - Champion",
+          "slug": "live-sneasler-primarina-tailwind",
+          "label": "Sneasler Primarina Tailwind",
+          "source": "Limitless grassroots results (21 teams): Alpensee Tour (Reg M-D) #89, 𝗡𝗲𝗺𝗲 𝗪𝗲𝗲𝗸𝗹𝘆 𝗠-𝐃 𝗧𝗼𝘂𝗿 🏆 #𝟕𝟵",
           "result_label": "winner",
-          "field_relevance": 0.67,
-          "popularity_weight": 0.41,
+          "field_relevance": 0.86,
+          "popularity_weight": 0.71,
+          "result_weight": 1.0,
+          "modes": [
+            "tailwind",
+            "dual_mode",
+            "sand",
+            "sand_tailwind"
+          ],
+          "mode_weights": {
+            "tailwind": 0.46,
+            "dual_mode": 0.3,
+            "sand": 0.12,
+            "sand_tailwind": 0.11
+          },
+          "broad_mix": {
+            "hyper_offense": 0.49,
+            "bulky_offense": 0.31,
+            "balance": 0.2
+          },
+          "key_pokemon": [
+            "sneasler",
+            "primarina",
+            "salamence-mega",
+            "rillaboom",
+            "kingambit",
+            "heatran"
+          ],
+          "key_cores": [
+            "Sneasler + Primarina",
+            "Mega Salamence + Rillaboom"
+          ],
+          "provenance_urls": [
+            "https://play.limitlesstcg.com/tournament/6afff40aada8eea1c94ce8cc/standings",
+            "https://play.limitlesstcg.com/tournament/6b212e910b0fde77631dea2f/standings",
+            "https://play.limitlesstcg.com/tournament/6b21b651d3a8bbad6366aa95/standings"
+          ],
+          "team_count": 21,
+          "is_official": false
+        },
+        {
+          "slug": "live-excadrill-mega-tyranitar-sand-tailwind",
+          "label": "Excadrill Mega Tyranitar Sand Tailwind",
+          "source": "Limitless grassroots results (9 teams): Alpensee Tour (Reg M-D) #89, VGC UmbreNews 22.12.2026 #45 - Champion",
+          "result_label": "winner",
+          "field_relevance": 0.71,
+          "popularity_weight": 0.48,
           "result_weight": 1.0,
           "modes": [
             "sand_tailwind",
@@ -3389,42 +3433,45 @@
             "tailwind": 0.2
           },
           "broad_mix": {
-            "hyper_offense": 0.55,
-            "bulky_offense": 0.3,
-            "balance": 0.15
+            "hyper_offense": 0.51,
+            "bulky_offense": 0.32,
+            "balance": 0.18
           },
           "key_pokemon": [
             "excadrill",
-            "gholdengo",
+            "tyranitar-mega",
             "sinistcha",
             "staraptor-mega",
-            "tyranitar-mega",
+            "gholdengo",
             "milotic"
           ],
           "key_cores": [
-            "Mega Staraptor + Excadrill",
-            "Mega Tyranitar + Gholdengo",
-            "Sinistcha + Milotic"
+            "Mega Tyranitar + Excadrill",
+            "Mega Staraptor + Sinistcha",
+            "Gholdengo + Milotic"
           ],
           "provenance_urls": [
+            "https://play.limitlesstcg.com/tournament/6afff40aada8eea1c94ce8cc/standings",
             "https://play.limitlesstcg.com/tournament/6b21b651d3a8bbad6366aa95/standings"
           ],
-          "team_count": 2,
+          "team_count": 9,
           "is_official": false
         },
         {
-          "slug": "live-mega-camerupt-farigiraf-trick-room",
-          "label": "Mega Camerupt Farigiraf Trick Room",
-          "source": "Limitless grassroots results (3 teams): VGC UmbreNews 22.12.2026 #45 - Champion",
+          "slug": "live-farigiraf-rillaboom-trick-room",
+          "label": "Farigiraf Rillaboom Trick Room",
+          "source": "Limitless grassroots results (6 teams): VGC UmbreNews 22.12.2026 #45 - Champion, Alpensee Tour (Reg M-D) #89",
           "result_label": "top-4 finish",
           "field_relevance": 0.65,
           "popularity_weight": 0.42,
           "result_weight": 0.91,
           "modes": [
-            "trick_room"
+            "trick_room",
+            "dual_mode"
           ],
           "mode_weights": {
-            "trick_room": 1.0
+            "trick_room": 0.93,
+            "dual_mode": 0.07
           },
           "broad_mix": {
             "trick_room": 0.6,
@@ -3432,21 +3479,101 @@
             "balance": 0.15
           },
           "key_pokemon": [
-            "camerupt-mega",
             "farigiraf",
             "rillaboom",
+            "camerupt-mega",
+            "primarina",
             "sneasler",
-            "dragapult",
-            "primarina"
+            "regieleki"
           ],
           "key_cores": [
-            "Mega Camerupt + Farigiraf",
-            "Rillaboom + Sneasler"
+            "Farigiraf + Rillaboom",
+            "Mega Camerupt + Primarina"
           ],
           "provenance_urls": [
-            "https://play.limitlesstcg.com/tournament/6b21b651d3a8bbad6366aa95/standings"
+            "https://play.limitlesstcg.com/tournament/6b21b651d3a8bbad6366aa95/standings",
+            "https://play.limitlesstcg.com/tournament/6afff40aada8eea1c94ce8cc/standings"
           ],
-          "team_count": 3,
+          "team_count": 6,
+          "is_official": false
+        },
+        {
+          "slug": "live-basculegion-mega-charizard-y-tailwind",
+          "label": "Basculegion Mega Charizard Y Tailwind",
+          "source": "Limitless grassroots results (2 teams): Alpensee Tour (Reg M-D) #89",
+          "result_label": "winner",
+          "field_relevance": 0.64,
+          "popularity_weight": 0.36,
+          "result_weight": 1.0,
+          "modes": [
+            "tailwind",
+            "dual_mode"
+          ],
+          "mode_weights": {
+            "tailwind": 0.67,
+            "dual_mode": 0.33
+          },
+          "broad_mix": {
+            "hyper_offense": 0.55,
+            "bulky_offense": 0.3,
+            "balance": 0.15
+          },
+          "key_pokemon": [
+            "basculegion",
+            "charizard-mega-y",
+            "floette-mega",
+            "garchomp",
+            "kingambit",
+            "whimsicott"
+          ],
+          "key_cores": [
+            "Mega Charizard Y + Basculegion",
+            "Mega Floette + Garchomp",
+            "Kingambit + Whimsicott"
+          ],
+          "provenance_urls": [
+            "https://play.limitlesstcg.com/tournament/6afff40aada8eea1c94ce8cc/standings"
+          ],
+          "team_count": 2,
+          "is_official": false
+        },
+        {
+          "slug": "live-kingambit-sneasler-dual-mode",
+          "label": "Kingambit Sneasler Dual Mode",
+          "source": "Limitless grassroots results (5 teams): VGC: #3 Torneo Express Reg M-D, VGC UmbreNews 22.12.2026 #45 - Champion",
+          "result_label": "top-4 finish",
+          "field_relevance": 0.64,
+          "popularity_weight": 0.4,
+          "result_weight": 0.91,
+          "modes": [
+            "dual_mode"
+          ],
+          "mode_weights": {
+            "dual_mode": 1.0
+          },
+          "broad_mix": {
+            "balance": 0.5,
+            "bulky_offense": 0.3,
+            "hyper_offense": 0.2
+          },
+          "key_pokemon": [
+            "kingambit",
+            "sneasler",
+            "tatsugiri",
+            "delphox-mega",
+            "sinistcha",
+            "dondozo"
+          ],
+          "key_cores": [
+            "Kingambit + Sneasler",
+            "Tatsugiri + Mega Delphox"
+          ],
+          "provenance_urls": [
+            "https://play.limitlesstcg.com/tournament/6b2bdf38ef9304f9b97ac4e6/standings",
+            "https://play.limitlesstcg.com/tournament/6b21b651d3a8bbad6366aa95/standings",
+            "https://play.limitlesstcg.com/tournament/6afff40aada8eea1c94ce8cc/standings"
+          ],
+          "team_count": 5,
           "is_official": false
         },
         {
@@ -3454,8 +3581,8 @@
           "label": "Mega Floette Heatran Tailroom",
           "source": "Limitless grassroots results (1 team): 𝗡𝗲𝗺𝗲 𝗪𝗲𝗲𝗸𝗹𝘆 𝗠-𝐃 𝗧𝗼𝘂𝗿 🏆 #𝟕𝟵",
           "result_label": "winner",
-          "field_relevance": 0.65,
-          "popularity_weight": 0.37,
+          "field_relevance": 0.62,
+          "popularity_weight": 0.34,
           "result_weight": 1.0,
           "modes": [
             "tailroom",
@@ -3494,81 +3621,85 @@
           "is_official": false
         },
         {
-          "slug": "live-mega-delphox-kingambit-dual-mode",
-          "label": "Mega Delphox Kingambit Dual Mode",
-          "source": "Limitless grassroots results (2 teams): VGC UmbreNews 22.12.2026 #45 - Champion, 𝗡𝗲𝗺𝗲 𝗪𝗲𝗲𝗸𝗹𝘆 𝗠-𝐃 𝗧𝗼𝘂𝗿 🏆 #𝟕𝟵",
+          "slug": "live-basculegion-kingambit-dual-mode",
+          "label": "Basculegion Kingambit Dual Mode",
+          "source": "Limitless grassroots results (3 teams): Alpensee Tour (Reg M-D) #89, VGC: #3 Torneo Express Reg M-D",
           "result_label": "top-4 finish",
-          "field_relevance": 0.64,
-          "popularity_weight": 0.39,
-          "result_weight": 0.91,
-          "modes": [
-            "dual_mode"
-          ],
-          "mode_weights": {
-            "dual_mode": 1.0
-          },
-          "broad_mix": {
-            "balance": 0.5,
-            "bulky_offense": 0.3,
-            "hyper_offense": 0.2
-          },
-          "key_pokemon": [
-            "delphox-mega",
-            "kingambit",
-            "sinistcha",
-            "sneasler",
-            "tatsugiri",
-            "dondozo"
-          ],
-          "key_cores": [
-            "Mega Delphox + Kingambit",
-            "Sinistcha + Sneasler"
-          ],
-          "provenance_urls": [
-            "https://play.limitlesstcg.com/tournament/6b21b651d3a8bbad6366aa95/standings",
-            "https://play.limitlesstcg.com/tournament/6b212e910b0fde77631dea2f/standings"
-          ],
-          "team_count": 2,
-          "is_official": false
-        },
-        {
-          "slug": "live-mega-froslass-rillaboom-dual-mode",
-          "label": "Mega Froslass Rillaboom Dual Mode",
-          "source": "Limitless grassroots results (3 teams): 𝗡𝗲𝗺𝗲 𝗪𝗲𝗲𝗸𝗹𝘆 𝗠-𝐃 𝗧𝗼𝘂𝗿 🏆 #𝟕𝟵, VGC UmbreNews 22.12.2026 #45 - Champion",
-          "result_label": "top-8 finish",
           "field_relevance": 0.62,
-          "popularity_weight": 0.41,
-          "result_weight": 0.82,
+          "popularity_weight": 0.37,
+          "result_weight": 0.91,
           "modes": [
             "dual_mode",
             "tailwind"
           ],
           "mode_weights": {
-            "dual_mode": 0.66,
-            "tailwind": 0.34
+            "dual_mode": 0.54,
+            "tailwind": 0.46
           },
           "broad_mix": {
-            "balance": 0.39,
-            "hyper_offense": 0.31,
+            "hyper_offense": 0.37,
+            "balance": 0.33,
             "bulky_offense": 0.3
           },
           "key_pokemon": [
-            "froslass-mega",
+            "basculegion",
+            "kingambit",
             "rillaboom",
-            "basculegion-f",
-            "regieleki",
-            "heatran",
-            "sneasler"
+            "sneasler",
+            "charizard-mega-y",
+            "dragapult"
           ],
           "key_cores": [
-            "Mega Froslass + Rillaboom",
-            "Basculegion F + Regieleki"
+            "Basculegion + Kingambit",
+            "Rillaboom + Sneasler"
           ],
           "provenance_urls": [
+            "https://play.limitlesstcg.com/tournament/6afff40aada8eea1c94ce8cc/standings",
+            "https://play.limitlesstcg.com/tournament/6b2bdf38ef9304f9b97ac4e6/standings"
+          ],
+          "team_count": 3,
+          "is_official": false
+        },
+        {
+          "slug": "live-heatran-primarina-dual-mode",
+          "label": "Heatran Primarina Dual Mode",
+          "source": "Limitless grassroots results (8 teams): Alpensee Tour (Reg M-D) #89, 𝗡𝗲𝗺𝗲 𝗪𝗲𝗲𝗸𝗹𝘆 𝗠-𝐃 𝗧𝗼𝘂𝗿 🏆 #𝟕𝟵",
+          "result_label": "top-16 finish",
+          "field_relevance": 0.62,
+          "popularity_weight": 0.44,
+          "result_weight": 0.73,
+          "modes": [
+            "dual_mode",
+            "tailwind"
+          ],
+          "mode_weights": {
+            "dual_mode": 0.56,
+            "tailwind": 0.44
+          },
+          "broad_mix": {
+            "hyper_offense": 0.37,
+            "balance": 0.33,
+            "bulky_offense": 0.3
+          },
+          "key_pokemon": [
+            "heatran",
+            "primarina",
+            "rillaboom",
+            "dragapult",
+            "froslass-mega",
+            "staraptor-mega"
+          ],
+          "key_cores": [
+            "Mega Froslass + Heatran",
+            "Mega Staraptor + Primarina",
+            "Rillaboom + Dragapult"
+          ],
+          "provenance_urls": [
+            "https://play.limitlesstcg.com/tournament/6afff40aada8eea1c94ce8cc/standings",
             "https://play.limitlesstcg.com/tournament/6b212e910b0fde77631dea2f/standings",
             "https://play.limitlesstcg.com/tournament/6b21b651d3a8bbad6366aa95/standings"
           ],
-          "team_count": 3,
+          "team_count": 8,
           "is_official": false
         },
         {
@@ -3576,8 +3707,8 @@
           "label": "Archaludon Mega Charizard Y Rain Tailwind",
           "source": "Limitless grassroots results (1 team): VGC UmbreNews 22.12.2026 #45 - Champion",
           "result_label": "top-4 finish",
-          "field_relevance": 0.62,
-          "popularity_weight": 0.36,
+          "field_relevance": 0.6,
+          "popularity_weight": 0.33,
           "result_weight": 0.91,
           "modes": [
             "rain_tailwind",
@@ -3617,8 +3748,8 @@
           "label": "Armarouge Indeedee F Tailwind",
           "source": "Limitless grassroots results (1 team): 𝗡𝗲𝗺𝗲 𝗪𝗲𝗲𝗸𝗹𝘆 𝗠-𝐃 𝗧𝗼𝘂𝗿 🏆 #𝟕𝟵",
           "result_label": "top-4 finish",
-          "field_relevance": 0.62,
-          "popularity_weight": 0.36,
+          "field_relevance": 0.6,
+          "popularity_weight": 0.33,
           "result_weight": 0.91,
           "modes": [
             "tailwind"
@@ -3650,44 +3781,324 @@
           "is_official": false
         },
         {
-          "slug": "live-basculegion-incineroar-dual-mode",
-          "label": "Basculegion Incineroar Dual Mode",
-          "source": "Limitless grassroots results (4 teams): 𝗡𝗲𝗺𝗲 𝗪𝗲𝗲𝗸𝗹𝘆 𝗠-𝐃 𝗧𝗼𝘂𝗿 🏆 #𝟕𝟵, VGC UmbreNews 22.12.2026 #45 - Champion",
-          "result_label": "top-16 finish",
-          "field_relevance": 0.62,
-          "popularity_weight": 0.43,
-          "result_weight": 0.73,
+          "slug": "live-basculegion-kingambit-tailwind",
+          "label": "Basculegion Kingambit Tailwind",
+          "source": "Limitless grassroots results (1 team): Alpensee Tour (Reg M-D) #89",
+          "result_label": "top-4 finish",
+          "field_relevance": 0.6,
+          "popularity_weight": 0.33,
+          "result_weight": 0.91,
           "modes": [
-            "dual_mode",
-            "trick_room"
+            "tailwind"
           ],
           "mode_weights": {
-            "dual_mode": 0.77,
-            "trick_room": 0.23
+            "tailwind": 1.0
           },
           "broad_mix": {
-            "balance": 0.39,
-            "bulky_offense": 0.33,
-            "hyper_offense": 0.27
+            "hyper_offense": 0.55,
+            "bulky_offense": 0.3,
+            "balance": 0.15
           },
           "key_pokemon": [
             "basculegion",
+            "kingambit",
+            "regieleki",
+            "salamence-mega",
+            "sneasler",
+            "volcarona"
+          ],
+          "key_cores": [
+            "Basculegion + Kingambit",
+            "Regieleki + Mega Salamence"
+          ],
+          "provenance_urls": [
+            "https://play.limitlesstcg.com/tournament/6afff40aada8eea1c94ce8cc/standings"
+          ],
+          "team_count": 1,
+          "is_official": false
+        },
+        {
+          "slug": "live-farigiraf-mega-feraligatr-rain-room",
+          "label": "Farigiraf Mega Feraligatr Rain Room",
+          "source": "Limitless grassroots results (1 team): VGC: #3 Torneo Express Reg M-D",
+          "result_label": "top-4 finish",
+          "field_relevance": 0.59,
+          "popularity_weight": 0.33,
+          "result_weight": 0.91,
+          "modes": [
+            "rain_room",
+            "rain",
+            "trick_room"
+          ],
+          "mode_weights": {
+            "rain_room": 0.45,
+            "rain": 0.27,
+            "trick_room": 0.27
+          },
+          "broad_mix": {
+            "bulky_offense": 0.45,
+            "balance": 0.35,
+            "hyper_offense": 0.2
+          },
+          "key_pokemon": [
+            "farigiraf",
+            "feraligatr-mega",
             "incineroar",
+            "pelipper",
             "rillaboom",
+            "sylveon"
+          ],
+          "key_cores": [
+            "Farigiraf + Mega Feraligatr",
+            "Incineroar + Pelipper"
+          ],
+          "provenance_urls": [
+            "https://play.limitlesstcg.com/tournament/6b2bdf38ef9304f9b97ac4e6/standings"
+          ],
+          "team_count": 1,
+          "is_official": false
+        },
+        {
+          "slug": "live-basculegion-mega-garchomp-z-snow",
+          "label": "Basculegion Mega Garchomp Z Snow",
+          "source": "Limitless grassroots results (1 team): VGC: #3 Torneo Express Reg M-D",
+          "result_label": "top-4 finish",
+          "field_relevance": 0.59,
+          "popularity_weight": 0.32,
+          "result_weight": 0.91,
+          "modes": [
+            "snow"
+          ],
+          "mode_weights": {
+            "snow": 1.0
+          },
+          "broad_mix": {
+            "bulky_offense": 0.45,
+            "balance": 0.35,
+            "hyper_offense": 0.2
+          },
+          "key_pokemon": [
+            "basculegion",
             "garchomp-mega-z",
-            "floette-mega",
+            "heatran",
+            "ninetales-alola",
+            "regieleki",
+            "rillaboom"
+          ],
+          "key_cores": [
+            "Basculegion + Mega Garchomp Z",
+            "Heatran + Alolan Ninetales"
+          ],
+          "provenance_urls": [
+            "https://play.limitlesstcg.com/tournament/6b2bdf38ef9304f9b97ac4e6/standings"
+          ],
+          "team_count": 1,
+          "is_official": false
+        },
+        {
+          "slug": "live-dragapult-farigiraf-sun-room",
+          "label": "Dragapult Farigiraf Sun Room",
+          "source": "Limitless grassroots results (1 team): 🇧🇷 Hit Nexus #7 | Pokémon Champions",
+          "result_label": "top-4 finish",
+          "field_relevance": 0.59,
+          "popularity_weight": 0.32,
+          "result_weight": 0.91,
+          "modes": [
+            "sun_room",
+            "sun",
+            "trick_room"
+          ],
+          "mode_weights": {
+            "sun_room": 0.45,
+            "sun": 0.27,
+            "trick_room": 0.27
+          },
+          "broad_mix": {
+            "bulky_offense": 0.45,
+            "balance": 0.35,
+            "hyper_offense": 0.2
+          },
+          "key_pokemon": [
+            "dragapult",
+            "farigiraf",
+            "kingambit",
+            "raichu-mega-y",
+            "sylveon",
+            "torkoal"
+          ],
+          "key_cores": [
+            "Dragapult + Farigiraf",
+            "Kingambit + Mega Raichu Y"
+          ],
+          "provenance_urls": [
+            "https://play.limitlesstcg.com/tournament/6b1d9ccc0b0fde77631dc7e8/standings"
+          ],
+          "team_count": 1,
+          "is_official": false
+        },
+        {
+          "slug": "live-archaludon-grimmsnarl-rain-tailwind",
+          "label": "Archaludon Grimmsnarl Rain Tailwind",
+          "source": "Limitless grassroots results (2 teams): Alpensee Tour (Reg M-D) #89",
+          "result_label": "top-8 finish",
+          "field_relevance": 0.58,
+          "popularity_weight": 0.35,
+          "result_weight": 0.82,
+          "modes": [
+            "rain_tailwind",
+            "rain",
+            "tailwind",
+            "dual_mode"
+          ],
+          "mode_weights": {
+            "rain_tailwind": 0.39,
+            "rain": 0.24,
+            "tailwind": 0.24,
+            "dual_mode": 0.13
+          },
+          "broad_mix": {
+            "hyper_offense": 0.55,
+            "bulky_offense": 0.3,
+            "balance": 0.15
+          },
+          "key_pokemon": [
+            "archaludon",
+            "grimmsnarl",
+            "pelipper",
+            "venusaur-mega",
+            "dondozo",
+            "tatsugiri-droopy"
+          ],
+          "key_cores": [
+            "Archaludon + Grimmsnarl",
+            "Pelipper + Mega Venusaur"
+          ],
+          "provenance_urls": [
+            "https://play.limitlesstcg.com/tournament/6afff40aada8eea1c94ce8cc/standings"
+          ],
+          "team_count": 2,
+          "is_official": false
+        },
+        {
+          "slug": "live-greninja-heatran-snow-tailwind",
+          "label": "Greninja Heatran Snow Tailwind",
+          "source": "Limitless grassroots results (2 teams): Alpensee Tour (Reg M-D) #89, VGC UmbreNews 22.12.2026 #45 - Champion",
+          "result_label": "top-8 finish",
+          "field_relevance": 0.58,
+          "popularity_weight": 0.34,
+          "result_weight": 0.82,
+          "modes": [
+            "snow_tailwind",
+            "snow",
+            "tailwind"
+          ],
+          "mode_weights": {
+            "snow_tailwind": 0.45,
+            "snow": 0.27,
+            "tailwind": 0.27
+          },
+          "broad_mix": {
+            "hyper_offense": 0.55,
+            "bulky_offense": 0.3,
+            "balance": 0.15
+          },
+          "key_pokemon": [
+            "greninja",
+            "heatran",
+            "latias",
+            "ninetales-alola",
+            "rillaboom",
             "sneasler"
           ],
           "key_cores": [
-            "Mega Garchomp Z + Basculegion",
-            "Mega Floette + Incineroar",
-            "Rillaboom + Sneasler"
+            "Greninja + Heatran",
+            "Latias + Alolan Ninetales"
           ],
           "provenance_urls": [
-            "https://play.limitlesstcg.com/tournament/6b212e910b0fde77631dea2f/standings",
+            "https://play.limitlesstcg.com/tournament/6afff40aada8eea1c94ce8cc/standings",
             "https://play.limitlesstcg.com/tournament/6b21b651d3a8bbad6366aa95/standings"
           ],
-          "team_count": 4,
+          "team_count": 2,
+          "is_official": false
+        },
+        {
+          "slug": "live-mega-charizard-y-farigiraf-trick-room",
+          "label": "Mega Charizard Y Farigiraf Trick Room",
+          "source": "Limitless grassroots results (2 teams): VGC: #3 Torneo Express Reg M-D, Alpensee Tour (Reg M-D) #89",
+          "result_label": "top-8 finish",
+          "field_relevance": 0.58,
+          "popularity_weight": 0.34,
+          "result_weight": 0.82,
+          "modes": [
+            "trick_room"
+          ],
+          "mode_weights": {
+            "trick_room": 1.0
+          },
+          "broad_mix": {
+            "trick_room": 0.6,
+            "bulky_offense": 0.25,
+            "balance": 0.15
+          },
+          "key_pokemon": [
+            "charizard-mega-y",
+            "farigiraf",
+            "garchomp",
+            "incineroar",
+            "sylveon",
+            "zangoose"
+          ],
+          "key_cores": [
+            "Mega Charizard Y + Farigiraf",
+            "Garchomp + Incineroar"
+          ],
+          "provenance_urls": [
+            "https://play.limitlesstcg.com/tournament/6b2bdf38ef9304f9b97ac4e6/standings",
+            "https://play.limitlesstcg.com/tournament/6afff40aada8eea1c94ce8cc/standings"
+          ],
+          "team_count": 2,
+          "is_official": false
+        },
+        {
+          "slug": "live-mega-gardevoir-indeedee-f-sun-room",
+          "label": "Mega Gardevoir Indeedee F Sun Room",
+          "source": "Limitless grassroots results (2 teams): VGC UmbreNews 22.12.2026 #45 - Champion, Alpensee Tour (Reg M-D) #89",
+          "result_label": "top-8 finish",
+          "field_relevance": 0.58,
+          "popularity_weight": 0.34,
+          "result_weight": 0.82,
+          "modes": [
+            "sun_room",
+            "sun",
+            "trick_room"
+          ],
+          "mode_weights": {
+            "sun_room": 0.45,
+            "sun": 0.27,
+            "trick_room": 0.27
+          },
+          "broad_mix": {
+            "bulky_offense": 0.45,
+            "balance": 0.35,
+            "hyper_offense": 0.2
+          },
+          "key_pokemon": [
+            "gardevoir-mega",
+            "indeedee-f",
+            "kingambit",
+            "torkoal",
+            "dondozo",
+            "tatsugiri"
+          ],
+          "key_cores": [
+            "Mega Gardevoir + Indeedee F",
+            "Kingambit + Torkoal"
+          ],
+          "provenance_urls": [
+            "https://play.limitlesstcg.com/tournament/6b21b651d3a8bbad6366aa95/standings",
+            "https://play.limitlesstcg.com/tournament/6afff40aada8eea1c94ce8cc/standings"
+          ],
+          "team_count": 2,
           "is_official": false
         },
         {
@@ -3695,8 +4106,8 @@
           "label": "Mega Gengar Incineroar Dual Mode",
           "source": "Limitless grassroots results (2 teams): 𝗡𝗲𝗺𝗲 𝗪𝗲𝗲𝗸𝗹𝘆 𝗠-𝐃 𝗧𝗼𝘂𝗿 🏆 #𝟕𝟵, VGC UmbreNews 22.12.2026 #45 - Champion",
           "result_label": "top-8 finish",
-          "field_relevance": 0.61,
-          "popularity_weight": 0.39,
+          "field_relevance": 0.58,
+          "popularity_weight": 0.34,
           "result_weight": 0.82,
           "modes": [
             "dual_mode"
@@ -3730,214 +4141,93 @@
           "is_official": false
         },
         {
-          "slug": "live-heatran-primarina-tailwind",
-          "label": "Heatran Primarina Tailwind",
-          "source": "Limitless grassroots results (3 teams): 𝗡𝗲𝗺𝗲 𝗪𝗲𝗲𝗸𝗹𝘆 𝗠-𝐃 𝗧𝗼𝘂𝗿 🏆 #𝟕𝟵, VGC UmbreNews 22.12.2026 #45 - Champion",
-          "result_label": "top-16 finish",
-          "field_relevance": 0.6,
-          "popularity_weight": 0.41,
-          "result_weight": 0.73,
+          "slug": "live-archaludon-basculegion-rain",
+          "label": "Archaludon Basculegion Rain",
+          "source": "Limitless grassroots results (2 teams): 🇧🇷 Hit Nexus #7 | Pokémon Champions",
+          "result_label": "top-8 finish",
+          "field_relevance": 0.58,
+          "popularity_weight": 0.33,
+          "result_weight": 0.82,
           "modes": [
-            "tailwind",
-            "dual_mode"
-          ],
-          "mode_weights": {
-            "tailwind": 0.74,
-            "dual_mode": 0.26
-          },
-          "broad_mix": {
-            "hyper_offense": 0.55,
-            "bulky_offense": 0.3,
-            "balance": 0.15
-          },
-          "key_pokemon": [
-            "heatran",
-            "primarina",
-            "rillaboom",
-            "staraptor-mega",
-            "gengar-mega",
-            "dragapult"
-          ],
-          "key_cores": [
-            "Mega Staraptor + Heatran",
-            "Mega Gengar + Primarina",
-            "Rillaboom + Dragapult"
-          ],
-          "provenance_urls": [
-            "https://play.limitlesstcg.com/tournament/6b212e910b0fde77631dea2f/standings",
-            "https://play.limitlesstcg.com/tournament/6b21b651d3a8bbad6366aa95/standings"
-          ],
-          "team_count": 3,
-          "is_official": false
-        },
-        {
-          "slug": "live-heatran-alolan-ninetales-snow",
-          "label": "Heatran Alolan Ninetales Snow",
-          "source": "Limitless grassroots results (3 teams): 𝗡𝗲𝗺𝗲 𝗪𝗲𝗲𝗸𝗹𝘆 𝗠-𝐃 𝗧𝗼𝘂𝗿 🏆 #𝟕𝟵, VGC UmbreNews 22.12.2026 #45 - Champion",
-          "result_label": "top-16 finish",
-          "field_relevance": 0.6,
-          "popularity_weight": 0.4,
-          "result_weight": 0.73,
-          "modes": [
-            "snow",
-            "snow_tailwind",
+            "rain",
+            "dual_mode",
+            "rain_tailwind",
             "tailwind"
           ],
           "mode_weights": {
-            "snow": 0.46,
-            "snow_tailwind": 0.34,
-            "tailwind": 0.2
+            "rain": 0.39,
+            "dual_mode": 0.29,
+            "rain_tailwind": 0.2,
+            "tailwind": 0.12
           },
           "broad_mix": {
-            "hyper_offense": 0.44,
-            "bulky_offense": 0.35,
-            "balance": 0.21
+            "hyper_offense": 0.39,
+            "bulky_offense": 0.37,
+            "balance": 0.24
           },
           "key_pokemon": [
-            "heatran",
-            "ninetales-alola",
-            "raichu-mega-y",
-            "rillaboom",
-            "annihilape",
-            "latios"
+            "archaludon",
+            "basculegion",
+            "golisopod-mega",
+            "pelipper",
+            "raichu-mega-x",
+            "regieleki"
           ],
           "key_cores": [
-            "Heatran + Alolan Ninetales",
-            "Mega Raichu Y + Rillaboom"
+            "Mega Golisopod + Archaludon",
+            "Mega Raichu X + Basculegion",
+            "Pelipper + Regieleki"
           ],
           "provenance_urls": [
-            "https://play.limitlesstcg.com/tournament/6b212e910b0fde77631dea2f/standings",
-            "https://play.limitlesstcg.com/tournament/6b21b651d3a8bbad6366aa95/standings"
+            "https://play.limitlesstcg.com/tournament/6b1d9ccc0b0fde77631dc7e8/standings"
           ],
-          "team_count": 3,
+          "team_count": 2,
           "is_official": false
         },
         {
-          "slug": "live-dondozo-mega-gardevoir-sun-room",
-          "label": "Dondozo Mega Gardevoir Sun Room",
-          "source": "Limitless grassroots results (1 team): VGC UmbreNews 22.12.2026 #45 - Champion",
+          "slug": "live-mega-delphox-incineroar-trick-room",
+          "label": "Mega Delphox Incineroar Trick Room",
+          "source": "Limitless grassroots results (1 team): Alpensee Tour (Reg M-D) #89",
           "result_label": "top-8 finish",
-          "field_relevance": 0.58,
-          "popularity_weight": 0.34,
+          "field_relevance": 0.57,
+          "popularity_weight": 0.33,
           "result_weight": 0.82,
           "modes": [
-            "sun_room",
-            "sun",
             "trick_room"
           ],
           "mode_weights": {
-            "sun_room": 0.45,
-            "sun": 0.27,
-            "trick_room": 0.27
+            "trick_room": 1.0
           },
           "broad_mix": {
-            "bulky_offense": 0.45,
-            "balance": 0.35,
-            "hyper_offense": 0.2
-          },
-          "key_pokemon": [
-            "dondozo",
-            "gardevoir-mega",
-            "indeedee-f",
-            "kingambit",
-            "tatsugiri",
-            "torkoal"
-          ],
-          "key_cores": [
-            "Dondozo + Mega Gardevoir",
-            "Indeedee F + Kingambit"
-          ],
-          "provenance_urls": [
-            "https://play.limitlesstcg.com/tournament/6b21b651d3a8bbad6366aa95/standings"
-          ],
-          "team_count": 1,
-          "is_official": false
-        },
-        {
-          "slug": "live-dragapult-heatran-tailwind",
-          "label": "Dragapult Heatran Tailwind",
-          "source": "Limitless grassroots results (1 team): VGC UmbreNews 22.12.2026 #45 - Champion",
-          "result_label": "top-8 finish",
-          "field_relevance": 0.58,
-          "popularity_weight": 0.34,
-          "result_weight": 0.82,
-          "modes": [
-            "tailwind"
-          ],
-          "mode_weights": {
-            "tailwind": 1.0
-          },
-          "broad_mix": {
-            "hyper_offense": 0.55,
-            "bulky_offense": 0.3,
+            "trick_room": 0.6,
+            "bulky_offense": 0.25,
             "balance": 0.15
           },
           "key_pokemon": [
-            "dragapult",
-            "heatran",
+            "delphox-mega",
+            "incineroar",
             "kingambit",
-            "rillaboom",
-            "salamence-mega",
-            "sylveon"
+            "sinistcha",
+            "sneasler",
+            "tatsugiri"
           ],
           "key_cores": [
-            "Dragapult + Heatran",
-            "Kingambit + Rillaboom"
+            "Mega Delphox + Incineroar",
+            "Kingambit + Sinistcha"
           ],
           "provenance_urls": [
-            "https://play.limitlesstcg.com/tournament/6b21b651d3a8bbad6366aa95/standings"
+            "https://play.limitlesstcg.com/tournament/6afff40aada8eea1c94ce8cc/standings"
           ],
           "team_count": 1,
           "is_official": false
         },
         {
-          "slug": "live-greninja-heatran-snow-tailwind",
-          "label": "Greninja Heatran Snow Tailwind",
-          "source": "Limitless grassroots results (1 team): VGC UmbreNews 22.12.2026 #45 - Champion",
+          "slug": "live-archaludon-gholdengo-rain-tailwind",
+          "label": "Archaludon Gholdengo Rain Tailwind",
+          "source": "Limitless grassroots results (1 team): 🇧🇷 Hit Nexus #7 | Pokémon Champions",
           "result_label": "top-8 finish",
-          "field_relevance": 0.58,
-          "popularity_weight": 0.34,
-          "result_weight": 0.82,
-          "modes": [
-            "snow_tailwind",
-            "snow",
-            "tailwind"
-          ],
-          "mode_weights": {
-            "snow_tailwind": 0.45,
-            "snow": 0.27,
-            "tailwind": 0.27
-          },
-          "broad_mix": {
-            "hyper_offense": 0.55,
-            "bulky_offense": 0.3,
-            "balance": 0.15
-          },
-          "key_pokemon": [
-            "greninja",
-            "heatran",
-            "latias",
-            "ninetales-alola",
-            "rillaboom",
-            "sneasler"
-          ],
-          "key_cores": [
-            "Greninja + Heatran",
-            "Latias + Alolan Ninetales"
-          ],
-          "provenance_urls": [
-            "https://play.limitlesstcg.com/tournament/6b21b651d3a8bbad6366aa95/standings"
-          ],
-          "team_count": 1,
-          "is_official": false
-        },
-        {
-          "slug": "live-mega-aerodactyl-archaludon-rain-tailwind",
-          "label": "Mega Aerodactyl Archaludon Rain Tailwind",
-          "source": "Limitless grassroots results (1 team): 𝗡𝗲𝗺𝗲 𝗪𝗲𝗲𝗸𝗹𝘆 𝗠-𝐃 𝗧𝗼𝘂𝗿 🏆 #𝟕𝟵",
-          "result_label": "top-8 finish",
-          "field_relevance": 0.58,
-          "popularity_weight": 0.34,
+          "field_relevance": 0.57,
+          "popularity_weight": 0.32,
           "result_weight": 0.82,
           "modes": [
             "rain_tailwind",
@@ -3957,314 +4247,35 @@
             "balance": 0.15
           },
           "key_pokemon": [
-            "aerodactyl-mega",
             "archaludon",
-            "basculegion",
-            "dragapult",
-            "golisopod-mega",
-            "politoed"
-          ],
-          "key_cores": [
-            "Mega Aerodactyl + Archaludon",
-            "Mega Golisopod + Basculegion",
-            "Dragapult + Politoed"
-          ],
-          "provenance_urls": [
-            "https://play.limitlesstcg.com/tournament/6b212e910b0fde77631dea2f/standings"
-          ],
-          "team_count": 1,
-          "is_official": false
-        },
-        {
-          "slug": "live-annihilape-archaludon-rain-room",
-          "label": "Annihilape Archaludon Rain Room",
-          "source": "Limitless grassroots results (1 team): VGC UmbreNews 22.12.2026 #45 - Champion",
-          "result_label": "top-16 finish",
-          "field_relevance": 0.56,
-          "popularity_weight": 0.34,
-          "result_weight": 0.73,
-          "modes": [
-            "rain_room",
-            "dual_mode",
-            "rain",
-            "trick_room"
-          ],
-          "mode_weights": {
-            "rain_room": 0.33,
-            "dual_mode": 0.27,
-            "rain": 0.2,
-            "trick_room": 0.2
-          },
-          "broad_mix": {
-            "bulky_offense": 0.45,
-            "balance": 0.35,
-            "hyper_offense": 0.2
-          },
-          "key_pokemon": [
-            "annihilape",
-            "archaludon",
-            "charizard-mega-y",
-            "farigiraf",
-            "golisopod-mega",
-            "politoed"
-          ],
-          "key_cores": [
-            "Mega Charizard Y + Annihilape",
-            "Mega Golisopod + Archaludon",
-            "Farigiraf + Politoed"
-          ],
-          "provenance_urls": [
-            "https://play.limitlesstcg.com/tournament/6b21b651d3a8bbad6366aa95/standings"
-          ],
-          "team_count": 1,
-          "is_official": false
-        },
-        {
-          "slug": "live-farigiraf-garchomp-trick-room",
-          "label": "Farigiraf Garchomp Trick Room",
-          "source": "Limitless grassroots results (1 team): 𝗡𝗲𝗺𝗲 𝗪𝗲𝗲𝗸𝗹𝘆 𝗠-𝐃 𝗧𝗼𝘂𝗿 🏆 #𝟕𝟵",
-          "result_label": "top-16 finish",
-          "field_relevance": 0.56,
-          "popularity_weight": 0.34,
-          "result_weight": 0.73,
-          "modes": [
-            "trick_room",
-            "dual_mode"
-          ],
-          "mode_weights": {
-            "trick_room": 0.67,
-            "dual_mode": 0.33
-          },
-          "broad_mix": {
-            "trick_room": 0.6,
-            "bulky_offense": 0.25,
-            "balance": 0.15
-          },
-          "key_pokemon": [
-            "farigiraf",
-            "garchomp",
-            "heatran",
-            "kangaskhan-mega",
-            "raichu-mega-y",
-            "sinistcha"
-          ],
-          "key_cores": [
-            "Mega Kangaskhan + Farigiraf",
-            "Mega Raichu Y + Garchomp",
-            "Heatran + Sinistcha"
-          ],
-          "provenance_urls": [
-            "https://play.limitlesstcg.com/tournament/6b212e910b0fde77631dea2f/standings"
-          ],
-          "team_count": 1,
-          "is_official": false
-        },
-        {
-          "slug": "live-mega-charizard-y-garchomp-dual-mode",
-          "label": "Mega Charizard Y Garchomp Dual Mode",
-          "source": "Limitless grassroots results (1 team): 𝗡𝗲𝗺𝗲 𝗪𝗲𝗲𝗸𝗹𝘆 𝗠-𝐃 𝗧𝗼𝘂𝗿 🏆 #𝟕𝟵",
-          "result_label": "top-16 finish",
-          "field_relevance": 0.56,
-          "popularity_weight": 0.34,
-          "result_weight": 0.73,
-          "modes": [
-            "dual_mode"
-          ],
-          "mode_weights": {
-            "dual_mode": 1.0
-          },
-          "broad_mix": {
-            "hyper_offense": 0.55,
-            "bulky_offense": 0.3,
-            "balance": 0.15
-          },
-          "key_pokemon": [
-            "charizard-mega-y",
-            "garchomp",
-            "incineroar",
-            "sylveon",
-            "toxapex",
-            "venusaur"
-          ],
-          "key_cores": [
-            "Mega Charizard Y + Garchomp",
-            "Incineroar + Sylveon"
-          ],
-          "provenance_urls": [
-            "https://play.limitlesstcg.com/tournament/6b212e910b0fde77631dea2f/standings"
-          ],
-          "team_count": 1,
-          "is_official": false
-        },
-        {
-          "slug": "live-mega-glimmora-primarina-tailwind",
-          "label": "Mega Glimmora Primarina Tailwind",
-          "source": "Limitless grassroots results (1 team): VGC UmbreNews 22.12.2026 #45 - Champion",
-          "result_label": "top-16 finish",
-          "field_relevance": 0.56,
-          "popularity_weight": 0.34,
-          "result_weight": 0.73,
-          "modes": [
-            "tailwind"
-          ],
-          "mode_weights": {
-            "tailwind": 1.0
-          },
-          "broad_mix": {
-            "hyper_offense": 0.55,
-            "bulky_offense": 0.3,
-            "balance": 0.15
-          },
-          "key_pokemon": [
-            "glimmora-mega",
-            "primarina",
-            "regidrago",
-            "tsareena",
-            "typhlosion-hisui",
-            "whimsicott"
-          ],
-          "key_cores": [
-            "Mega Glimmora + Primarina",
-            "Regidrago + Tsareena"
-          ],
-          "provenance_urls": [
-            "https://play.limitlesstcg.com/tournament/6b21b651d3a8bbad6366aa95/standings"
-          ],
-          "team_count": 1,
-          "is_official": false
-        },
-        {
-          "slug": "live-archaludon-mega-golisopod-rain",
-          "label": "Archaludon Mega Golisopod Rain",
-          "source": "Limitless grassroots results (2 teams): 𝗡𝗲𝗺𝗲 𝗪𝗲𝗲𝗸𝗹𝘆 𝗠-𝐃 𝗧𝗼𝘂𝗿 🏆 #𝟕𝟵, VGC UmbreNews 22.12.2026 #45 - Champion",
-          "result_label": "tournament-tracked finish",
-          "field_relevance": 0.55,
-          "popularity_weight": 0.36,
-          "result_weight": 0.64,
-          "modes": [
-            "rain",
-            "dual_mode",
-            "rain_tailwind",
-            "tailwind"
-          ],
-          "mode_weights": {
-            "rain": 0.4,
-            "dual_mode": 0.3,
-            "rain_tailwind": 0.19,
-            "tailwind": 0.11
-          },
-          "broad_mix": {
-            "hyper_offense": 0.38,
-            "bulky_offense": 0.37,
-            "balance": 0.25
-          },
-          "key_pokemon": [
-            "archaludon",
-            "golisopod-mega",
+            "gholdengo",
+            "grimmsnarl",
             "pelipper",
-            "raichu-mega-x",
-            "basculegion",
-            "kommo-o"
+            "scovillain-mega",
+            "swampert-mega"
           ],
           "key_cores": [
-            "Mega Golisopod + Archaludon",
-            "Mega Raichu X + Pelipper",
-            "Basculegion + Kommo O"
+            "Mega Scovillain + Archaludon",
+            "Mega Swampert + Gholdengo",
+            "Grimmsnarl + Pelipper"
           ],
           "provenance_urls": [
-            "https://play.limitlesstcg.com/tournament/6b212e910b0fde77631dea2f/standings",
-            "https://play.limitlesstcg.com/tournament/6b21b651d3a8bbad6366aa95/standings"
+            "https://play.limitlesstcg.com/tournament/6b1d9ccc0b0fde77631dc7e8/standings"
           ],
-          "team_count": 2,
-          "is_official": false
-        },
-        {
-          "slug": "live-heatran-primarina-dual-mode",
-          "label": "Heatran Primarina Dual Mode",
-          "source": "Limitless grassroots results (2 teams): 𝗡𝗲𝗺𝗲 𝗪𝗲𝗲𝗸𝗹𝘆 𝗠-𝐃 𝗧𝗼𝘂𝗿 🏆 #𝟕𝟵, VGC UmbreNews 22.12.2026 #45 - Champion",
-          "result_label": "tournament-tracked finish",
-          "field_relevance": 0.55,
-          "popularity_weight": 0.36,
-          "result_weight": 0.64,
-          "modes": [
-            "dual_mode"
-          ],
-          "mode_weights": {
-            "dual_mode": 1.0
-          },
-          "broad_mix": {
-            "balance": 0.5,
-            "bulky_offense": 0.3,
-            "hyper_offense": 0.2
-          },
-          "key_pokemon": [
-            "heatran",
-            "primarina",
-            "regieleki",
-            "rillaboom",
-            "scrafty",
-            "floette-mega"
-          ],
-          "key_cores": [
-            "Heatran + Primarina",
-            "Regieleki + Rillaboom"
-          ],
-          "provenance_urls": [
-            "https://play.limitlesstcg.com/tournament/6b212e910b0fde77631dea2f/standings",
-            "https://play.limitlesstcg.com/tournament/6b21b651d3a8bbad6366aa95/standings"
-          ],
-          "team_count": 2,
-          "is_official": false
-        },
-        {
-          "slug": "live-mega-emboar-palafin-dual-mode",
-          "label": "Mega Emboar Palafin Dual Mode",
-          "source": "Limitless grassroots results (2 teams): 𝗡𝗲𝗺𝗲 𝗪𝗲𝗲𝗸𝗹𝘆 𝗠-𝐃 𝗧𝗼𝘂𝗿 🏆 #𝟕𝟵, VGC UmbreNews 22.12.2026 #45 - Champion",
-          "result_label": "tournament-tracked finish",
-          "field_relevance": 0.55,
-          "popularity_weight": 0.36,
-          "result_weight": 0.64,
-          "modes": [
-            "dual_mode"
-          ],
-          "mode_weights": {
-            "dual_mode": 1.0
-          },
-          "broad_mix": {
-            "hyper_offense": 0.37,
-            "balance": 0.33,
-            "bulky_offense": 0.3
-          },
-          "key_pokemon": [
-            "emboar-mega",
-            "palafin",
-            "regidrago",
-            "regieleki",
-            "samurott-hisui",
-            "steelix"
-          ],
-          "key_cores": [
-            "Mega Emboar + Palafin",
-            "Regidrago + Regieleki"
-          ],
-          "provenance_urls": [
-            "https://play.limitlesstcg.com/tournament/6b212e910b0fde77631dea2f/standings",
-            "https://play.limitlesstcg.com/tournament/6b21b651d3a8bbad6366aa95/standings"
-          ],
-          "team_count": 2,
+          "team_count": 1,
           "is_official": false
         }
       ],
       "provenance": {
-        "generatedAt": "2026-12-23T09:14:37.897366Z",
-        "latestTournamentDate": "2026-12-22",
+        "generatedAt": "2026-12-24T09:14:53.993002Z",
+        "latestTournamentDate": "2026-12-24",
         "windowDays": 30,
         "officialsWindowDays": 60,
-        "sampleSize": 97,
-        "tournamentCount": 2,
+        "sampleSize": 258,
+        "tournamentCount": 5,
         "officialEventCount": 0,
         "tierBreakdown": {
-          "online": 97
+          "online": 258
         },
         "officialEvents": [],
         "sources": [
